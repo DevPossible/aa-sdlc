@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/simplest-design.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/simplest-design.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # The simplest design that meets the scenarios · F-039
 

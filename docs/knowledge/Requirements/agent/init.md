@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/agent/init.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/agent/init.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-fw-init bootstraps what needs judgement · F-002
 

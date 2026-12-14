@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/new-process.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/new-process.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-internal-new-process adds a described, never enforced, process · F-031
 

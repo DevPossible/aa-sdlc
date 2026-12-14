@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/development/optimize.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/development/optimize.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-dev-optimize improves performance against a measured baseline · F-013
 

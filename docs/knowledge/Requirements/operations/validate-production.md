@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/operations/validate-production.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/operations/validate-production.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ops-validate-production confirms from evidence that the release did what it claimed · F-051
 

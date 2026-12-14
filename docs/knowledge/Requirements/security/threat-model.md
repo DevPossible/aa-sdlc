@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/security/threat-model.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/security/threat-model.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-sec-threat-model turns threats into decisions and testable requirements · F-069
 

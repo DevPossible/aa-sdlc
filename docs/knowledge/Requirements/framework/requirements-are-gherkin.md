@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/requirements-are-gherkin.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/requirements-are-gherkin.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # The knowledge base holds the requirements; feature files are pulled from it · F-037
 

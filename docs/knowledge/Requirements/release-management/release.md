@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/release-management/release.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/release-management/release.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-rel-release deploys a prepared release to production and proves it · F-061
 

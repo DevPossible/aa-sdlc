@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/cli/setup.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/cli/setup.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # aa setup bootstraps the machine · F-008
 

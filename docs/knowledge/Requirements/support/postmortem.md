@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/support/postmortem.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/support/postmortem.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-sup-postmortem finds contributing causes from the timeline and raises the tickets that prevent recurrence · F-070
 

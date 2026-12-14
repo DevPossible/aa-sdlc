@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/operations/observability.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/operations/observability.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ops-observability makes the running system visible · F-048
 

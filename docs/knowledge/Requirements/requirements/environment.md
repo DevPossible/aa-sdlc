@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/requirements/environment.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/requirements/environment.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Environment requirements · F-064
 

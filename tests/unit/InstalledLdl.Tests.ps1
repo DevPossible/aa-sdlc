@@ -8,7 +8,7 @@ BeforeAll {
     $arch = [Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant().Replace('x64', 'amd64')
     $cli = "$repo/.config/node_modules/@devpossible/ldl/native/ldl-$platform-$arch"
     if ($IsWindows) { $cli += '.exe' }
-    $file = 'ldl/requirements/drink.requirements.ton'
+    $file = 'ldl/requirements/drink.requirements.ldl'
 
     function New-Draft {
         & $cli create $file --id F-001 --title Coffee --path drinks/coffee.feature | Out-Null
@@ -45,7 +45,7 @@ Describe 'Consumer LDL workflow' {
     BeforeEach {
         $project = Join-Path $TestDrive "project $([guid]::NewGuid())"
         New-Item -ItemType Directory -Path "$project/ldl/requirements", "$project/features" -Force | Out-Null
-        Copy-Item "$repo/ldl/*.workspace.ton" "$project/ldl"
+        Copy-Item "$repo/ldl/*.workspace.ldl" "$project/ldl"
         Push-Location $project
         "version: 1`nscope: project`nrequirements: ldl" | Set-Content aa.config.yaml
         '* text=auto eol=lf' | Set-Content .gitattributes
@@ -53,7 +53,7 @@ Describe 'Consumer LDL workflow' {
     AfterEach { Pop-Location }
 
     It 'keeps MCP drafts private until save and distinguishes immediate creation from discard' {
-        $name = 'drink.requirements.ton'
+        $name = 'drink.requirements.ldl'
         $create = @{ name = 'ldl_create'; arguments = @{ file = $name; id = 'F-001'; title = 'Drink'; path = 'drink.feature' } }
         $preview = Invoke-LdlSession @($create)
         Test-Path $file | Should -BeFalse
@@ -87,7 +87,7 @@ Describe 'Consumer LDL workflow' {
         $page.path | Should -Be 'topic/drink.feature'
         $gherkin = & $convert -SourceRoot features -Format Gherkin -Destination converted -Cli $cli
         $gherkin.history['F-001-01'] | Should -Be 'Unknown'
-        foreach ($doc in 'pages/requirements/topic/drink.requirements.ton', 'converted/requirements/drink.requirements.ton') {
+        foreach ($doc in 'pages/requirements/topic/drink.requirements.ldl', 'converted/requirements/drink.requirements.ldl') {
             $result = & $cli read $doc | ConvertFrom-Json
             $result.scenarios[0].status | Should -Be 'Draft'
             $result.scenarios[0].examples[0].rows[0][0] | Should -Be 'large'
@@ -96,7 +96,7 @@ Describe 'Consumer LDL workflow' {
         { & $convert -SourceRoot features -Format Gherkin -Destination converted -Cli $cli } | Should -Throw '*new scratch*'
         (Get-Content legacy/topic/page.md -Raw).Replace('Approved', 'Retired') | Set-Content legacy/topic/page.md
         $retired = & $convert -SourceRoot legacy -Format Pages -Destination archived -Cli $cli
-        $archive = & $cli read archived/requirements/topic/drink.requirements.ton | ConvertFrom-Json
+        $archive = & $cli read archived/requirements/topic/drink.requirements.ldl | ConvertFrom-Json
         $archive.scenarios[0].status | Should -Be 'Retired'
         $archive.scenarios[0].source | Should -Be "sha256:$($retired.sha256):topic/page.md#F-001-01"
         Copy-Item features/drink.feature features/duplicate.feature
@@ -116,10 +116,51 @@ Describe 'Consumer LDL workflow' {
         { & $sync -Cli $cli -Check } | Should -Throw '*No Approved*'
     }
 
+    It 'syncs legacy <ext> workspaces and preserves approval checks across renames' -ForEach @(
+        @{ ext = 'ton' }
+        @{ ext = 'ldl.ton' }
+    ) {
+        git init -q
+        New-Approval
+        $legacy = "ldl/requirements/drink.requirements.$ext"
+        Move-Item $file $legacy
+        foreach ($name in 'requirements', 'review') {
+            $path = "ldl/$name.workspace.ldl"
+            $body = (Get-Content $path -Raw) -replace 'include = .*', ('include = ["*.requirements.' + $ext + '"]')
+            if ($name -eq 'review') { $body = $body.Replace('"]', ('", "*.governance.' + $ext + '"]')) }
+            $body | Set-Content "ldl/$name.workspace.$ext"
+            Remove-Item -LiteralPath $path
+        }
+        & $sync -Cli $cli
+        $snapshot = & $sync -Cli $cli -Snapshot | ConvertFrom-Json -AsHashtable
+        $snapshot.sources.Keys | Should -Contain $legacy
+        git add -- $legacy
+        git -c user.name=test -c user.email=test@example.invalid -c commit.gpgsign=false commit -qm 'test: legacy'
+        $LASTEXITCODE | Should -Be 0
+        Move-Item $legacy $file
+        { & $sync -Cli $cli } | Should -Throw '*workspace scope*'
+        Copy-Item "$repo/ldl/*.workspace.ldl" ldl
+        { & $sync -Cli $cli } | Should -Throw '*one requirements workspace*'
+        Remove-Item -LiteralPath "ldl/requirements.workspace.$ext", "ldl/review.workspace.$ext"
+        & $sync -Cli $cli
+        & $sync -Cli $cli -Check -Base HEAD
+        (Get-Content $file -Raw).Replace('I get coffee', 'I get tea') | Set-Content $file
+        { & $sync -Cli $cli -Check -Base HEAD } | Should -Throw '*Stale approval*'
+    }
+
+    It 'discovers legacy inputs in the new workspace alongside .ldl sources' {
+        New-Draft
+        Copy-Item "$repo/ldl/framework.governance.ldl" ldl/framework.governance.ldl.ton
+        & $sync -Cli $cli
+        $snapshot = & $sync -Cli $cli -Snapshot | ConvertFrom-Json -AsHashtable
+        $snapshot.governance.Keys | Should -Contain 'ldl/framework.governance.ldl.ton'
+        $snapshot.sources.Keys | Should -Contain $file
+    }
+
     It 'checks the Git index independently and rejects approval reuse even after regeneration' {
         git init -q
         New-Approval
-        git add .gitattributes aa.config.yaml ldl/requirements.workspace.ton ldl/review.workspace.ton $file features/ldl-gherkin.json features/drinks/coffee.feature docs/knowledge/Requirements/drinks/coffee.md
+        git add .gitattributes aa.config.yaml ldl/requirements.workspace.ldl ldl/review.workspace.ldl $file features/ldl-gherkin.json features/drinks/coffee.feature docs/knowledge/Requirements/drinks/coffee.md
         git -c user.name=test -c user.email=test@example.invalid -c commit.gpgsign=false commit -qm 'test: baseline'
         $LASTEXITCODE | Should -Be 0
         'unstaged' | Add-Content features/drinks/coffee.feature
@@ -136,7 +177,7 @@ Describe 'Consumer LDL workflow' {
         New-Approval
         & $sync -Cli $cli -Snapshot | Set-Content reviewed.json
         & $sync -Cli $cli -Check -Evidence reviewed.json
-        Copy-Item "$repo/ldl/framework.governance.ton" ldl
+        Copy-Item "$repo/ldl/framework.governance.ldl" ldl
         { & $sync -Cli $cli -Check -Evidence reviewed.json } | Should -Throw '*snapshot differs*'
     }
 
@@ -145,7 +186,7 @@ Describe 'Consumer LDL workflow' {
         New-Item docs/knowledge/Requirements/drinks -ItemType Directory -Force | Out-Null
         'manual' | Set-Content docs/knowledge/Requirements/drinks/coffee.md
         { & $sync -Cli $cli } | Should -Throw '*unmanaged page*'
-        (Get-Content ldl/review.workspace.ton -Raw).Replace('true', 'false') | Set-Content ldl/review.workspace.ton
+        (Get-Content ldl/review.workspace.ldl -Raw).Replace('true', 'false') | Set-Content ldl/review.workspace.ldl
         { & $sync -Cli $cli } | Should -Throw '*workspace scope*'
         "folders:`n  reviews: features/review" | Add-Content aa.config.yaml
         { & $sync -Cli $cli } | Should -Throw '*Overlapping*'

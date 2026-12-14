@@ -164,7 +164,7 @@ foreach ($t in $table) {
     New-Item -ItemType Directory -Path $ldlDir -Force | Out-Null
     $ldl = Invoke-Aa -HomeDir $home1 -Dir $ldlDir -Arguments @('init', '-targets', $t.id, '-yes', '-requirements', 'ldl')
     $r.ldl = $ldl.Exit -eq 0
-    foreach ($rel in 'ldl/review.workspace.ton', 'ldl/requirements.workspace.ton', 'scripts/aa-sdlc/Sync-Ldl.ps1', "$pSkill/aa-guidance/SKILL.md", "$pSkill/aa-dev-implement/SKILL.md") {
+    foreach ($rel in 'ldl/review.workspace.ldl', 'ldl/requirements.workspace.ldl', 'scripts/aa-sdlc/Sync-Ldl.ps1', "$pSkill/aa-guidance/SKILL.md", "$pSkill/aa-dev-implement/SKILL.md") {
         if (!(Test-Path -LiteralPath (Join-Path $ldlDir $rel))) {
             $problems.Add("LDL project: missing $rel")
             $r.ldl = $false

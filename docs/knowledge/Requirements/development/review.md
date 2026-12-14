@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/development/review.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/development/review.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-dev-review reviews a merge request against its purpose · F-014
 

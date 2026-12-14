@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/cli/uninstall.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/cli/uninstall.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # aa uninstall removes the framework from the harnesses the user picks · F-083
 

@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/ticket-life-cycle.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/ticket-life-cycle.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Tickets follow one hierarchy and one life cycle · F-085
 

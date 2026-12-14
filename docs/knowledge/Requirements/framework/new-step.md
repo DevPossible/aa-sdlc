@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/new-step.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/new-step.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-internal-new-step adds a step with all of its plumbing · F-032
 

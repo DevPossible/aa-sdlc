@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/implementation-planning/breakdown-tasks.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/implementation-planning/breakdown-tasks.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ip-breakdown-tasks splits a confirmed plan into buildable tasks · F-046
 

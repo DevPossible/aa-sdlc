@@ -1,0 +1,7 @@
+{
+  specVersion = "1.0",
+  format = "ldl-workspace-draft/1",
+  folder = ".",
+  recursive = true,
+  include = ["*.requirements.ldl", "*.requirements.ton", "*.requirements.ldl.ton", "*.governance.ldl", "*.governance.ton", "*.governance.ldl.ton"]
+}

@@ -382,7 +382,7 @@ environment, suite counts and actual outcomes. An unavailable tier stays open.
 ```powershell
 $ldl = '.config/node_modules/@devpossible/ldl/ldl.cjs'
 node $ldl version
-node $ldl links --workspace ldl/review.workspace.ton
+node $ldl links --workspace ldl/review.workspace.ldl
 ./scripts/Sync-Ldl.ps1 -Check
 ./build.ps1 -Lint
 ./test.ps1 -Tier all

@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/testing/e2e-tests.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/testing/e2e-tests.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-qa-e2e-tests proves through the whole system what only it can prove · F-076
 

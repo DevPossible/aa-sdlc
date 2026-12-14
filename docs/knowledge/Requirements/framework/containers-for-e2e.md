@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/containers-for-e2e.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/containers-for-e2e.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # End-to-end tests run against containers · F-020
 

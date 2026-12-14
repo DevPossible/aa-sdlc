@@ -15,7 +15,7 @@ inputs:
   - Any requirement or guidance the stance implies
 artifacts:
   - name: Opinion entry
-    location: ldl/framework.governance.ton and ldl/opinions.template.md, with the next O-nn id
+    location: ldl/framework.governance.ldl and ldl/opinions.template.md, with the next O-nn id
     acceptance:
       - Has stance, why, rejected, would-change-our-mind, and the requirements it cites
       - Listed in the README's up-front opinions list and in the design's opinions sentence

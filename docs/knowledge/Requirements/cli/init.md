@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/cli/init.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/cli/init.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # aa init bootstraps a repository · F-006
 

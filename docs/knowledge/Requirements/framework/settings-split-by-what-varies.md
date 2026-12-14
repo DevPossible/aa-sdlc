@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/settings-split-by-what-varies.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/settings-split-by-what-varies.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Environment settings and functional settings live apart · F-038
 

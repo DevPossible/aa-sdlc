@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/checkpoint-full-suite.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/checkpoint-full-suite.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Checkpoint full-suite policy · F-094
 

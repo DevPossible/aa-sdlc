@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/product-management/check-doctrines.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/product-management/check-doctrines.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-pd-check-doctrines reports what conflicts with the doctrines · F-089
 

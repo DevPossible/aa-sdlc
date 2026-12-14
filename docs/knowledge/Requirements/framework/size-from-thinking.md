@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/size-from-thinking.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/size-from-thinking.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # A size is grounded in implementation thinking · F-040
 

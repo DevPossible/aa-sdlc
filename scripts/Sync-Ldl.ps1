@@ -64,13 +64,13 @@ Push-Location $ProjectRoot
 try {
     $version = (Get-Content "$PSScriptRoot/../.config/package.json" -Raw | ConvertFrom-Json).devDependencies.'@devpossible/ldl'
     if ((Invoke-ProjectLdl version) -ne $version) { throw "Expected LDL $version. Run npm ci --prefix .config." }
-    $links = Invoke-ProjectLdl links --workspace ldl/review.workspace.ton | ConvertFrom-Json
-    $governance = Invoke-ProjectLdl read ldl/framework.governance.ton | ConvertFrom-Json -AsHashtable
+    $links = Invoke-ProjectLdl links --workspace ldl/review.workspace.ldl | ConvertFrom-Json
+    $governance = Invoke-ProjectLdl read ldl/framework.governance.ldl | ConvertFrom-Json -AsHashtable
     $tenets = Format-Registry tenets $governance.tenets
     $opinions = Format-Registry opinions $governance.policies
     $guidance = Format-Registry guidance $governance.guidance
 
-    $options = @('gherkin', '--strict', '--workspace', 'ldl/requirements.workspace.ton', '--out', 'features',
+    $options = @('gherkin', '--strict', '--workspace', 'ldl/requirements.workspace.ldl', '--out', 'features',
         '--executor-tag', '@cli', '--executor-tag', '@health', '--executor-tag', '@agent')
     if ($Check) { $options += '--check' }
     $index = Invoke-ProjectLdl @options | ConvertFrom-Json
@@ -82,7 +82,7 @@ try {
     foreach ($doc in $index.documents) {
         $page = 'docs/knowledge/Requirements/' + ($doc.path -creplace '\.feature$', '.md')
         $expected[$page] = $true
-        # LDL 0.9.0 leaves a space after the heading for an untitled Examples table.
+        # Normalize a space after the heading for an untitled Examples table.
         $markdown = (Invoke-ProjectLdl markdown "ldl/$($doc.input)") -creplace '(?m)^\*\*Examples\*\* +$', '**Examples**'
         Sync-ReviewPage $page "<!-- Generated from ldl/$($doc.input) by scripts/Sync-Ldl.ps1 -->`n`n$markdown"
     }

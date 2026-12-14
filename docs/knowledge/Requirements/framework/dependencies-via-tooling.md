@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/dependencies-via-tooling.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/dependencies-via-tooling.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Dependencies change through the package manager, never by hand · F-024
 

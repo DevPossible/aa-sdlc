@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/test-responsibility.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/test-responsibility.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Development proves the requirement; Testing goes beyond it · F-042
 

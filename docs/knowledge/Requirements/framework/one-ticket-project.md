@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/one-ticket-project.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/one-ticket-project.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # One repository, one ticket project · F-035
 

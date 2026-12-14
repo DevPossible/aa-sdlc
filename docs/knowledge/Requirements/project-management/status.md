@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/project-management/status.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/project-management/status.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-pm-status reports status from the record, not from memory · F-057
 

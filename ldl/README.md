@@ -1,7 +1,9 @@
 # Authoring AA-SDLC requirements
 
-The SDK stores one feature per `requirements/<topic>/<name>.requirements.ton`.
-Edit that record to change behavior. Reviewers can read the
+The SDK stores one feature per `requirements/<topic>/<name>.requirements.ldl`.
+Use UTF-8 TON syntax and keep the existing `specVersion` when renaming a file.
+The [project guide](../docs/ldl-projects.md#upgrade-an-existing-ldl-project)
+covers older `.ton` and `.ldl.ton` workspaces. Reviewers can read the
 [generated pages](../docs/knowledge/Requirements/), including Draft and Retired
 scenarios. Only Approved scenarios reach [features](../features/).
 
@@ -15,14 +17,14 @@ global version is installed.
 ```powershell
 $ldl = '.config/node_modules/@devpossible/ldl/ldl.cjs'
 node $ldl version
-node $ldl links --workspace ldl/review.workspace.ton
-node $ldl impact --workspace ldl/review.workspace.ton 'aa-sdlc/framework@1.0.0#decision/ADR22'
-node $ldl impact --workspace ldl/review.workspace.ton 'F-094#scenario/F-094-02' --incoming
+node $ldl links --workspace ldl/review.workspace.ldl
+node $ldl impact --workspace ldl/review.workspace.ldl 'aa-sdlc/framework@1.0.0#decision/ADR22'
+node $ldl impact --workspace ldl/review.workspace.ldl 'F-094#scenario/F-094-02' --incoming
 ```
 
 The requirements workspace includes only feature records. The review workspace also
 includes governance. To work through MCP, use `node` with the absolute path to
-`ldl.cjs`, then `mcp --workspace <absolute path to review.workspace.ton> --stdio`.
+`ldl.cjs`, then `mcp --workspace <absolute path to review.workspace.ldl> --stdio`.
 Use `--read-only` for reviewers. Inspect the staged diff, validate and save before
 generating outputs. Unsaved buffers are private to the session.
 
@@ -41,10 +43,10 @@ generating outputs. Unsaved buffers are private to the session.
 3. Keep the decision, policy and scenario links current. An opinion tag applies
    to its scenario or all scenarios under the tagged feature. Record its
    `governs` relationship to each approved scenario. Use the
-   [checkpoint example](requirements/framework/checkpoint-full-suite.requirements.ton).
+   [checkpoint example](requirements/framework/checkpoint-full-suite.requirements.ldl).
 4. Obtain review of the actual file. For approval, pass the real ticket and review
    references and the SHA-256 of the reviewed bytes to the editor. Retire superseded
-   scenarios with a reason. See the [LDL review lifecycle](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/requirements.md).
+   scenarios with a reason. See the [LDL review lifecycle](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.10.0/docs/requirements.md).
 5. Run `./scripts/Sync-Ldl.ps1`, inspect the diff, then run
    `./scripts/Sync-Ldl.ps1 -Check`. Commit the sources and their generated files
    together. Build and unit checks run offline and never regenerate stale files.
@@ -53,7 +55,7 @@ For a ticket-specific preview, send the selected Gherkin to stdout. The full
 workspace owns the checked-in output directory.
 
 ```powershell
-$file = 'ldl/requirements/cli/init.requirements.ton'
+$file = 'ldl/requirements/cli/init.requirements.ldl'
 node $ldl gherkin $file --strict --scenario F-006-01
 node $ldl markdown $file
 ```
@@ -64,13 +66,13 @@ the repository root. LDL only prunes previously managed, unmodified features.
 Remove the related obsolete Markdown page after checking its source and links.
 
 ```powershell
-node $ldl gherkin --workspace ldl/requirements.workspace.ton --strict --out features --executor-tag '@cli' --executor-tag '@health' --executor-tag '@agent' --prune
+node $ldl gherkin --workspace ldl/requirements.workspace.ldl --strict --out features --executor-tag '@cli' --executor-tag '@health' --executor-tag '@agent' --prune
 ./scripts/Sync-Ldl.ps1
 ```
 
 ## Governance and history
 
-[framework.governance.ton](framework.governance.ton) contains the tenets and
+[framework.governance.ldl](framework.governance.ldl) contains the tenets and
 opinion policies. The two templates preserve section order, public headings
 and references for website generation. Add exactly one slot per new record.
 The governance library is a draft. Its version is independent of the CLI version.

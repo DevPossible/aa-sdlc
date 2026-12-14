@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/refinement/plan-work.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/refinement/plan-work.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-rf-plan-work turns an epic and its feature pages into stories · F-058
 

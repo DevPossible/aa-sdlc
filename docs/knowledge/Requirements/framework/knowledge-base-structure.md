@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/knowledge-base-structure.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/knowledge-base-structure.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # The knowledge base has one structure · F-084
 

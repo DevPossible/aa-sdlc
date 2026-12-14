@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/business-analysis/uat.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/business-analysis/uat.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ba-uat confirms with stakeholders that what was built is what they meant · F-005
 

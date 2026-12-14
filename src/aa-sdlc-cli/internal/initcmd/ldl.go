@@ -17,7 +17,7 @@ import (
 func ldlTools() []config.Tool {
 	return []config.Tool{
 		{Name: "PowerShell", Category: "shell", Version: "7.4", Check: "pwsh --version"},
-		{Name: "LDL", Category: "requirements", Version: "0.9.0", Check: "ldl version", Docs: "https://ldlspec.com/cli"},
+		{Name: "LDL", Category: "requirements", Version: "0.10.0", Check: "ldl version", Docs: "https://ldlspec.com/cli"},
 		{Name: "powershell-yaml", Category: "requirements", Check: "pwsh -NoProfile -Command \"Import-Module powershell-yaml -ErrorAction Stop\"", Docs: "https://www.powershellgallery.com/packages/powershell-yaml"},
 	}
 }
@@ -76,7 +76,7 @@ const requirementsWorkspace = `{
   format = "ldl-workspace-draft/1",
   folder = "requirements",
   recursive = true,
-  include = ["*.requirements.ton"]
+  include = ["*.requirements.ldl", "*.requirements.ton", "*.requirements.ldl.ton"]
 }
 `
 const reviewWorkspace = `{
@@ -84,9 +84,36 @@ const reviewWorkspace = `{
   format = "ldl-workspace-draft/1",
   folder = ".",
   recursive = true,
-  include = ["*.requirements.ton", "*.governance.ton"]
+  include = ["*.requirements.ldl", "*.requirements.ton", "*.requirements.ldl.ton", "*.governance.ldl", "*.governance.ton", "*.governance.ldl.ton"]
 }
 `
+
+// A second pair could silently switch an existing project to an empty scope.
+func existingWorkspaces(root *os.Root, source string) (bool, error) {
+	found := false
+	for _, ext := range []string{".ldl", ".ton", ".ldl.ton"} {
+		count := 0
+		for _, stem := range []string{"requirements.workspace", "review.workspace"} {
+			path := filepath.Join(source, stem+ext)
+			info, err := root.Lstat(path)
+			if os.IsNotExist(err) {
+				continue
+			}
+			if err != nil {
+				return false, err
+			}
+			if !info.Mode().IsRegular() {
+				return false, fmt.Errorf("expected a regular workspace file at %s", path)
+			}
+			count++
+		}
+		if count == 1 || (count == 2 && found) {
+			return false, fmt.Errorf("expected one matching requirements and review workspace pair in %s", source)
+		}
+		found = found || count == 2
+	}
+	return found, nil
+}
 
 func seedFile(root *os.Root, name, body string) error {
 	if err := root.MkdirAll(filepath.Dir(name), 0755); err != nil {
@@ -149,6 +176,10 @@ func InstallLDL(dir string, c *config.Config, init bool, out io.Writer) error {
 		return err
 	}
 	defer root.Close()
+	existing, err := existingWorkspaces(root, f["ldl"])
+	if err != nil {
+		return err
+	}
 	script := filepath.ToSlash(filepath.Join(f["scripts"], ScriptsFolder, "Sync-Ldl.ps1"))
 	if !init {
 		if _, err := root.Stat(script + ".sha256"); os.IsNotExist(err) {
@@ -159,7 +190,7 @@ func InstallLDL(dir string, c *config.Config, init bool, out io.Writer) error {
 	if err := deployLDLScript(root, script); err != nil {
 		return err
 	}
-	fmt.Fprintf(out, "  LDL 0.9.0, PowerShell 7.4 and powershell-yaml required. From project root run pwsh -File \"%s\" -Check in CI.\n", script)
+	fmt.Fprintf(out, "  LDL 0.10.0, PowerShell 7.4 and powershell-yaml required. From project root run pwsh -File \"%s\" -Check in CI.\n", script)
 	if !init {
 		return nil
 	}
@@ -169,13 +200,16 @@ func InstallLDL(dir string, c *config.Config, init bool, out io.Writer) error {
 	if err := seedFile(root, filepath.Join(filepath.Dir(script), ".gitattributes"), "Sync-Ldl.ps1 text eol=lf\n"); err != nil {
 		return err
 	}
-	for name, body := range map[string]string{
-		"requirements.workspace.ton": requirementsWorkspace,
-		"review.workspace.ton":       reviewWorkspace,
-		"requirements/.gitkeep":      "",
-		".gitattributes":             "*.ton text eol=lf\n",
-		"README.md":                  "Author *.requirements.ton under requirements/ using LDL 0.9.0. Start in Draft. Review the exact digest before approval. Use review.workspace.ton for MCP and links. Never edit generated Markdown or Gherkin.\n\nRun from the repository root with PowerShell 7 and powershell-yaml installed.\n\n    pwsh -File \"" + script + "\"\n    pwsh -File \"" + script + "\" -Check\n",
-	} {
+	seeds := map[string]string{
+		"requirements/.gitkeep": "",
+		".gitattributes":        "*.ldl text eol=lf\n*.ton text eol=lf\n",
+	}
+	if !existing {
+		seeds["requirements.workspace.ldl"] = requirementsWorkspace
+		seeds["review.workspace.ldl"] = reviewWorkspace
+		seeds["README.md"] = "Author *.requirements.ldl under requirements/ using LDL 0.10.0 and TON syntax. Start in Draft. Review the exact digest before approval. Use review.workspace.ldl for MCP and links. Never edit generated Markdown or Gherkin.\n\nRun from the repository root with PowerShell 7.4 and powershell-yaml installed.\n\n    pwsh -File \"" + script + "\"\n    pwsh -File \"" + script + "\" -Check\n"
+	}
+	for name, body := range seeds {
 		if err := seedFile(root, filepath.Join(f["ldl"], name), body); err != nil {
 			return err
 		}

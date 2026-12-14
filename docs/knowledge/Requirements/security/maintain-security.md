@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/security/maintain-security.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/security/maintain-security.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-sec-maintain-security keeps the released system safe and its evidence current · F-067
 

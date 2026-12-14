@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/business-analysis/refine-requirements.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/business-analysis/refine-requirements.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ba-refine-requirements turns draft scenarios into testable ones · F-004
 

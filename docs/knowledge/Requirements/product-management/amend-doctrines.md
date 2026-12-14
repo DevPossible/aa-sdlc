@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/product-management/amend-doctrines.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/product-management/amend-doctrines.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-pd-amend-doctrines changes one doctrine, from evidence, with a record · F-088
 

@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/technical-analysis/spike.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/technical-analysis/spike.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ta-spike answers a technical question inside a time box · F-075
 

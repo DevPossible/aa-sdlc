@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/extensibility.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/extensibility.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-fw-extend helps the user create extensions to the framework · F-027
 

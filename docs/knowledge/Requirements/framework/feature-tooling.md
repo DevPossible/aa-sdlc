@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/feature-tooling.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/feature-tooling.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Feature tooling preserves reviewed requirements · F-093
 

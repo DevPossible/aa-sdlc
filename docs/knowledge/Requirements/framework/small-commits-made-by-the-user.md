@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/small-commits-made-by-the-user.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/small-commits-made-by-the-user.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Small, cohesive commits under explicit user authorization · F-041
 

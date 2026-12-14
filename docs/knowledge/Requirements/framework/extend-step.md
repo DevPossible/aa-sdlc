@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/extend-step.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/extend-step.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-fw-extend walks a need to a valid, installable extension · F-026
 

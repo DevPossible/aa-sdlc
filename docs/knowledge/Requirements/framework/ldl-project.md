@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/ldl-project.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/ldl-project.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Select the project requirements source · F-095
 

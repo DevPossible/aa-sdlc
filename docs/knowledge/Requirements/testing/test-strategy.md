@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/testing/test-strategy.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/testing/test-strategy.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-qa-test-strategy decides what is tested where, and what is not · F-080
 

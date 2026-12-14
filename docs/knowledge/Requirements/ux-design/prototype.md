@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/ux-design/prototype.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/ux-design/prototype.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ux-prototype makes the requirement visible before it is built · F-081
 

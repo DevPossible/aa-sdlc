@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/release-management/rollback.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/release-management/rollback.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-rel-rollback returns production to the previous known-good release · F-062
 

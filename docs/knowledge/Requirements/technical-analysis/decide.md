@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/technical-analysis/decide.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/technical-analysis/decide.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ta-decide records one significant decision as a decision record · F-074
 

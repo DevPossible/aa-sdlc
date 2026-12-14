@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/support/triage.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/support/triage.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-sup-triage turns an incoming report into a ticket that can be acted on · F-072
 

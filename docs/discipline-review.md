@@ -251,7 +251,7 @@ Add a new opinion to the framework and put every piece of plumbing in place for 
 
 **Artifacts**
 
-- **Opinion entry** in ldl/framework.governance.ton and ldl/opinions.template.md, with the next O-nn id
+- **Opinion entry** in ldl/framework.governance.ldl and ldl/opinions.template.md, with the next O-nn id
   - Has stance, why, rejected, would-change-our-mind, and the requirements it cites
   - Listed in the README's up-front opinions list and in the design's opinions sentence
 - **Implied requirements and guidance** in docs/requirements.md, ldl/requirements/requirements/, docs/guidance.md
@@ -294,13 +294,13 @@ Add a new tenet to the framework: the principle itself, the scenarios that show 
 
 **Artifacts**
 
-- **Tenet entry** in ldl/framework.governance.ton and ldl/tenets.template.md, with the next T-nn id
+- **Tenet entry** in ldl/framework.governance.ldl and ldl/tenets.template.md, with the next T-nn id
   - A one-line statement in bold followed by a short paragraph of reasoning
   - The introductory sentence that groups tenets by purpose is updated to include it
   - The design's tenet range and any list of tenets elsewhere are updated
-- **Scenarios** in ldl/requirements/framework/<tenet-slug>.requirements.ton
+- **Scenarios** in ldl/requirements/framework/<tenet-slug>.requirements.ldl
   - Tagged with the tenet id; shows the principle applied in at least three concrete situations
-- **Citations and consistency** in workflow disciplines and steps; ldl/framework.governance.ton; docs/guidance.md
+- **Citations and consistency** in workflow disciplines and steps; ldl/framework.governance.ldl; docs/guidance.md
   - Every discipline or step the tenet governs cites it in its tenets list
   - No existing opinion or guidance contradicts it, or the contradiction is resolved in the same change
   - The decision log records it; the unit tier passes; the discipline review regenerates
@@ -385,7 +385,7 @@ Add a new process: an ordered set of existing or new steps toward a goal, with i
 - **Process definition** in src/aa-sdlc/workflow/processes/<id>.yaml
   - Has id, name, summary, ordered steps that all exist, process guidance ids, and an exit condition
   - Steps that did not exist were created with /aa-internal-new-step first
-- **Scenarios and documents** in ldl/requirements/framework/<process>.requirements.ton; docs/design.md 3.2 and decision log; docs/discipline-review.md
+- **Scenarios and documents** in ldl/requirements/framework/<process>.requirements.ldl; docs/design.md 3.2 and decision log; docs/discipline-review.md
   - The feature shows the process run end to end and shows any single step run alone (T-03)
   - The design names it if it is a core process; the decision log records it; the review regenerates; the unit tier passes
 
@@ -428,7 +428,7 @@ Add a new step to an existing discipline with all of its plumbing: the step defi
 - **Skill scaffold** in src/aa-sdlc/skills/<discipline>/<step>/SKILL.md
   - Frontmatter name equals the step id, description is present, and aa.requires equals the step's requires
   - Body cites the step's guidance by id and states the artifacts and their locations
-- **Scenarios** in ldl/requirements/<discipline>/<step>.requirements.ton
+- **Scenarios** in ldl/requirements/<discipline>/<step>.requirements.ldl
   - Tagged with the discipline and step; shows the command run with an anchor, without one where anchor is optional, and reporting a failure faithfully
 - **Documents and review** in docs/guidance.md for promoted guidance; docs/requirements.md and ldl/requirements/requirements/ for new requirements; docs/design.md; docs/discipline-review.md
   - New shared guidance has an id; new requirements have scenarios; the design's step map is updated if the step traces to the methodology

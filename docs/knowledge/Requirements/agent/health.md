@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/agent/health.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/agent/health.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-fw-health reports every declared requirement · F-001
 

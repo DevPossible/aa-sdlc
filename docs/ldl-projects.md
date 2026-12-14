@@ -1,6 +1,6 @@
 # Use LDL in an AA-SDLC project
 
-The opt-in workflow uses LDL 0.9.0, Git, PowerShell 7.4 or later and
+The opt-in workflow uses LDL 0.10.0, Git, PowerShell 7.4 or later and
 `powershell-yaml`. Use a verified native [LDL release](https://ldlspec.com/cli)
 or Node.js 22+ with the pinned npm package. A server is optional. Check the CLI
 version on the machine running the hook as well as in CI.
@@ -11,7 +11,7 @@ From a new project directory using the AA build containing this change, run the 
 
 ```powershell
 Install-Module powershell-yaml -Scope CurrentUser
-npm install -g @devpossible/ldl@0.9.0
+npm install -g @devpossible/ldl@0.10.0
 ldl version
 aa init -requirements ldl
 $sync = './scripts/aa-sdlc/Sync-Ldl.ps1'
@@ -35,10 +35,34 @@ The root build stubs still require project-specific implementation. Add the chec
 to build lint and to the merge pipeline. The [SDK](../ldl/README.md) uses its own
 generator for the extra registry and executor checks.
 
+## Upgrade an existing LDL project
+
+Install LDL 0.10.0 locally and in CI, then run `aa update`. Review the LDL tool
+version in `aa.config.yaml` and any project-specific pins. Keep existing workspaces
+as a matching pair. The helper reads `.ton` and `.ldl.ton` projects, and never
+renames your files. Use the actual filenames in commands and MCP configuration.
+
+New files use UTF-8 TON syntax and the `.ldl` extension. Keep `specVersion` at
+`"1.0"` without an entity key registry or `"1.1"` with one. LDL's default project
+manifest is `project.ldl` at the project root. AA uses two explicit workspaces
+under `ldl/` and does not require a project manifest.
+
+To migrate filenames, first run the existing checks and save a clean baseline.
+Rename each source once, preserving its bytes and IDs. Use `*.requirements.ldl`
+and `*.governance.ldl`. Rename both workspaces to `requirements.workspace.ldl`
+and `review.workspace.ldl`. Update the recursive include lists in the
+[requirements workspace](../ldl/requirements.workspace.ldl) and the
+[review workspace](../ldl/review.workspace.ldl) to cover the extensions in use.
+Keep the same requirements filters in each.
+Update exact paths in CI, MCP, links and Git attributes. Run the helper, inspect
+the updated manifest and review pages, compare the generated features, and run
+`& $sync -Check -Base HEAD` before committing. Refresh reviewed snapshots after
+reviewing the changed source paths. Never keep two copies of the same feature.
+
 ## Review one ticket
 
 ```powershell
-$file = 'ldl/requirements/receipts.requirements.ton'
+$file = 'ldl/requirements/receipts.requirements.ldl'
 ldl create $file --id F-001 --title 'Order receipts' --path orders/receipts.feature
 ldl add $file scenario F-001-01 --title 'Show the order number' --steps 'When I submit an order' --steps 'Then I see its order number'
 & $sync
@@ -92,8 +116,8 @@ scenario IDs and manifest hash. Rerun affected proof after changes.
 
 ## Governance and agent access
 
-Use a project-owned `ldl/<name>.governance.ton`. Start with the structure in the
-[LDL example](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.9.0/docs/examples/checkpoints.governance.ton)
+Use a project-owned `ldl/<name>.governance.ldl`. Start with the structure in the
+[LDL example](https://github.com/DevPossible/LogicDefinitionLibrary/blob/v0.10.0/docs/examples/checkpoints.governance.ldl)
 and replace all illustrative IDs, decisions, license, results and evidence with the
 project's own records. Keep the library Draft while under review. Record supported
 doctrines there, link the mission, audience and non-goals from Overview, and preserve
@@ -101,9 +125,9 @@ immutable decision numbers, dates, rationale, alternatives and scoped successors
 Use public IDs in tickets and typed relationships. Keys such as SC1 are file-local.
 
 ```powershell
-ldl links --workspace ldl/review.workspace.ton
-ldl impact --workspace ldl/review.workspace.ton 'F-001#scenario/F-001-01' --incoming
-ldl mcp --workspace ldl/review.workspace.ton --stdio --read-only
+ldl links --workspace ldl/review.workspace.ldl
+ldl impact --workspace ldl/review.workspace.ldl 'F-001#scenario/F-001-01' --incoming
+ldl mcp --workspace ldl/review.workspace.ldl --stdio --read-only
 ```
 
 Configure the agent with absolute executable and workspace paths. Allow writing

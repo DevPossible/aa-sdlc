@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/one-person-or-fifteen.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/one-person-or-fifteen.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # One person or fifteen, the same framework · F-034
 

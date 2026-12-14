@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/doctrines.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/doctrines.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Every product has doctrines, and every requirement is checked against them · F-087
 

@@ -3,5 +3,5 @@
   format = "ldl-workspace-draft/1",
   folder = "requirements",
   recursive = true,
-  include = ["*.requirements.ton"]
+  include = ["*.requirements.ldl", "*.requirements.ton", "*.requirements.ldl.ton"]
 }

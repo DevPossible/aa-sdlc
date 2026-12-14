@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/cli/plugin.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/cli/plugin.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # aa plugin manages plugins at a scope · F-007
 

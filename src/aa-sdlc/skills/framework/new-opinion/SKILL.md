@@ -43,7 +43,7 @@ Ask for anything missing before writing:
    user until it does not. If it is really guidance or a tenet, say so and stop.
 2. **Take the next id.** Read `docs/opinions.md`, find the highest `O-nn`, use the next
    number. Never reuse or renumber.
-3. **Write the entry** as a policy in `ldl/framework.governance.ton`. Include the stance,
+3. **Write the entry** as a policy in `ldl/framework.governance.ldl`. Include the stance,
    rationale, rejected alternatives and what would prompt review. Add the ID to the
    opinions set. In `ldl/opinions.template.md` add a heading, `{{O-nn}}` and the references
    in the relevant group. Update its lead sentence.
@@ -53,15 +53,16 @@ Ask for anything missing before writing:
    right table in `docs/requirements.md` with the next `R-nn`, then add a met scenario and an
    unmet scenario to the matching record under `ldl/requirements/requirements/`,
    tagged `@R-nn`, the level, and `@O-nn`. If `aa init` should lay it down, add a scenario to
-   `ldl/requirements/cli/init.requirements.ton`.
-6. **Create implied guidance.** For each practice the stance demands, add a row to
-   `docs/guidance.md` with the next `G-nn`, then cite it from every step it applies to by
+   `ldl/requirements/cli/init.requirements.ldl`.
+6. **Create implied guidance.** For each practice the stance demands, add the next
+   `G-nn` rule to `ldl/framework.governance.ldl` with a slot in `ldl/guidance.template.md`.
+   Cite it from every step it applies to by
    editing that step's `guidance:` list in `src/aa-sdlc/workflow/steps/<step>.yaml`. Add the
-   new requirement ids to those steps' `requires:` lists. Run `scripts/Sync-SkillGuidance.ps1`
-   so every affected skill carries the new text verbatim; the unit tier fails until it does.
+   new requirement ids to those steps' `requires:` lists. Run `./scripts/Sync-Ldl.ps1`
+   followed by `./scripts/Sync-SkillGuidance.ps1` to refresh the registry and skills.
 7. **Update the config format** in `docs/formats.md` if the stance needs a new
    `aa.config.yaml` key, with a comment citing `O-nn`.
-8. **Draft the feature** in `ldl/requirements/framework/<slug>.requirements.ton`.
+8. **Draft the feature** in `ldl/requirements/framework/<slug>.requirements.ldl`.
    Follow `ldl/README.md`, tag it `@framework @agent @O-nn` and give at least three
    scenarios with observable results. Link the policy to the scenarios and run
    `./scripts/Sync-Ldl.ps1`.

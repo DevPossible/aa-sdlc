@@ -41,11 +41,11 @@ Page-specific instructions apply only to `pages` or an absent setting.
    covers the principle, propose strengthening its text instead of adding a new one, and stop
    unless the user insists.
 3. **Draft the scenarios first.** Follow `ldl/README.md` and create
-   `ldl/requirements/framework/<slug>.requirements.ton` with the next public IDs.
+   `ldl/requirements/framework/<slug>.requirements.ldl` with the next public IDs.
    Tag it `@framework @agent @T-nn` and show at least three concrete applications.
    If you cannot write three, the principle is too abstract to govern anything.
 4. **Record the tenet.** Add its statement, rationale and Draft status under the next
-   `T-nn` in `ldl/framework.governance.ton`. Add `{{T-nn}}` in `ldl/tenets.template.md`,
+   `T-nn` in `ldl/framework.governance.ldl`. Add `{{T-nn}}` in `ldl/tenets.template.md`,
    update the grouping sentence and run `./scripts/Sync-Ldl.ps1`.
 5. **Update ranges.** In `docs/design.md` section 2, extend the cited tenet range. Search
    the docs for any other list of tenets and add it.

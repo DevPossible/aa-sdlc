@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/implementation-planning/plan-implementation.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/implementation-planning/plan-implementation.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ip-plan-implementation writes down how before anyone builds · F-047
 

@@ -1,6 +1,6 @@
 # AA-SDLC Tenets
 
-**Status:** working draft. Edit [the governance source](../ldl/framework.governance.ton)
+**Status:** working draft. Edit [the governance source](../ldl/framework.governance.ldl)
 and run `./scripts/Sync-Ldl.ps1` to refresh this page.
 
 Tenets are the principles that govern how the SDK and everything in it is designed. They are

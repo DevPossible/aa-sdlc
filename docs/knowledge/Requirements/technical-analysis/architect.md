@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/technical-analysis/architect.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/technical-analysis/architect.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ta-architect decides the shape of the system with the reasons · F-073
 

@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/build-once-promote.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/build-once-promote.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Build once; promote the same artifact · F-018
 

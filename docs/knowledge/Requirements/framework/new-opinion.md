@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/new-opinion.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/new-opinion.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-internal-new-opinion adds an opinion with all of its plumbing · F-030
 

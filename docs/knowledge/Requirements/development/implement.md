@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/development/implement.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/development/implement.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-dev-implement builds a ticket with the tests that prove it · F-012
 

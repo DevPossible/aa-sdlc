@@ -24,7 +24,7 @@ if ($Destination) {
     if ((Test-Path -LiteralPath $target) -or $target.StartsWith($source + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
         throw 'Use a new scratch destination outside the source tree.'
     }
-    if ((& $Cli version) -ne '0.9.0' -or $LASTEXITCODE) { throw 'LDL 0.9.0 is required for conversion.' }
+    if ((& $Cli version) -ne '0.10.0' -or $LASTEXITCODE) { throw 'LDL 0.10.0 is required for conversion.' }
 }
 
 function ConvertTo-LdlProposal($Feature, $OutputPath, $History, $SourceReference) {
@@ -98,7 +98,7 @@ if ($Destination) {
     New-Item -ItemType Directory -Path $target -ErrorAction Stop | Out-Null
     if (!($report | Where-Object problem)) {
         foreach ($item in $report) {
-            $output = Join-Path $target ('requirements/' + ($item.path -creplace '\.feature$', '.requirements.ton'))
+            $output = Join-Path $target ('requirements/' + ($item.path -creplace '\.feature$', '.requirements.ldl'))
             [IO.Directory]::CreateDirectory((Split-Path $output)) | Out-Null
             [IO.File]::WriteAllText($output, $proposals[$item.path])
             & $Cli read $output | Out-Null

@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/cli/update.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/cli/update.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # aa update brings the install up to the package version · F-009
 

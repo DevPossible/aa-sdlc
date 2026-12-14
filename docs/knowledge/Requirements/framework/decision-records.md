@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/decision-records.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/decision-records.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Decisions are decision records · F-023
 

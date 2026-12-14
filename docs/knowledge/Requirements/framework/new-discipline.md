@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/new-discipline.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/new-discipline.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-internal-new-discipline adds a discipline that can be reviewed on day one · F-029
 

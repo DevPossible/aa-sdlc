@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/goals-before-mockups.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/goals-before-mockups.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # A requirement starts with written goals; the mock-up comes after · F-028
 

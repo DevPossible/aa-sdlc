@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/product-management/prioritise.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/product-management/prioritise.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-pd-prioritise orders the backlog and records why · F-054
 

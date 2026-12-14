@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/version-everything.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/version-everything.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Version everything needed to build and operate the software · F-044
 

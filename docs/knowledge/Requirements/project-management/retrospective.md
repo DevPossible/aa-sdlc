@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/project-management/retrospective.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/project-management/retrospective.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-pm-retrospective turns the record of a period into a few improvements with owners · F-056
 

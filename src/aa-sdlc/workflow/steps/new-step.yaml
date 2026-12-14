@@ -24,7 +24,7 @@ artifacts:
       - Frontmatter name equals the step id, description is present, and aa.requires equals the step's requires
       - Body cites the step's guidance by id and states the artifacts and their locations
   - name: Scenarios
-    location: ldl/requirements/<discipline>/<step>.requirements.ton
+    location: ldl/requirements/<discipline>/<step>.requirements.ldl
     acceptance:
       - Tagged with the discipline and step; shows the command run with an anchor, without one where anchor is optional, and reporting a failure faithfully
   - name: Documents and review

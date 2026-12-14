@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/discipline-subagents.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/discipline-subagents.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Each delivery discipline has a generated subagent, and every step works without one · F-086
 

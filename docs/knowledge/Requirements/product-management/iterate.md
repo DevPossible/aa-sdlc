@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/product-management/iterate.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/product-management/iterate.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-pd-iterate turns feedback into decisions and a roadmap update · F-053
 

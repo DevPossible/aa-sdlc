@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/documentation/document-feature.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/documentation/document-feature.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-doc-document-feature documents a ticket from its scenarios · F-016
 

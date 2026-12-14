@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/pipeline-runs-locally.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/pipeline-runs-locally.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Every pipeline step runs locally, exactly · F-036
 

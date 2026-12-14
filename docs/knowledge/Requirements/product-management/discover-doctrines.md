@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/product-management/discover-doctrines.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/product-management/discover-doctrines.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-pd-discover-doctrines proposes doctrines from what the project already shows · F-091
 

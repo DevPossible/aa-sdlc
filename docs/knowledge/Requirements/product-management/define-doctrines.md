@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/product-management/define-doctrines.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/product-management/define-doctrines.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-pd-define-doctrines writes the product's first set of doctrines · F-090
 

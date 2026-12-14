@@ -95,7 +95,7 @@ Describe 'Install from the packed npm tarballs' -Skip:(-not $script:havePack) {
         Push-Location $dir
         try {
             $sync = './scripts/aa-sdlc/Sync-Ldl.ps1'
-            $file = 'ldl/requirements/first.requirements.ton'
+            $file = 'ldl/requirements/first.requirements.ldl'
             & $sync -Cli $cli -Check
             Get-Content .claude/skills/aa-dev-implement/SKILL.md -Raw | Should -Match 'requirements: ldl'
             Get-Content .claude/skills/aa-guidance/SKILL.md -Raw | Should -Match 'LDL workflow'

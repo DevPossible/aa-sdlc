@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/refinement/refine-ticket.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/refinement/refine-ticket.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-rf-refine-ticket brings one ticket to the definition of ready · F-059
 

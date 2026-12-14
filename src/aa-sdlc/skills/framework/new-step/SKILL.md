@@ -49,7 +49,7 @@ Page-specific instructions apply only to `pages` or an absent setting.
    `implement.yaml`. Quote any list item containing a colon followed by a space.
 4. **Guidance rules.** Name tool categories, never tools (T-01); if the step needs a tool
    category, add a requirement and cite it. Promote an inline item to a `G-nn` in
-   `ldl/framework.governance.ton` with a slot in `ldl/guidance.template.md` only when a
+   `ldl/framework.governance.ldl` with a slot in `ldl/guidance.template.md` only when a
    second step shares it. Otherwise keep it inline. For an
    anchored step, always cite G-22 (read the ticket first) and G-12 (update it last). The
    skill's Guidance section is written by `scripts/Sync-SkillGuidance.ps1` from these lists;
@@ -67,7 +67,7 @@ Page-specific instructions apply only to `pages` or an absent setting.
    begins with reading the anchor ticket and verifying the requirement sources it links to (G-54) when
    anchor is required and ends with updating it,
    the artifacts and their locations, and a report section. Cite guidance by id.
-8. **Draft the feature** in `ldl/requirements/<discipline>/<id>.requirements.ton`
+8. **Draft the feature** in `ldl/requirements/<discipline>/<id>.requirements.ldl`
    following `ldl/README.md`. Tag the discipline, step and executor. Cover the command
    with an anchor, without one if optional, each artifact and a reported failure.
    Run `./scripts/Sync-Ldl.ps1` to publish the review page and approved scenarios.

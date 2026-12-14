@@ -399,8 +399,8 @@ folders:
 ```
 
 Paths are relative to the project root. Keep sources, outputs and scripts disjoint.
-The LDL root holds `requirements.workspace.ton` for strict generation and
-`review.workspace.ton` for review and links. Each feature specifies a unique
+The LDL root holds `requirements.workspace.ldl` for strict generation and
+`review.workspace.ldl` for review and links. Each feature specifies a unique
 relative `.feature` path inside the output root. Review Markdown mirrors that path.
 The full export owns `ldl-gherkin.json`. The [project guide](ldl-projects.md)
 covers approval, hooks, evidence, supported imports and recovery.

@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/proportionate-delivery.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/proportionate-delivery.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Proportionate delivery and early integration · F-092
 

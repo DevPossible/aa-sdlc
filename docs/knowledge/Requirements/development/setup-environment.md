@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/development/setup-environment.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/development/setup-environment.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-dev-setup-environment makes a fresh clone buildable and testable · F-015
 

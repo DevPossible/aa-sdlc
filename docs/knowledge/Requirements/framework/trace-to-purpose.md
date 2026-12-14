@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/trace-to-purpose.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/trace-to-purpose.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Every change traces back to its purpose · F-043
 

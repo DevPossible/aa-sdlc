@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/project-management/plan-iteration.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/project-management/plan-iteration.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-pm-plan-iteration commits ready tickets to an iteration against computed capacity · F-055
 

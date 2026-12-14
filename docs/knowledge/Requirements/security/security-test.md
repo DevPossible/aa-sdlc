@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/security/security-test.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/security/security-test.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-sec-security-test proves the built system against the threat model · F-068
 

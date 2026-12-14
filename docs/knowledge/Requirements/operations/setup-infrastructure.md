@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/operations/setup-infrastructure.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/operations/setup-infrastructure.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ops-setup-infrastructure defines the environments as code · F-049
 

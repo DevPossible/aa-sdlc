@@ -4,7 +4,7 @@
 BeforeAll {
     $repo = (Resolve-Path "$PSScriptRoot/../..").Path
     $script:sync = Join-Path $repo 'scripts/Sync-Ldl.ps1'
-    $script:inputFile = 'ldl/requirements/cli/check.requirements.ton'
+    $script:inputFile = 'ldl/requirements/cli/check.requirements.ldl'
     $script:fixture = @'
 {
   specVersion = "1.0", format = "ldl-requirements-draft/1",
@@ -33,7 +33,7 @@ Describe 'LDL governance' {
         $arch = [Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant().Replace('x64', 'amd64')
         $cli = "$repo/.config/node_modules/@devpossible/ldl/native/ldl-$platform-$arch"
         if ($IsWindows) { $cli += '.exe' }
-        $library = & $cli read "$repo/ldl/framework.governance.ton" | ConvertFrom-Json -AsHashtable
+        $library = & $cli read "$repo/ldl/framework.governance.ldl" | ConvertFrom-Json -AsHashtable
         $LASTEXITCODE | Should -Be 0
         foreach ($decision in Get-ChildItem "$repo/docs/decisions/0*.md") {
             $number = $decision.Name.Substring(0, 4)
@@ -55,7 +55,7 @@ Describe 'LDL project sync' {
     BeforeEach {
         $project = Join-Path $TestDrive ([guid]::NewGuid().ToString())
         New-Item -ItemType Directory -Path "$project/ldl/requirements/cli" -Force | Out-Null
-        Copy-Item "$repo/ldl/*.ton", "$repo/ldl/*.template.md" -Destination "$project/ldl"
+        Copy-Item "$repo/ldl/*.ldl", "$repo/ldl/*.template.md" -Destination "$project/ldl"
         Set-Content -LiteralPath "$project/$inputFile" -Value $fixture -NoNewline
     }
 

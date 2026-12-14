@@ -42,12 +42,26 @@ function Test-RootPath([string]$Path) {
     }
 }
 
-function Test-Workspace([string]$File, [string]$Folder, [string]$Patterns) {
+function Get-WorkspacePattern([string]$File, [string]$Folder, [string[]]$Kinds) {
     $workspace = Invoke-ProjectLdl read $File | ConvertFrom-Json
-    if ($workspace.folder -cne $Folder -or !$workspace.recursive -or ($workspace.include -join ',') -cne $Patterns -or
+    $allowed = foreach ($kind in $Kinds) {
+        foreach ($ext in $extensions) { "*.$kind.$ext" }
+    }
+    if ($workspace.folder -cne $Folder -or !$workspace.recursive -or
+        @($workspace.include | Where-Object { $_ -cnotin $allowed }).Count -or
         @($workspace.PSObject.Properties.Name | Where-Object { $_ -notin 'specVersion', 'format', 'folder', 'include', 'recursive' }).Count) {
         throw "Unexpected workspace scope in $File. Restore the full project workspace."
     }
+    foreach ($kind in $Kinds) {
+        if (!($workspace.include -clike "*.$kind.*")) { throw "Missing $kind workspace scope in $File." }
+    }
+    $workspace.include
+}
+
+function Get-WorkspaceFile([string]$Name) {
+    $matchesFound = @($extensions | ForEach-Object { "$source/$Name.workspace.$_" } | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf })
+    if ($matchesFound.Count -ne 1) { throw "Expected one $Name workspace in $source." }
+    $matchesFound[0]
 }
 
 function Get-ScenarioRecord($Document, $Scenario) {
@@ -66,10 +80,10 @@ function Test-PreviousReview([string]$Revision) {
     $paths = git -C $repo -c core.quotepath=false ls-tree -r --name-only $commit -- "$source/requirements"
     if ($LASTEXITCODE) { throw 'Cannot inspect base requirements.' }
     foreach ($path in $paths) {
-        if ($path -cnotlike '*.requirements.ton') { continue }
+        if ($path -cnotmatch '\.requirements\.(ldl(\.ton)?|ton)$') { continue }
         $old = git -C $repo show "${commit}:$path"
         if ($LASTEXITCODE) { throw "Cannot inspect $path" }
-        $copy = Join-Path $temp 'base.requirements.ton'
+        $copy = Join-Path $temp 'base.requirements.ldl'
         [IO.File]::WriteAllText($copy, ($old -join "`n"))
         $doc = Invoke-ProjectLdl read $copy | ConvertFrom-Json
         if (!$ids.ContainsKey($doc.feature.id)) { throw "Missing feature $($doc.feature.id). Preserve history." }
@@ -100,7 +114,7 @@ function Sync-Page([string]$Path, [string]$Text) {
 
 if ($Staged -and !$Check) { throw '-Staged requires -Check.' }
 if ($Snapshot) { $Check = $true }
-if ((Invoke-ProjectLdl version) -cne '0.9.0') { throw 'Expected LDL 0.9.0. Supply its executable with -Cli.' }
+if ((Invoke-ProjectLdl version) -cne '0.10.0') { throw 'Expected LDL 0.10.0. Supply its executable with -Cli.' }
 if ($Evidence) { $proof = Get-Content -LiteralPath $Evidence -Raw | ConvertFrom-Json -AsHashtable }
 [IO.Directory]::CreateDirectory($temp) | Out-Null
 Push-Location $repo
@@ -131,8 +145,17 @@ try {
             }
         }
     }
-    Test-Workspace "$source/requirements.workspace.ton" 'requirements' '*.requirements.ton'
-    Test-Workspace "$source/review.workspace.ton" '.' '*.requirements.ton,*.governance.ton'
+    $extensions = 'ldl', 'ton', 'ldl.ton'
+    $requirementsWorkspace = Get-WorkspaceFile 'requirements'
+    $reviewWorkspace = Get-WorkspaceFile 'review'
+    if ($reviewWorkspace -cne $requirementsWorkspace.Replace('/requirements.workspace.', '/review.workspace.')) {
+        throw 'Expected matching requirements and review workspace extensions.'
+    }
+    $patterns = @(Get-WorkspacePattern $requirementsWorkspace 'requirements' 'requirements')
+    $reviewPatterns = @(Get-WorkspacePattern $reviewWorkspace '.' @('requirements', 'governance'))
+    if (Compare-Object $patterns @($reviewPatterns -clike '*.requirements.*') -CaseSensitive) {
+        throw 'Requirements and review workspace scopes disagree.'
+    }
     if (!(Test-Path -LiteralPath "$source/requirements" -PathType Container)) { throw 'Missing requirements folder.' }
     $ids = @{}
     $records = [ordered]@{}
@@ -140,15 +163,16 @@ try {
     $pages = @{}
     $governance = [ordered]@{}
     $approved = 0
-    $files = @(Get-ChildItem -LiteralPath $source -Filter '*.ton' -File -Force -Recurse | Sort-Object FullName)
+    $files = @(Get-ChildItem -LiteralPath $source -File -Force -Recurse | Where-Object { $_.Extension -in '.ldl', '.ton' } | Sort-Object FullName)
     foreach ($file in $files) {
         $inputPath = [IO.Path]::GetRelativePath($PWD.Path, $file.FullName).Replace('\', '/')
-        if ($inputPath -cin "$source/requirements.workspace.ton", "$source/review.workspace.ton") { continue }
-        if ($inputPath -clike '*.governance.ton') {
+        if ($inputPath -cin $requirementsWorkspace, $reviewWorkspace) { continue }
+        if (!($reviewPatterns | Where-Object { $file.Name -clike $_ })) { throw "Unexpected LDL input $inputPath. Check workspace scope." }
+        if ($file.Name -cmatch '\.governance\.(ldl(\.ton)?|ton)$') {
             $governance[$inputPath] = Get-Digest (Invoke-ProjectLdl read $inputPath)
             continue
         }
-        if ($inputPath -cnotlike "$source/requirements/*.requirements.ton") { throw "Unexpected LDL input $inputPath" }
+        if ($inputPath -cnotlike "$source/requirements/*") { throw "Unexpected LDL input $inputPath" }
         $json = Invoke-ProjectLdl read $inputPath
         $sources[$inputPath] = Get-Digest $json
         $doc = $json | ConvertFrom-Json
@@ -170,8 +194,8 @@ try {
         }
     }
     if ($Base) { Test-PreviousReview $Base }
-    if ($ids.Count -or $governance.Count) { $null = Invoke-ProjectLdl links --workspace "$source/review.workspace.ton" }
-    $snapshotData = [ordered]@{ version = '0.9.0'; roots = $roots; sources = $sources; governance = $governance; scenarios = $records }
+    if ($ids.Count -or $governance.Count) { $null = Invoke-ProjectLdl links --workspace $reviewWorkspace }
+    $snapshotData = [ordered]@{ version = '0.10.0'; roots = $roots; sources = $sources; governance = $governance; scenarios = $records }
     if ($Evidence -and (Get-Digest $proof) -cne (Get-Digest $snapshotData)) { throw 'Reviewed snapshot differs from the candidate.' }
     if (Test-Path -LiteralPath $reviews) {
         foreach ($item in Get-ChildItem -LiteralPath $reviews -Filter '*.md' -Recurse -File) {
@@ -180,7 +204,7 @@ try {
         }
     }
     if ($approved) {
-        $options = @('gherkin', '--strict', '--workspace', "$source/requirements.workspace.ton", '--out', $features)
+        $options = @('gherkin', '--strict', '--workspace', $requirementsWorkspace, '--out', $features)
         if ($Check) { $options += '--check' }
         $manifest = Invoke-ProjectLdl @options | ConvertFrom-Json
         if ($manifest.documents.Count -ne $ids.Count) { throw 'Incomplete export. Check workspace membership.' }

@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/requirements/project.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/requirements/project.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Project requirements · F-065
 

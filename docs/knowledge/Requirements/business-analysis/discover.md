@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/business-analysis/discover.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/business-analysis/discover.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ba-discover captures what stakeholders need as draft scenarios · F-003
 

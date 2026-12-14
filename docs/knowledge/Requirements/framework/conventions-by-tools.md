@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/conventions-by-tools.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/conventions-by-tools.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Conventions are enforced by tools, not by people · F-022
 

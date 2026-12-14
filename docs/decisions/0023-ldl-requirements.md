@@ -21,7 +21,7 @@ has no model for those relationships.
 
 ## Decision
 
-Trial the third option in the SDK. The [governance library](../../ldl/framework.governance.ton)
+Trial the third option in the SDK. The [governance library](../../ldl/framework.governance.ldl)
 records ADR23 as a scoped amendment to ADR19. The existing F-037 page contracts,
 O-01, R-46 and the page helpers still describe the installed workflow.
 The SDK uses the LDL manifest for provenance instead of page headers.

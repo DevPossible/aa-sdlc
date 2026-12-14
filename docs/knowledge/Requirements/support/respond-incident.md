@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/support/respond-incident.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/support/respond-incident.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-sup-respond-incident contains an incident and keeps the record as it happens · F-071
 

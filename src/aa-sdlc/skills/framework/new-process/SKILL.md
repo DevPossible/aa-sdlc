@@ -46,7 +46,7 @@ Page-specific instructions apply only to `pages` or an absent setting.
 6. **Write the definition** at `src/aa-sdlc/workflow/processes/<id>.yaml` with `id`, `name`,
    `summary`, `methodology` (if it traces to a methodology phase), ordered `steps`, `guidance`
    ids, and `exit`. See `conception.yaml` for the shape.
-7. **Draft the feature** in `ldl/requirements/framework/<id>.requirements.ton`,
+7. **Draft the feature** in `ldl/requirements/framework/<id>.requirements.ldl`,
    tagged `@framework @agent @T-03`. Cover the full process, one middle step in
    isolation and the exit check. Follow `ldl/README.md` and run `./scripts/Sync-Ldl.ps1`.
 8. **Update the design.** If this is a core process, name it in `docs/design.md` section 3.2.

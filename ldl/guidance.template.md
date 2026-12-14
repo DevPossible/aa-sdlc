@@ -1,6 +1,6 @@
 # Guidance Registry
 
-Generated from [framework governance](../ldl/framework.governance.ton) and the
+Generated from [framework governance](../ldl/framework.governance.ldl) and the
 [registry template](../ldl/guidance.template.md). Run `./scripts/Sync-Ldl.ps1`
 before regenerating skills.
 

@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/development/finish-branch.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/development/finish-branch.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-dev-finish-branch takes a branch from green to merged · F-010
 

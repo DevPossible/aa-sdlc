@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/check-currency-before-starting.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/check-currency-before-starting.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # A refined ticket is checked against the repository before work starts · F-019
 

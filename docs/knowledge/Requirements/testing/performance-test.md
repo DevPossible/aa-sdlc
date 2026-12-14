@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/testing/performance-test.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/testing/performance-test.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-qa-performance-test measures the system against stated targets · F-079
 

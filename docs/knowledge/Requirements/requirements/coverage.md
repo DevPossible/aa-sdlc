@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/requirements/coverage.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/requirements/coverage.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Coverage requirements · F-063
 

@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/release-management/prepare-release.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/release-management/prepare-release.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-rel-prepare-release assembles everything needed to say ready or not yet · F-060
 

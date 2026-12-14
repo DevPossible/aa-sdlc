@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/product-management/define-outcome.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/product-management/define-outcome.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-pd-define-outcome writes down what an initiative is for and how we will know · F-052
 

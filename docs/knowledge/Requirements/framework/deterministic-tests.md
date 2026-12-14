@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/deterministic-tests.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/deterministic-tests.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Tests are deterministic and independent · F-025
 

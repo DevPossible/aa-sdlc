@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/testing/generate-tests.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/testing/generate-tests.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-qa-generate-tests tests what the requirement did not say · F-078
 

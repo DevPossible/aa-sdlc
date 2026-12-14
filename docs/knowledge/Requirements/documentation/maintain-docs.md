@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/documentation/maintain-docs.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/documentation/maintain-docs.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-doc-maintain-docs audits feature files and documentation against the feature pages · F-017
 

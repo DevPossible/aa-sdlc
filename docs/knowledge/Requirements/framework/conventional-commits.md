@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/framework/conventional-commits.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/framework/conventional-commits.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # Commit messages are Conventional Commits · F-021
 

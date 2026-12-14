@@ -14,7 +14,7 @@ features/
   <discipline>/   one feature per step
 ```
 
-Each topic maps `ldl/requirements/<topic>/<name>.requirements.ton` to its configured
+Each topic maps `ldl/requirements/<topic>/<name>.requirements.ldl` to its configured
 output path under `features/`.
 
 ## Conventions

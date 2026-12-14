@@ -26,7 +26,7 @@ down as the first proposals (config, folders, root script stubs), with consent.
 
 Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
 `src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
-Keep the chosen mode. Check LDL 0.9.0 and powershell-yaml, the workspace pair, staged hook and CI. Rehearse a conversion separately before switching an existing project.
+Keep the chosen mode. Check LDL 0.10.0 and powershell-yaml, the workspace pair, staged hook and CI. Rehearse a conversion separately before switching an existing project.
 Page-specific instructions apply only to `pages` or an absent setting.
 
 ## Procedure

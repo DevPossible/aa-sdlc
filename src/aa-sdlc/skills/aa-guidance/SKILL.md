@@ -39,11 +39,15 @@ the missing configuration. Never infer the mode from a global installation.
 ### LDL workflow
 
 1. For `requirements: ldl`, use `folders.ldl` (default `ldl/`). Read
-   `review.workspace.ton` for governance and requirements. Use a read-only MCP
-   session for review or run `ldl links --workspace ldl/review.workspace.ton` with
-   LDL 0.9.0. Resolve public IDs and inspect `ldl impact` in both directions.
+   `review.workspace.ldl` for governance and requirements. Use a read-only MCP
+   session for review or run `ldl links --workspace ldl/review.workspace.ldl` with
+   LDL 0.10.0. Resolve public IDs and inspect `ldl impact` in both directions.
+   Use the actual workspace pair in older `.ton` or `.ldl.ton` projects. Check the
+   include patterns before adding files. Keep one source per ID. The optional
+   root `project.ldl` manifest is separate from the review workspace.
    Check the ticket's source, governance, manifest and candidate revisions before reuse.
-2. Propose changes in `requirements/*.requirements.ton` including subfolders.
+2. Propose changes in `requirements/*.requirements.ldl` including subfolders.
+   Use TON syntax and preserve the document's specVersion (1.0 or 1.1).
    Start with `ldl create` and `ldl add` or scoped MCP. Preview creation before
    applying it. Creation persists immediately. Inspect, validate and save subsequent
    staged edits. On a conflict reread and reconcile every affected file.

@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/development/fix-bug.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/development/fix-bug.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-dev-fix-bug reproduces a defect before fixing its cause · F-011
 

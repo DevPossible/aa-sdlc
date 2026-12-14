@@ -1,6 +1,6 @@
 # AA-SDLC Opinions
 
-**Status:** working draft. Edit [the governance source](../ldl/framework.governance.ton) and run `./scripts/Sync-Ldl.ps1`.
+**Status:** working draft. Edit [the governance source](../ldl/framework.governance.ldl) and run `./scripts/Sync-Ldl.ps1`.
 
 The framework is opinionated, and we say so up front. An opinion is a deliberate stance the
 framework takes where reasonable alternatives exist, chosen so that every project using the

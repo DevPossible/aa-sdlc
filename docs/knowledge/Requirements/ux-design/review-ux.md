@@ -1,4 +1,4 @@
-<!-- Generated from ldl/requirements/ux-design/review-ux.requirements.ton by scripts/Sync-Ldl.ps1 -->
+<!-- Generated from ldl/requirements/ux-design/review-ux.requirements.ldl by scripts/Sync-Ldl.ps1 -->
 
 # /aa-ux-review-ux uses the built software the way a user would · F-082
 
