@@ -7,6 +7,53 @@ import (
 	"testing"
 )
 
+func TestProjectRequirementsMode(t *testing.T) {
+	path := filepath.Join(t.TempDir(), FileName)
+	for _, tc := range []struct {
+		scope, mode string
+		valid       bool
+	}{
+		{"project", "", true}, {"project", "pages", true}, {"project", "ldl", true},
+		{"user", "ldl", false}, {"team", "pages", false}, {"enterprise", "ldl", false},
+		{"project", "unknown", false},
+	} {
+		c := Config{Version: 1, Scope: tc.scope, Requirements: tc.mode, Folders: map[string]string{"ldl": "specs"}}
+		if err := Write(path, &c, "fixture"); err != nil {
+			t.Fatal(err)
+		}
+		got, err := Load(path)
+		if (err == nil) != tc.valid {
+			t.Fatalf("scope %s mode %q: %v", tc.scope, tc.mode, err)
+		}
+		if tc.valid {
+			defaults := Defaults()
+			merged, err := Merge(&defaults, got)
+			if err != nil || merged.Requirements != tc.mode || merged.Folders["ldl"] != "specs" {
+				t.Fatalf("lost project selection: %+v, %v", merged, err)
+			}
+		}
+	}
+}
+
+func TestUserScopeCannotOptProjectsIntoLDL(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("USERPROFILE", home)
+	t.Setenv("HOME", home)
+	path, err := UserPath()
+	if err != nil || path != filepath.Join(home, ".aa", FileName) {
+		t.Fatalf("unexpected user config %q: %v", path, err)
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte("version: 1\nscope: user\nrequirements: ldl\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LoadScopes(path); err == nil || !strings.Contains(err.Error(), "project scope") {
+		t.Fatalf("expected a project scope error, got %v", err)
+	}
+}
+
 func TestMerge_LaterScopeWins_ListsUnion_FoldersDeepMerge(t *testing.T) {
 	enterprise := &Config{Version: 1, Scope: "enterprise", Plugins: []PluginRef{{Name: "gitlab-flow"}}, Targets: []string{"claude-code"},
 		Conventions: Conventions{Commit: Commit{Types: []string{"feat", "fix"}}}, Folders: map[string]string{"documents": "documentation"}}

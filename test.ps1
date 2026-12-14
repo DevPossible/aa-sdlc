@@ -139,6 +139,11 @@ try {
         if ($LASTEXITCODE -ne 0) { throw '[harness] building the harness image failed.' }
         & docker run --rm -v "${linuxDir}:/aa:ro" -v "${PSScriptRoot}:/repo:ro" -v "${outDir}:/out" aa-sdlc-harnesses pwsh -NoProfile -File /repo/tests/harness/Test-Harness.ps1
         if ($LASTEXITCODE -ne 0) { throw "[harness] $LASTEXITCODE harness(es) failed; see .build/harness-out/harness-report.json." }
+        $report = Get-Content -LiteralPath (Join-Path $outDir 'harness-report.json') -Raw | ConvertFrom-Json
+        $installed = @($report.harnesses | Where-Object installed)
+        if (!$installed.Count -or ($installed | Where-Object { $_.problems.Count -or !$_.ldl -or !$_.project -or !$_.user -or !$_.uninstall })) {
+            throw '[harness] Incomplete or failed installation evidence. See .build/harness-out/harness-report.json.'
+        }
         Write-Host '[harness] every installed harness passed.' -ForegroundColor Green
     }
 } finally { Pop-Location }

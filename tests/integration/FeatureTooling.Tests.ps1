@@ -22,8 +22,14 @@ AfterAll {
 
 Describe 'Installed feature tooling' {
     It 'F-093-04 delivers exact source helper and manifest bytes through the CLI' {
+        $ldlProject = Join-Path $TestDrive 'ldl'
+        & $binary init -path $ldlProject -targets codex -requirements ldl -yes | Out-Null
+        $LASTEXITCODE | Should -Be 0
+        $ldlHelpers = Join-Path $ldlProject 'scripts/aa-sdlc'
         foreach ($source in Get-ChildItem -LiteralPath (Join-Path $repo 'src/aa-sdlc/scripts') -File) {
-            (Get-FileHash -LiteralPath (Join-Path $installed $source.Name)).Hash | Should -Be (Get-FileHash -LiteralPath $source.FullName).Hash
+            $expected, $other = if ($source.Name -eq 'Sync-Ldl.ps1') { $ldlHelpers, $installed } else { $installed, $ldlHelpers }
+            (Get-FileHash -LiteralPath (Join-Path $expected $source.Name)).Hash | Should -Be (Get-FileHash -LiteralPath $source.FullName).Hash
+            Test-Path -LiteralPath (Join-Path $other $source.Name) | Should -BeFalse
         }
     }
 

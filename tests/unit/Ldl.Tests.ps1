@@ -27,6 +27,30 @@ BeforeAll {
 '@
 }
 
+Describe 'LDL governance' {
+    It 'keeps numbered decisions, scoped amendments and workflow membership aligned' {
+        $platform = if ($IsWindows) { 'windows' } elseif ($IsMacOS) { 'darwin' } else { 'linux' }
+        $arch = [Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant().Replace('x64', 'amd64')
+        $cli = "$repo/.config/node_modules/@devpossible/ldl/native/ldl-$platform-$arch"
+        if ($IsWindows) { $cli += '.exe' }
+        $library = & $cli read "$repo/ldl/framework.governance.ton" | ConvertFrom-Json -AsHashtable
+        $LASTEXITCODE | Should -Be 0
+        foreach ($decision in Get-ChildItem "$repo/docs/decisions/0*.md") {
+            $number = $decision.Name.Substring(0, 4)
+            $entry = $library.decisions["ADR$([int]$number)"]
+            $entry.number | Should -Be $number
+            $entry.source | Should -Be "docs/decisions/$($decision.Name)"
+        }
+        $library.decisions.ADR22.amends | Should -Be ADR21
+        $library.decisions.ADR22.scope | Should -Match 'Timing'
+        $library.decisions.ADR24.status | Should -Be proposed
+        foreach ($set in Get-ChildItem "$repo/src/aa-sdlc/workflow/guidance-sets/*.yaml") {
+            $data = ConvertFrom-Yaml (Get-Content $set.FullName -Raw)
+            ($library.guidanceSets[$data.id] -join ',') | Should -Be ($data.guidance -join ',')
+        }
+    }
+}
+
 Describe 'LDL project sync' {
     BeforeEach {
         $project = Join-Path $TestDrive ([guid]::NewGuid().ToString())

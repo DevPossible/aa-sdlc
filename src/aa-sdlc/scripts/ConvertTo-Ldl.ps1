@@ -27,7 +27,7 @@ if ($Destination) {
     if ((& $Cli version) -ne '0.9.0' -or $LASTEXITCODE) { throw 'LDL 0.9.0 is required for conversion.' }
 }
 
-function ConvertTo-LdlProposal($Feature, $OutputPath, $History) {
+function ConvertTo-LdlProposal($Feature, $OutputPath, $History, $SourceReference) {
     $meta = [ordered]@{ id = $Feature.Id; title = $Feature.Name; path = $OutputPath }
     if ($Feature.Tags.Count) { $meta.tags = @($Feature.Tags) }
     if ($Feature.Description.Count) { $meta.description = $Feature.Description -join "`n" }
@@ -40,7 +40,11 @@ function ConvertTo-LdlProposal($Feature, $OutputPath, $History) {
             $keys["SC$($keys.Count)"] = "scenario/$($s.Id)"
             $History[$s.Id] = if ($Format -eq 'Pages') { $s.Status } else { 'Unknown' }
             $row = [ordered]@{ id = $s.Id; title = $s.Name; status = 'Draft' }
-            if ($s.Status -eq 'Retired') { $row.status = 'Retired'; $row.reason = 'Not recorded' }
+            if ($s.Status -eq 'Retired') {
+                $row.status = 'Retired'
+                $row.reason = 'Not recorded'
+                $row.source = "$SourceReference#$($s.Id)"
+            }
             if ($s.Tags.Count) { $row.tags = @($s.Tags) }
             if ($s.Steps.Count) { $row.steps = @($s.Steps | ForEach-Object { "$($_.Keyword) $($_.Text)" }) }
             if ($s.Kind -eq 'Scenario Outline') {
@@ -84,7 +88,7 @@ $report = @(
             if ($feature.Id -cnotmatch '^F-\d+$' -or $seen.ContainsKey($feature.Id)) { throw "Missing or duplicate feature ID '$($feature.Id)'." }
             if ($proposals.Contains($path)) { throw "Duplicate output path $path" }
             $seen[$feature.Id] = $true
-            $proposals[$path] = ConvertTo-LdlProposal $feature $path $item.history
+            $proposals[$path] = ConvertTo-LdlProposal $feature $path $item.history "sha256:$($item.sha256):$relative"
         } catch { $item.problem = $_.Exception.Message }
         [pscustomobject]$item
     }

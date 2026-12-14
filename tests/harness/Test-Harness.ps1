@@ -138,15 +138,17 @@ foreach ($t in $table) {
     if ($t.agents) { $checks += "$(@($t.agents.user)[0])/aa-dev$($t.agents.suffix)" }
     $missing = @($checks | Where-Object { -not (Test-Path (Join-Path $home1 $_)) })
     $r.user = ($setup.Exit -eq 0 -and $missing.Count -eq 0)
+    if ($setup.Exit) { $problems.Add("aa setup exited $($setup.Exit)") }
     foreach ($m in $missing) { $problems.Add("user scope: missing ~/$m") }
 
     # 2. Install at project scope, with the instruction-file block
     $repoDir = Join-Path $home1 'project'
     New-Item -ItemType Directory -Path $repoDir -Force | Out-Null
     & git -C $repoDir init -q 2>$null
-    $init = Invoke-Aa -HomeDir $home1 -Dir $repoDir -Arguments @('init', '-yes', '-ticket-project', 'ABC')
+    $init = Invoke-Aa -HomeDir $home1 -Dir $repoDir -Arguments @('init', '-targets', $t.id, '-yes', '-ticket-project', 'ABC')
+    if ($init.Exit) { $problems.Add("aa init exited $($init.Exit)") }
     $pSkill = Get-Planned @($t.skills.project)
-    $pChecks = @("$pSkill/aa-fw-health/SKILL.md")
+    $pChecks = @("$pSkill/aa-fw-health/SKILL.md", 'scripts/aa-sdlc/Sync-FeatureFiles.ps1')
     if ($t.commands) { $pChecks += "$($t.commands.project)/aa-fw-health.$ext" }
     if ($t.agents) { $pChecks += "$(@($t.agents.project)[0])/aa-dev$($t.agents.suffix)" }
     $pMissing = @($pChecks | Where-Object { -not (Test-Path (Join-Path $repoDir $_)) })
@@ -156,6 +158,19 @@ foreach ($t in $table) {
         if (-not ((Test-Path $file) -and ((Get-Content $file -Raw) -match 'aa-sdlc:begin'))) { $problems.Add("project scope: no AA-SDLC block in $($t.instructions)") }
     }
     $r.project = ($init.Exit -eq 0 -and $pMissing.Count -eq 0)
+
+    # Fresh noninteractive repositories have no pre-selected project targets.
+    $ldlDir = Join-Path $home1 'ldl-project'
+    New-Item -ItemType Directory -Path $ldlDir -Force | Out-Null
+    $ldl = Invoke-Aa -HomeDir $home1 -Dir $ldlDir -Arguments @('init', '-targets', $t.id, '-yes', '-requirements', 'ldl')
+    $r.ldl = $ldl.Exit -eq 0
+    foreach ($rel in 'ldl/review.workspace.ton', 'ldl/requirements.workspace.ton', 'scripts/aa-sdlc/Sync-Ldl.ps1', "$pSkill/aa-guidance/SKILL.md", "$pSkill/aa-dev-implement/SKILL.md") {
+        if (!(Test-Path -LiteralPath (Join-Path $ldlDir $rel))) {
+            $problems.Add("LDL project: missing $rel")
+            $r.ldl = $false
+        }
+    }
+    if ($ldl.Exit) { $problems.Add("aa init -requirements ldl exited $($ldl.Exit)") }
 
     # 2. Uninstall removes it again
     $un = Invoke-Aa -HomeDir $home1 -Dir $home1 -Arguments @('uninstall', '-targets', $t.id)

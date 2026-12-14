@@ -6,7 +6,7 @@
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$ScriptsRoot, [string]$ResultPath, [string]$RunId)
 $ErrorActionPreference = 'Stop'
-Import-Module (Join-Path $ScriptsRoot 'AaFeatures.psm1') -Force
+$script:featureModule = Import-Module (Join-Path $ScriptsRoot 'AaFeatures.psm1') -Force -PassThru
 $script:checks = 0
 $script:caseResults = [Collections.Generic.List[object]]::new()
 if ($ResultPath -and -not $RunId) { throw 'ResultPath requires a fresh RunId' }
@@ -29,7 +29,7 @@ function Assert-Rejected([scriptblock]$Action, [string]$Name) {
     Assert-Check $rejected $Name
 }
 function Read-TestPage([string]$Page) {
-    & (Get-Module AaFeatures) { param($Text) Read-FeaturePage -Markdown $Text } $Page
+    & $script:featureModule { param($Text) Read-FeaturePage -Markdown $Text } $Page
 }
 function Convert-TestPage([string]$Page) {
     ConvertFrom-FeaturePage -Markdown $Page -Source 'https://example.invalid/AP-18' -Version '7'

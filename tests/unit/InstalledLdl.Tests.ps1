@@ -15,6 +15,25 @@ BeforeAll {
         & $cli add $file scenario F-001-01 --title Order --steps 'When I order' --steps 'Then I get coffee' | Out-Null
     }
 
+    function Invoke-LdlSession([array]$Calls) {
+        $id = 1
+        $requests = @(
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"aa-test","version":"1"}}}'
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+            foreach ($call in $Calls) {
+                $id++
+                @{ jsonrpc = '2.0'; id = $id; method = 'tools/call'; params = $call } | ConvertTo-Json -Depth 10 -Compress
+            }
+        )
+        $replies = @($requests | & $cli mcp --folder ldl/requirements --stdio 2>$null | ForEach-Object { $_ | ConvertFrom-Json })
+        $LASTEXITCODE | Should -Be 0
+        $replies.Count | Should -Be ($Calls.Count + 1)
+        foreach ($reply in $replies | Select-Object -Skip 1) {
+            $reply.result.isError | Should -BeFalse
+            $reply.result.content[0].text | ConvertFrom-Json
+        }
+    }
+
     function New-Approval {
         New-Draft
         & $cli update $file scenario SC1 --status Approved --ticket TEST-1 --approval demo-review --if-sha256 (Get-FileHash $file).Hash.ToLowerInvariant() | Out-Null
@@ -32,6 +51,28 @@ Describe 'Consumer LDL workflow' {
         '* text=auto eol=lf' | Set-Content .gitattributes
     }
     AfterEach { Pop-Location }
+
+    It 'keeps MCP drafts private until save and distinguishes immediate creation from discard' {
+        $name = 'drink.requirements.ton'
+        $create = @{ name = 'ldl_create'; arguments = @{ file = $name; id = 'F-001'; title = 'Drink'; path = 'drink.feature' } }
+        $preview = Invoke-LdlSession @($create)
+        Test-Path $file | Should -BeFalse
+        $create.arguments.apply = $true
+        $create.arguments.ifSha256 = $preview.sha256
+        $add = @{ name = 'ldl_add'; arguments = @{
+                file = $name; kind = 'scenario'; id = 'F-001-01'
+                properties = @{ title = 'Order'; steps = @('When I order', 'Then I get coffee') }
+            }
+        }
+        $discard = @{ name = 'ldl_discard'; arguments = @{ file = $name } }
+        Invoke-LdlSession @($create, $add, $discard) | Out-Null
+        Get-Content $file -Raw | Should -Not -Match 'F-001-01'
+        $save = @{ name = 'ldl_save'; arguments = @{ file = $name } }
+        Invoke-LdlSession @($add, $save) | Out-Null
+        & $sync -Cli $cli
+        Get-Content docs/knowledge/Requirements/drink.md -Raw | Should -Match 'F-001-01'
+        Test-Path features/drink.feature | Should -BeFalse
+    }
 
     It 'rehearses page and Gherkin imports without promoting historical scenarios' {
         $convert = "$repo/src/aa-sdlc/scripts/ConvertTo-Ldl.ps1"
@@ -53,6 +94,11 @@ Describe 'Consumer LDL workflow' {
             $result.feature.background[0] | Should -Be 'Given beans'
         }
         { & $convert -SourceRoot features -Format Gherkin -Destination converted -Cli $cli } | Should -Throw '*new scratch*'
+        (Get-Content legacy/topic/page.md -Raw).Replace('Approved', 'Retired') | Set-Content legacy/topic/page.md
+        $retired = & $convert -SourceRoot legacy -Format Pages -Destination archived -Cli $cli
+        $archive = & $cli read archived/requirements/topic/drink.requirements.ton | ConvertFrom-Json
+        $archive.scenarios[0].status | Should -Be 'Retired'
+        $archive.scenarios[0].source | Should -Be "sha256:$($retired.sha256):topic/page.md#F-001-01"
         Copy-Item features/drink.feature features/duplicate.feature
         { & $convert -SourceRoot features -Format Gherkin -Destination blocked -Cli $cli } | Should -Throw '*Conversion blocked*'
         Test-Path blocked/requirements | Should -BeFalse

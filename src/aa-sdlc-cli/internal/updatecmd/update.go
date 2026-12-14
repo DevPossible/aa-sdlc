@@ -127,8 +127,8 @@ func Run(opts Options, out io.Writer) error {
 	if project.Requirements != "ldl" {
 		if err := initcmd.InstallScripts(dir, rel); err != nil {
 			return err
-			report("  refreshed %s/", filepath.ToSlash(rel))
 		}
+		report("  refreshed %s/", filepath.ToSlash(rel))
 	}
 	report("  config, documents, and feature files untouched")
 	if len(project.Plugins) > 0 {

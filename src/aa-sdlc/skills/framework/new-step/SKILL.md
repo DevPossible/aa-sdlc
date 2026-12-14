@@ -49,7 +49,8 @@ Page-specific instructions apply only to `pages` or an absent setting.
    `implement.yaml`. Quote any list item containing a colon followed by a space.
 4. **Guidance rules.** Name tool categories, never tools (T-01); if the step needs a tool
    category, add a requirement and cite it. Promote an inline item to a `G-nn` in
-   `docs/guidance.md` only when a second step shares it; otherwise keep it inline. For an
+   `ldl/framework.governance.ton` with a slot in `ldl/guidance.template.md` only when a
+   second step shares it. Otherwise keep it inline. For an
    anchored step, always cite G-22 (read the ticket first) and G-12 (update it last). The
    skill's Guidance section is written by `scripts/Sync-SkillGuidance.ps1` from these lists;
    run it rather than typing guidance text into the skill.

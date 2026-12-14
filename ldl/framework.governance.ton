@@ -496,6 +496,7 @@
     "ADR23" = {
       title = "Generate SDK feature files and review pages from repository requirements",
       number = "0023",
+      source = "docs/decisions/0023-ldl-requirements.md",
       status = "proposed",
       date = "2026-12-14",
       amends = "ADR19",
