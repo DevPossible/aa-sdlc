@@ -2,6 +2,7 @@
 # and docs/decisions/0001 and 0002.
 version: 1
 scope: project
+requirements: ldl
 targets:
   - claude-code
 plugins: []

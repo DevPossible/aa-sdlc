@@ -97,6 +97,11 @@ func Run(opts Options, out io.Writer) error {
 		return nil
 	}
 	scope := targets.ProjectScope(dir)
+	if project.Requirements == "ldl" {
+		if err := initcmd.InstallLDL(dir, project, false, out); err != nil {
+			return err
+		}
+	}
 	if len(targets.Snapshot(scope)) == 0 {
 		report("  %s has no project-scope install; nothing to update there", dir)
 		return nil
@@ -119,10 +124,12 @@ func Run(opts Options, out io.Writer) error {
 		scripts = f
 	}
 	rel := filepath.Join(scripts, initcmd.ScriptsFolder)
-	if err := initcmd.InstallScripts(dir, rel); err != nil {
-		return err
+	if project.Requirements != "ldl" {
+		if err := initcmd.InstallScripts(dir, rel); err != nil {
+			return err
+		}
+		report("  refreshed %s/", filepath.ToSlash(rel))
 	}
-	report("  refreshed %s/", filepath.ToSlash(rel))
 	report("  config, documents, and feature files untouched")
 	if len(project.Plugins) > 0 {
 		return plugincmd.Update("", plugincmd.Options{Scope: "project", Path: dir, Home: home, UserConfigPath: userPath}, out)

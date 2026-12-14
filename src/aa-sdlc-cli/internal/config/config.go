@@ -18,6 +18,7 @@ import (
 type Config struct {
 	Version        int               `yaml:"version"`
 	Scope          string            `yaml:"scope"`
+	Requirements   string            `yaml:"requirements,omitempty"`
 	Targets        []string          `yaml:"targets,omitempty"`
 	Plugins        []PluginRef       `yaml:"plugins,omitempty"`
 	PluginsExclude []string          `yaml:"plugins_exclude,omitempty"`
@@ -228,6 +229,9 @@ func Load(path string) (*Config, error) {
 	if c.Version == 0 {
 		return nil, fmt.Errorf("%s: missing version", path)
 	}
+	if c.Requirements != "" && (c.Scope != "project" || (c.Requirements != "ldl" && c.Requirements != "pages")) {
+		return nil, fmt.Errorf("%s: requirements must be pages or ldl at project scope", path)
+	}
 	return &c, nil
 }
 
@@ -272,6 +276,9 @@ func Merge(cfgs ...*Config) (*Config, error) {
 		}
 		out.Version = c.Version
 		out.Scope = c.Scope
+		if c.Scope == "project" {
+			out.Requirements = c.Requirements
+		}
 		out.Targets = union(out.Targets, c.Targets)
 		out.Plugins = mergePlugins(out.Plugins, c.Plugins)
 		out.PluginsExclude = union(out.PluginsExclude, c.PluginsExclude)

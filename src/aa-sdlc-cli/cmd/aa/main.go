@@ -86,6 +86,7 @@ func run(args []string) int {
 	case "init":
 		fs := flag.NewFlagSet("init", flag.ContinueOnError)
 		var o initcmd.Options
+		fs.StringVar(&o.Requirements, "requirements", "", "authoring mode for a new project: pages (default) or ldl")
 		fs.StringVar(&o.Path, "path", "", "repository to initialise (default: the current directory)")
 		fs.StringVar(&o.TicketProject, "ticket-project", "", "key of the one ticket project this repository maps to (O-09)")
 		fs.StringVar(&o.TicketURL, "ticket-url", "", "URL of the ticket project")

@@ -22,6 +22,7 @@ import (
 
 // Options are the flags aa init accepts.
 type Options struct {
+	Requirements   string
 	Path           string // repository to initialise; default the current directory
 	TicketProject  string // key of the one ticket project (O-09); prompted for if empty and interactive
 	TicketURL      string
@@ -39,6 +40,9 @@ type Options struct {
 
 // Run performs aa init and writes a report to out.
 func Run(opts Options, in io.Reader, out io.Writer) error {
+	if opts.Requirements != "" && opts.Requirements != "pages" && opts.Requirements != "ldl" {
+		return errors.New("choose -requirements pages or ldl")
+	}
 	if opts.Now == nil {
 		opts.Now = time.Now
 	}
@@ -98,6 +102,9 @@ func Run(opts Options, in io.Reader, out io.Writer) error {
 		"conventions.ticket.project is the ONE ticket project this repository maps to (O-09).\n" +
 		"Edit freely; aa init never overwrites this file."
 	created := existing == nil
+	if !created && opts.Requirements != "" && opts.Requirements != existing.Requirements && !(existing.Requirements == "" && opts.Requirements == "pages") {
+		return errors.New("aa init cannot switch an existing requirements source. Rehearse migration and review aa.config.yaml first")
+	}
 	if created {
 		project := *merged
 		project.Scope = "project"
@@ -107,6 +114,13 @@ func Run(opts Options, in io.Reader, out io.Writer) error {
 		// Tools and the stack from wider scopes are merged in when read, not copied here.
 		project.Targets = nil
 		project.Tools = nil
+		project.Requirements = opts.Requirements
+		if project.Requirements == "ldl" {
+			project.Tools = ldlTools()
+			if err := validateLayout(dir, projectFolders(&project)); err != nil {
+				return err
+			}
+		}
 		project.Stack = nil
 		// 3. The one ticket project (O-09, R-22): ask unless given.
 		key, url := opts.TicketProject, opts.TicketURL
@@ -146,6 +160,14 @@ func Run(opts Options, in io.Reader, out io.Writer) error {
 	for k, v := range existing.Folders {
 		folders[k] = v
 	}
+	ldl := existing.Requirements == "ldl"
+	if ldl {
+		// Use project paths only, including for projects with a minimal config.
+		folders = projectFolders(existing)
+		if err := validateLayout(dir, folders); err != nil {
+			return err
+		}
+	}
 	for _, key := range []string{"documents", "features", "scripts", "source", "tests"} {
 		mkdirReport(dir, folders[key], report)
 	}
@@ -155,7 +177,9 @@ func Run(opts Options, in io.Reader, out io.Writer) error {
 	if knowledge == "" {
 		knowledge = filepath.Join(folders["documents"], "knowledge")
 	}
-	mkdirReport(dir, filepath.Join(knowledge, "Requirements"), report)
+	if !ldl {
+		mkdirReport(dir, filepath.Join(knowledge, "Requirements"), report)
+	}
 	mkdirReport(dir, filepath.Join(folders["tests"], "integration"), report)
 	mkdirReport(dir, filepath.Join(folders["tests"], "e2e"), report)
 	decisions := folders["decisions"]
@@ -172,6 +196,9 @@ func Run(opts Options, in io.Reader, out io.Writer) error {
 		shell = "pwsh"
 	}
 	for _, stub := range stubs(shell) {
+		if ldl {
+			stub.body = strings.ReplaceAll(stub.body, "scripts/aa-sdlc/Test-FeatureProvenance.ps1", filepath.ToSlash(folders["scripts"])+"/aa-sdlc/Sync-Ldl.ps1 -Check")
+		}
 		writeIfMissing(dir, stub.name, stub.body, report)
 	}
 
@@ -196,21 +223,27 @@ func Run(opts Options, in io.Reader, out io.Writer) error {
 	// run them without the aa CLI, and a pre-commit hook that refuses a feature file not pulled
 	// from its page (T-12, R-46, R-47). Never overwrites a hook the project already has.
 	scriptsDir := filepath.Join(folders["scripts"], ScriptsFolder)
-	if err := InstallScripts(dir, scriptsDir); err != nil {
-		return err
-	}
-	report("  wrote %s/ (feature pages: pull, check, seed, assign ids)", filepath.ToSlash(scriptsDir))
-	if isDir(hooksDir) {
-		hookPath := filepath.Join(hooksDir, "pre-commit")
-		if _, err := os.Stat(hookPath); err != nil {
-			if err := os.WriteFile(hookPath, []byte(preCommitHook(filepath.ToSlash(scriptsDir), filepath.ToSlash(folders["features"]))), 0o755); err == nil {
-				report("  wrote .git/hooks/pre-commit (feature files must be pulled from their pages)")
-			}
-		} else if b, _ := os.ReadFile(hookPath); !strings.Contains(string(b), preCommitMarker) {
-			report("  .git/hooks/pre-commit exists and is not ours; add %s/Test-FeatureProvenance.ps1 to it (R-47)", filepath.ToSlash(scriptsDir))
+	if ldl {
+		if err := InstallLDL(dir, existing, true, out); err != nil {
+			return err
 		}
-	}
+	} else {
+		if err := InstallScripts(dir, scriptsDir); err != nil {
+			return err
+		}
+		report("  wrote %s/ (feature pages: pull, check, seed, assign ids)", filepath.ToSlash(scriptsDir))
+		if isDir(hooksDir) {
+			hookPath := filepath.Join(hooksDir, "pre-commit")
+			if _, err := os.Stat(hookPath); err != nil {
+				if err := os.WriteFile(hookPath, []byte(preCommitHook(filepath.ToSlash(scriptsDir), filepath.ToSlash(folders["features"]))), 0o755); err == nil {
+					report("  wrote .git/hooks/pre-commit (feature files must be pulled from their pages)")
+				}
+			} else if b, _ := os.ReadFile(hookPath); !strings.Contains(string(b), preCommitMarker) {
+				report("  .git/hooks/pre-commit exists and is not ours; add %s/Test-FeatureProvenance.ps1 to it (R-47)", filepath.ToSlash(scriptsDir))
+			}
+		}
 
+	}
 	// 6. Project-scope skills and commands for the harnesses named with -targets, or recorded in
 	// the project config, or chosen from those found on this machine or in the repository
 	// (decision record 0014). A project config written by this run records the choice.
@@ -430,6 +463,11 @@ func isDir(p string) bool {
 // arriving cold to know the project follows AA-SDLC, where its work and knowledge live, and where
 // to start.
 func instructionBlock(cfg *config.Config) string {
+	source := "edit feature pages and pull approved scenarios"
+	if cfg.Requirements == "ldl" {
+		f := projectFolders(cfg)
+		source = "edit LDL under " + f["ldl"] + " only. Generate with pwsh -File " + f["scripts"] + "/aa-sdlc/Sync-Ldl.ps1. Review Markdown and Gherkin are generated"
+	}
 	ticket := "not yet recorded; /aa-fw-init will ask"
 	if cfg.Conventions.Ticket.Project != "" {
 		ticket = cfg.Conventions.Ticket.Project
@@ -443,7 +481,7 @@ func instructionBlock(cfg *config.Config) string {
 	}
 	return "## AA-SDLC\n\n" +
 		"This repository follows the AA-SDLC software life cycle (https://aasdlc.com). Its conventions are in\n" +
-		"`aa.config.yaml`, its requirements are the feature files, and every step is a skill with an\n" +
+		"`aa.config.yaml`. For requirements, " + source + ". Every step is a skill with an\n" +
 		"`/aa-` command.\n\n" +
 		"- Ticket project: " + ticket + "\n" +
 		"- Knowledge base: " + knowledge + "\n" +
@@ -466,6 +504,9 @@ func InstallScripts(repo, rel string) error {
 		return err
 	}
 	for name, b := range files {
+		if name == "Sync-Ldl.ps1" {
+			continue
+		}
 		if err := os.WriteFile(filepath.Join(target, name), b, 0o644); err != nil {
 			return err
 		}

@@ -6,7 +6,10 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "scope"],
+  "if": { "required": ["requirements"] },
+  "then": { "properties": { "scope": { "const": "project" } } },
   "properties": {
+    "requirements": { "enum": ["pages", "ldl"], "default": "pages" },
     "version": { "type": "integer", "const": 1 },
     "scope": { "type": "string", "enum": ["enterprise", "team", "user", "project"] },
     "targets": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }, "uniqueItems": true },
@@ -74,6 +77,9 @@
       "properties": {
         "documents": { "type": "string", "minLength": 1 },
         "features": { "type": "string", "minLength": 1 },
+          "knowledge": { "type": "string", "minLength": 1 },
+          "ldl": { "type": "string", "minLength": 1 },
+          "reviews": { "type": "string", "minLength": 1 },
         "scripts": { "type": "string", "minLength": 1 },
         "source": { "type": "string", "minLength": 1 },
         "tests": { "type": "string", "minLength": 1 },
