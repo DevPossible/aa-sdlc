@@ -33,6 +33,33 @@ Describe 'Consumer LDL workflow' {
     }
     AfterEach { Pop-Location }
 
+    It 'rehearses page and Gherkin imports without promoting historical scenarios' {
+        $convert = "$repo/src/aa-sdlc/scripts/ConvertTo-Ldl.ps1"
+        Import-Module "$repo/src/aa-sdlc/scripts/AaFeatures.psm1" -Force
+        New-Item legacy/topic -ItemType Directory -Force | Out-Null
+        $text = "@F-001`nFeature: Coffee`n  Background:`n    Given beans`n  @F-001-01`n  Scenario Outline: Cup`n    When I order <size>`n    Then I get coffee`n    Examples:`n      | size |`n      | large |"
+        $text | Set-Content features/drink.feature
+        ConvertTo-FeaturePage -Text $text -File drink | Set-Content legacy/topic/page.md
+        $inventory = & $convert -SourceRoot legacy -Format Pages
+        $inventory.history['F-001-01'] | Should -Be 'Approved'
+        $page = & $convert -SourceRoot legacy -Format Pages -Destination pages -Cli $cli
+        $page.path | Should -Be 'topic/drink.feature'
+        $gherkin = & $convert -SourceRoot features -Format Gherkin -Destination converted -Cli $cli
+        $gherkin.history['F-001-01'] | Should -Be 'Unknown'
+        foreach ($doc in 'pages/requirements/topic/drink.requirements.ton', 'converted/requirements/drink.requirements.ton') {
+            $result = & $cli read $doc | ConvertFrom-Json
+            $result.scenarios[0].status | Should -Be 'Draft'
+            $result.scenarios[0].examples[0].rows[0][0] | Should -Be 'large'
+            $result.feature.background[0] | Should -Be 'Given beans'
+        }
+        { & $convert -SourceRoot features -Format Gherkin -Destination converted -Cli $cli } | Should -Throw '*new scratch*'
+        Copy-Item features/drink.feature features/duplicate.feature
+        { & $convert -SourceRoot features -Format Gherkin -Destination blocked -Cli $cli } | Should -Throw '*Conversion blocked*'
+        Test-Path blocked/requirements | Should -BeFalse
+        '<!-- Generated from ldl/demo -->' | Set-Content legacy/topic/page.md
+        { & $convert -SourceRoot legacy -Format Pages } | Should -Throw '*Conversion blocked*'
+    }
+
     It 'supports zero and draft-only records without accepting stray generated output' {
         & $sync -Cli $cli -Check
         New-Draft
