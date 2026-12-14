@@ -3,8 +3,8 @@
 **Local implementation record · 2026-12-14 · candidate `168ab44` · LDL 0.9.0**
 
 The [migration checklist](../plan-ldl-migration.md) tracks rollout. This record
-covers local technical verification. No project owner has accepted a downstream
-cutover and no package or site has been published.
+covers local technical verification before publication. No project owner has
+accepted a downstream cutover. See the [release record](../releases/0.7.0.md).
 
 ## Source and behavior
 

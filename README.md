@@ -11,6 +11,9 @@ delivery improvements still need measurement. See [docs/design.md](docs/design.m
 [decision 0021](docs/decisions/0021-proportionate-delivery-and-early-integration.md) and
 [0.6.0 migration notes](docs/releases/0.6.0.md).
 
+See the [0.7.0 release notes](docs/releases/0.7.0.md) for the opt-in LDL workflow,
+feature tooling updates and full-suite checkpoints.
+
 ## We are opinionated, and here are the opinions
 
 Read these before anything else. If you disagree, the framework is probably not for you, and we
