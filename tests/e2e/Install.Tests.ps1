@@ -84,6 +84,42 @@ Describe 'Install from the packed npm tarballs' -Skip:(-not $script:havePack) {
         Join-Path -Path $script:aaHome -ChildPath '.aa' -AdditionalChildPath 'aa.config.yaml' | Should -Exist
     }
 
+    It 'F-095 installs a standalone LDL project and preserves authoring data across updates and removal' {
+        $dir = Join-Path $script:prefix 'ldl project'
+        $platform = if ($IsWindows) { 'windows' } elseif ($IsMacOS) { 'darwin' } else { 'linux' }
+        $arch = [Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant().Replace('x64', 'amd64')
+        $cli = "$script:repo/.config/node_modules/@devpossible/ldl/native/ldl-$platform-$arch"
+        if ($IsWindows) { $cli += '.exe' }
+        & $script:aa init -path $dir -requirements ldl -targets claude-code -ticket-project TEST -yes | Out-Null
+        $LASTEXITCODE | Should -Be 0
+        Push-Location $dir
+        try {
+            $sync = './scripts/aa-sdlc/Sync-Ldl.ps1'
+            $file = 'ldl/requirements/first.requirements.ton'
+            & $sync -Cli $cli -Check
+            Get-Content .claude/skills/aa-dev-implement/SKILL.md -Raw | Should -Match 'requirements: ldl'
+            Get-Content .claude/skills/aa-guidance/SKILL.md -Raw | Should -Match 'LDL workflow'
+            & $cli create $file --id F-001 --title 'Local pilot' --path pilot.feature | Out-Null
+            & $cli add $file scenario F-001-01 --title 'First proposal' --steps 'When I read the project' --steps 'Then I see the source' | Out-Null
+            & $sync -Cli $cli
+            $rejected = (Get-FileHash $file).Hash.ToLowerInvariant()
+            & $cli update $file scenario SC1 --title 'Second proposal' | Out-Null
+            & $cli update $file scenario SC1 --status Approved --ticket TEST-1 --approval test-only --if-sha256 $rejected 2>$null | Out-Null
+            $LASTEXITCODE | Should -Not -Be 0
+            & $cli update $file scenario SC1 --status Approved --ticket TEST-1 --approval test-only --if-sha256 (Get-FileHash $file).Hash.ToLowerInvariant() | Out-Null
+            $LASTEXITCODE | Should -Be 0
+            & $sync -Cli $cli
+            Get-Content features/pilot.feature -Raw | Should -Match 'Second proposal'
+            $before = (Get-FileHash $file).Hash
+            & $script:aa update -path $dir | Out-Null
+            $LASTEXITCODE | Should -Be 0
+            & $script:aa uninstall -scope project -path $dir -all | Out-Null
+            $LASTEXITCODE | Should -Be 0
+            (Get-FileHash $file).Hash | Should -Be $before
+            & $sync -Cli $cli -Check
+        } finally { Pop-Location }
+    }
+
     It 'aa init lays down a fresh repository and hands off to the agent' {
         $out = & $script:aa init -path $script:project -targets claude-code -ticket-project AA -yes
         $LASTEXITCODE | Should -Be 0

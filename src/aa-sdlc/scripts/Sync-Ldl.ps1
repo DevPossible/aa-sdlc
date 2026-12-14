@@ -1,4 +1,4 @@
-#Requires -Version 7.0
+#Requires -Version 7.4
 #Requires -Modules powershell-yaml
 <#
 .SYNOPSIS
@@ -136,6 +136,7 @@ try {
     if (!(Test-Path -LiteralPath "$source/requirements" -PathType Container)) { throw 'Missing requirements folder.' }
     $ids = @{}
     $records = [ordered]@{}
+    $sources = [ordered]@{}
     $pages = @{}
     $governance = [ordered]@{}
     $approved = 0
@@ -148,7 +149,9 @@ try {
             continue
         }
         if ($inputPath -cnotlike "$source/requirements/*.requirements.ton") { throw "Unexpected LDL input $inputPath" }
-        $doc = Invoke-ProjectLdl read $inputPath | ConvertFrom-Json
+        $json = Invoke-ProjectLdl read $inputPath
+        $sources[$inputPath] = Get-Digest $json
+        $doc = $json | ConvertFrom-Json
         $path = $doc.feature.path
         Test-RootPath "$features/$path"
         Test-RootPath $path
@@ -168,7 +171,7 @@ try {
     }
     if ($Base) { Test-PreviousReview $Base }
     if ($ids.Count -or $governance.Count) { $null = Invoke-ProjectLdl links --workspace "$source/review.workspace.ton" }
-    $snapshotData = [ordered]@{ version = '0.9.0'; governance = $governance; scenarios = $records }
+    $snapshotData = [ordered]@{ version = '0.9.0'; roots = $roots; sources = $sources; governance = $governance; scenarios = $records }
     if ($Evidence -and (Get-Digest $proof) -cne (Get-Digest $snapshotData)) { throw 'Reviewed snapshot differs from the candidate.' }
     if (Test-Path -LiteralPath $reviews) {
         foreach ($item in Get-ChildItem -LiteralPath $reviews -Filter '*.md' -Recurse -File) {

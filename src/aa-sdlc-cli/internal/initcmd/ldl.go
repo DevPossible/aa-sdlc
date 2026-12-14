@@ -16,6 +16,7 @@ import (
 
 func ldlTools() []config.Tool {
 	return []config.Tool{
+		{Name: "PowerShell", Category: "shell", Version: "7.4", Check: "pwsh --version"},
 		{Name: "LDL", Category: "requirements", Version: "0.9.0", Check: "ldl version", Docs: "https://ldlspec.com/cli"},
 		{Name: "powershell-yaml", Category: "requirements", Check: "pwsh -NoProfile -Command \"Import-Module powershell-yaml -ErrorAction Stop\"", Docs: "https://www.powershellgallery.com/packages/powershell-yaml"},
 	}
@@ -105,7 +106,7 @@ func seedFile(root *os.Root, name, body string) error {
 	return err
 }
 
-func deployLDLScript(root *os.Root, script string, init bool) error {
+func deployLDLScript(root *os.Root, script string) error {
 	files, err := content.Scripts()
 	if err != nil {
 		return err
@@ -116,9 +117,6 @@ func deployLDLScript(root *os.Root, script string, init bool) error {
 	}
 	stamp := script + ".sha256"
 	hash, err := root.ReadFile(stamp)
-	if !init && os.IsNotExist(err) {
-		return fmt.Errorf("no managed LDL helper at %s. Run aa init after reviewing the migration", script)
-	}
 	if err != nil && !os.IsNotExist(err) {
 		return err
 	}
@@ -152,10 +150,16 @@ func InstallLDL(dir string, c *config.Config, init bool, out io.Writer) error {
 	}
 	defer root.Close()
 	script := filepath.ToSlash(filepath.Join(f["scripts"], ScriptsFolder, "Sync-Ldl.ps1"))
-	if err := deployLDLScript(root, script, init); err != nil {
+	if !init {
+		if _, err := root.Stat(script + ".sha256"); os.IsNotExist(err) {
+			fmt.Fprintln(out, "  no managed LDL helper. Kept project tooling unchanged. Use aa init to install the standard helper")
+			return nil
+		}
+	}
+	if err := deployLDLScript(root, script); err != nil {
 		return err
 	}
-	fmt.Fprintf(out, "  LDL 0.9.0, PowerShell 7 and powershell-yaml required. From project root run pwsh -File \"%s\" -Check in CI.\n", script)
+	fmt.Fprintf(out, "  LDL 0.9.0, PowerShell 7.4 and powershell-yaml required. From project root run pwsh -File \"%s\" -Check in CI.\n", script)
 	if !init {
 		return nil
 	}

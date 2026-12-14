@@ -4,6 +4,11 @@ The `aa` command line for the [AA-SDLC](https://aasdlc.com) framework. Agent ski
 commands that implement an opinionated software development life cycle; this package installs
 them into your agent and bootstraps your repositories.
 
+For a new project, `aa init -requirements ldl` opts in to LDL 0.9.0. Use
+PowerShell 7.4+ with powershell-yaml and run `./scripts/aa-sdlc/Sync-Ldl.ps1 -Check`
+from the project root. The default remains page authoring. See the
+[project guide](https://github.com/DevPossible/aa-sdlc/blob/main/docs/ldl-projects.md).
+
 ```
 npm install -g aa-sdlc
 aa setup                          # once per machine: installs skills and commands for each agent found

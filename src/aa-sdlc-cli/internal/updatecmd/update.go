@@ -97,6 +97,11 @@ func Run(opts Options, out io.Writer) error {
 		return nil
 	}
 	scope := targets.ProjectScope(dir)
+	scripts := "scripts"
+	if f := project.Folders["scripts"]; f != "" {
+		scripts = f
+	}
+	rel := filepath.Join(scripts, initcmd.ScriptsFolder)
 	if project.Requirements == "ldl" {
 		if err := initcmd.InstallLDL(dir, project, false, out); err != nil {
 			return err
@@ -119,16 +124,11 @@ func Run(opts Options, out io.Writer) error {
 		return err
 	}
 	// The feature-page scripts the repository keeps for its hook and pipeline (decision record 0019).
-	scripts := "scripts"
-	if f := project.Folders["scripts"]; f != "" {
-		scripts = f
-	}
-	rel := filepath.Join(scripts, initcmd.ScriptsFolder)
 	if project.Requirements != "ldl" {
 		if err := initcmd.InstallScripts(dir, rel); err != nil {
 			return err
+			report("  refreshed %s/", filepath.ToSlash(rel))
 		}
-		report("  refreshed %s/", filepath.ToSlash(rel))
 	}
 	report("  config, documents, and feature files untouched")
 	if len(project.Plugins) > 0 {
