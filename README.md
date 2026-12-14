@@ -37,9 +37,10 @@ in [docs/opinions.md](docs/opinions.md).
 - **Practice** (O-08, O-18, O-21, O-23): Development proves the requirement and Testing goes
   beyond it; decisions are records; conventions are enforced by tools; tests are deterministic.
 
-The framework's own requirements follow opinion 1: they are feature pages under
-[docs/knowledge/Requirements/](docs/knowledge/Requirements/), and the feature files under
-[features/](features/) are generated from them.
+This SDK authors its own requirements in [LDL](ldl/README.md). Edit the
+[records](ldl/requirements/) and run `./scripts/Sync-Ldl.ps1`. The same revision produces
+[review pages](docs/knowledge/Requirements/) and [approved Gherkin](features/).
+Projects using the installed page workflow can keep their existing authoring tools.
 
 ## Install
 
@@ -79,7 +80,8 @@ framework itself are `/aa-internal-*` and only work in this repository.
 
 ```
 docs/          design, tenets, opinions, vocabulary, guidance, requirements index, generated discipline review
-features/      the framework's own requirements as Gherkin, generated from docs/knowledge/Requirements/
+ldl/           editable SDK requirements, governance records and review templates
+features/      generated Gherkin and the LDL provenance manifest
 scripts/       build and validation helpers
 src/aa-sdlc/    the SDK content: skills, commands, workflow, plugins, targets
 tests/         integration/ and e2e/ tiers (unit tests live with each project in src/)

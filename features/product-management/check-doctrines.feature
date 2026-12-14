@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/product-management/check-doctrines. Do not edit: change the page, then pull it.
-# Checksum: sha256:0a5b56c7e29a1d5a3fbff9aa3460a7a22e9bb745a7043ed9712a7a61432efcc5
 @agent @product-management @O-28 @T-03 @F-089
 Feature: /aa-pd-check-doctrines reports what conflicts with the doctrines
   Read the doctrines and report every open ticket, approved scenario, and decision record that

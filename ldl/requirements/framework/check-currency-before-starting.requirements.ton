@@ -1,0 +1,127 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-019",
+    title = "A refined ticket is checked against the repository before work starts",
+    path = "framework/check-currency-before-starting.feature",
+    tags = ["@framework","@agent","@O-13","@T-12","@T-03"],
+    description = "Refinement has a shelf life. A ticket records the repository revision and the feature page\nversions its scenarios and plan were checked against. The step that picks it up compares that revision with the repository\nas it is now, records whether the requirement and the plan still hold, and sends any\nconflict back to refinement rather than building on it. The framework does not gate; the\nstep performs the check as its first act.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ready ticket with linked scenarios and a confirmed implementation plan"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-019-01",
+      title = "Refinement and planning record the revision",
+      status = "Approved",
+      tags = ["@G-31"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/check-currency-before-starting.md#F-019-01",
+      steps = [
+        "When \"/aa-rf-refine-ticket\" marks the ticket ready",
+        "Then the ticket records the repository revision and the page versions its scenarios were checked against",
+        "When \"/aa-ip-plan-implementation\" confirms the plan",
+        "Then the ticket records the repository revision the plan was written against"
+      ]
+    },
+    {
+      id = "F-019-02",
+      title = "Nothing the ticket touches has changed",
+      status = "Approved",
+      tags = ["@G-32"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/check-currency-before-starting.md#F-019-02",
+      steps = [
+        "Given no commit since the recorded revision touches the linked feature files or the files the plan names",
+        "And no linked feature page has moved on from the version the ticket records",
+        "When \"/aa-dev-implement\" starts the ticket",
+        "Then the check is recorded on the ticket as current, naming the revisions compared",
+        "And work proceeds from the plan"
+      ]
+    },
+    {
+      id = "F-019-03",
+      title = "A linked scenario changed since refinement",
+      status = "Approved",
+      tags = ["@G-32","@G-54"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/check-currency-before-starting.md#F-019-03",
+      steps = [
+        "Given a commit since the recorded revision, or a page version since the one the ticket records, changed a scenario the ticket links",
+        "When \"/aa-dev-implement\" starts the ticket",
+        "Then the check lists the changed scenario and the commit or page version that changed it",
+        "And a question is added to the ticket asking whether the requirement still holds",
+        "And the ticket is handed back to refinement",
+        "And no code is written for it until the question is answered"
+      ]
+    },
+    {
+      id = "F-019-04",
+      title = "The code the plan names has moved",
+      status = "Approved",
+      tags = ["@G-32"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/check-currency-before-starting.md#F-019-04",
+      steps = [
+        "Given a commit since the recorded revision removed or reshaped a file the plan names",
+        "When \"/aa-dev-implement\" starts the ticket",
+        "Then the check lists the file and what changed",
+        "And the plan is marked as needing revision on the ticket",
+        "And \"/aa-ip-plan-implementation\" is run again before any code is written"
+      ]
+    },
+    {
+      id = "F-019-05",
+      title = "A defect ticket is checked the same way",
+      status = "Approved",
+      tags = ["@G-32"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/check-currency-before-starting.md#F-019-05",
+      steps = [
+        "Given a defect ticket that names a scenario and a suspected location",
+        "When \"/aa-dev-fix-bug\" starts the ticket",
+        "Then the check compares the revision the ticket was triaged against with the current head",
+        "And it compares the page versions the ticket records with the pages' current versions",
+        "And changes to the named scenario or location since then are recorded on the ticket"
+      ]
+    },
+    {
+      id = "F-019-06",
+      title = "The check never blocks silently",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/check-currency-before-starting.md#F-019-06",
+      steps = [
+        "Given the repository has moved since the recorded revision",
+        "When any step starts the ticket",
+        "Then it says what it found and what it decided",
+        "And it does not refuse to run, and it does not proceed without saying so"
+      ]
+    },
+    {
+      id = "F-019-07",
+      title = "Health reports tickets started without a check",
+      status = "Approved",
+      tags = ["@R-27"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/check-currency-before-starting.md#F-019-07",
+      steps = [
+        "Given in-progress tickets in the configured project record no currency check",
+        "When \"/aa-fw-health\" runs",
+        "Then R-27 is reported as unmet with those tickets listed"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-13-F-019-01", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-019#scenario/F-019-01" },
+    { id = "O-13-F-019-02", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-019#scenario/F-019-02" },
+    { id = "O-13-F-019-03", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-019#scenario/F-019-03" },
+    { id = "O-13-F-019-04", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-019#scenario/F-019-04" },
+    { id = "O-13-F-019-05", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-019#scenario/F-019-05" },
+    { id = "O-13-F-019-06", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-019#scenario/F-019-06" },
+    { id = "O-13-F-019-07", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-019#scenario/F-019-07" }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-072",
+    title = "/aa-sup-triage turns an incoming report into a ticket that can be acted on",
+    path = "support/triage.feature",
+    tags = ["@agent","@support","@O-09","@T-04","@T-13"],
+    description = "Take an incoming incident, defect report, or request and turn it into a ticket with the right\ntype, severity, priority, and owner, or link it to the existing ticket it duplicates. Severity\nis impact, priority is order, and a report without enough to act on goes back with questions.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an incoming report from the channel the project uses"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-072-01",
+      title = "Duplicates are found by symptom and linked, not created",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/triage.md#F-072-01",
+      steps = [
+        "Given an open ticket describes the same behaviour under a different title",
+        "When \"/aa-sup-triage\" searches existing tickets",
+        "Then the search uses the symptom, environment, and error text rather than the reporter's title",
+        "And the report is linked to the existing ticket",
+        "And no second ticket is created"
+      ]
+    },
+    {
+      id = "F-072-02",
+      title = "A report without enough to act on goes back with exact questions",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/triage.md#F-072-02",
+      steps = [
+        "Given the report has no steps to reproduce",
+        "When \"/aa-sup-triage\" checks it",
+        "Then the ticket records precisely what is missing as questions for the reporter",
+        "And the ticket is not marked triaged while a question that blocks reproduction is open"
+      ]
+    },
+    {
+      id = "F-072-03",
+      title = "Severity is set from impact, per the project's definitions",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/triage.md#F-072-03",
+      steps = [
+        "Given the reporter insists the issue is critical",
+        "When \"/aa-sup-triage\" sets severity",
+        "Then the severity follows the project's definitions and the evidence of impact",
+        "And the evidence is written on the ticket beside the severity",
+        "And an unverified impact is recorded as an assumption"
+      ]
+    },
+    {
+      id = "F-072-04",
+      title = "Priority is order, not severity restated",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/triage.md#F-072-04",
+      steps = [
+        "When \"/aa-sup-triage\" sets priority",
+        "Then the priority is set relative to the other open tickets",
+        "And the ticket says in one sentence why"
+      ]
+    },
+    {
+      id = "F-072-05",
+      title = "The triaged ticket has a type, severity, priority, and owner",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/triage.md#F-072-05",
+      steps = [
+        "When \"/aa-sup-triage\" finishes",
+        "Then the ticket has a type, severity, priority, and owner per the project's definitions",
+        "And it has environment, steps, expected, actual, and impact",
+        "And it links to the scenario it violates where one exists"
+      ]
+    },
+    {
+      id = "F-072-06",
+      title = "A report belonging to another project stays linked from this one",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/triage.md#F-072-06",
+      steps = [
+        "Given the report concerns a ticket in a different ticket project",
+        "When \"/aa-sup-triage\" anchors the work",
+        "Then a ticket is created or used in the repository's configured ticket project",
+        "And the two tickets are linked"
+      ]
+    },
+    {
+      id = "F-072-07",
+      title = "Without a ticket system the triage record is produced locally",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/triage.md#F-072-07",
+      steps = [
+        "Given no ticket system is in scope",
+        "When \"/aa-sup-triage\" runs",
+        "Then the triaged record is written locally and the report says so",
+        "And it is staged and presented, not committed"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-09-F-072-01", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-072#scenario/F-072-01" },
+    { id = "O-09-F-072-02", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-072#scenario/F-072-02" },
+    { id = "O-09-F-072-03", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-072#scenario/F-072-03" },
+    { id = "O-09-F-072-04", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-072#scenario/F-072-04" },
+    { id = "O-09-F-072-05", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-072#scenario/F-072-05" },
+    { id = "O-09-F-072-06", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-072#scenario/F-072-06" },
+    { id = "O-09-F-072-07", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-072#scenario/F-072-07" }
+  ]
+}

@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/requirements-are-gherkin. Do not edit: change the page, then pull it.
-# Checksum: sha256:06604dee32b8ece08d87b373381e480ca1c6fa1120288823c653c572d9961b54
 @framework @agent @T-12 @T-14 @O-01 @F-037
 Feature: The knowledge base holds the requirements; feature files are pulled from it
   Every project using the framework, and the framework itself, keeps its requirements as feature

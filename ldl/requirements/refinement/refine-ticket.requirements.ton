@@ -1,0 +1,104 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-059",
+    title = "/aa-rf-refine-ticket brings one ticket to the definition of ready",
+    path = "refinement/refine-ticket.feature",
+    tags = ["@agent","@refinement","@O-10","@O-13","@T-12"],
+    description = "Scenarios linked and complete, acceptance criteria checkable, size grounded in implementation\nthinking, dependencies clear, questions answered or owned, and the repository revision\nrecorded so the step that picks the ticket up can see what moved.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket with draft scenarios and open questions"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-059-01",
+      title = "Scenarios are read before the description",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-01",
+      steps = [
+        "When \"/aa-rf-refine-ticket\" starts",
+        "Then it reads the linked scenarios first",
+        "And the acceptance criteria it records are the scenarios, not a restatement"
+      ]
+    },
+    {
+      id = "F-059-02",
+      title = "A gap becomes a question, not a guess",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-02",
+      steps = [
+        "Given a scenario the ticket needs does not exist",
+        "When \"/aa-rf-refine-ticket\" notices",
+        "Then a question is added to the ticket for Business Analysis",
+        "And no scenario is invented"
+      ]
+    },
+    {
+      id = "F-059-03",
+      title = "A scope-changing question blocks readiness",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-03",
+      steps = [
+        "Given an open question would change the scope of the ticket",
+        "When \"/aa-rf-refine-ticket\" assesses readiness",
+        "Then the ticket is reported as not ready however small it looks"
+      ]
+    },
+    {
+      id = "F-059-04",
+      title = "The size is grounded in thinking",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-04",
+      steps = [
+        "When \"/aa-rf-refine-ticket\" sizes the ticket",
+        "Then the ticket first records what changes, what is unknown, and what could go wrong",
+        "And the size cites that reasoning",
+        "And a number requested before the thinking exists is given as a labelled range and not recorded"
+      ]
+    },
+    {
+      id = "F-059-05",
+      title = "The revision is recorded",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-05",
+      steps = [
+        "When \"/aa-rf-refine-ticket\" marks the ticket ready",
+        "Then the ticket records the repository revision its scenarios were checked against"
+      ]
+    },
+    {
+      id = "F-059-06",
+      title = "Not ready is said plainly",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-06",
+      steps = [
+        "Given one item of the definition of ready is not met",
+        "When \"/aa-rf-refine-ticket\" finishes",
+        "Then the ticket says which item is unmet and whether it proceeds anyway"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-10-F-059-01", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-059#scenario/F-059-01" },
+    { id = "O-13-F-059-01", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-059#scenario/F-059-01" },
+    { id = "O-10-F-059-02", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-059#scenario/F-059-02" },
+    { id = "O-13-F-059-02", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-059#scenario/F-059-02" },
+    { id = "O-10-F-059-03", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-059#scenario/F-059-03" },
+    { id = "O-13-F-059-03", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-059#scenario/F-059-03" },
+    { id = "O-10-F-059-04", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-059#scenario/F-059-04" },
+    { id = "O-13-F-059-04", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-059#scenario/F-059-04" },
+    { id = "O-10-F-059-05", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-059#scenario/F-059-05" },
+    { id = "O-13-F-059-05", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-059#scenario/F-059-05" },
+    { id = "O-10-F-059-06", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-059#scenario/F-059-06" },
+    { id = "O-13-F-059-06", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-059#scenario/F-059-06" }
+  ]
+}

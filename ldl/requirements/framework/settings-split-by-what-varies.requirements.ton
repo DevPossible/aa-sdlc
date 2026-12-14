@@ -1,0 +1,171 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-038",
+    title = "Environment settings and functional settings live apart",
+    path = "framework/settings-split-by-what-varies.feature",
+    tags = ["@framework","@agent","@O-25","@O-16","@O-24","@T-01"],
+    description = "Configuration is split by what varies. Settings that differ between deployed environments,\nsuch as connection strings, endpoints, resource names, and credentials, live in an\nenvironment file or the platform's equivalent, one per environment, supplied at deploy time.\nSettings that are the same everywhere, such as timeouts, limits, and behaviour, live in the\napplication configuration committed once. No key appears in both.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And environments named by the infrastructure code"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-038-01",
+      title = "Setting up the environment splits the two kinds",
+      status = "Approved",
+      tags = ["@G-48"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/settings-split-by-what-varies.md#F-038-01",
+      steps = [
+        "When \"/aa-dev-setup-environment\" writes the configuration",
+        "Then an environment template exists per environment with endpoints, connection strings, resource names, and credential placeholders",
+        "And the application configuration holds the timeouts, limits, and behaviour settings once",
+        "And no key appears in both"
+      ]
+    },
+    {
+      id = "F-038-02",
+      title = "A new endpoint goes in the environment file",
+      status = "Approved",
+      tags = ["@G-48"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/settings-split-by-what-varies.md#F-038-02",
+      steps = [
+        "Given a ticket that adds a call to a new external service",
+        "When \"/aa-dev-implement\" adds the service URL",
+        "Then the key is added to every environment template with that environment's value or a placeholder",
+        "And it is not added to the application configuration"
+      ]
+    },
+    {
+      id = "F-038-03",
+      title = "A new timeout goes in the application configuration",
+      status = "Approved",
+      tags = ["@G-48"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/settings-split-by-what-varies.md#F-038-03",
+      steps = [
+        "Given a ticket that adds a request timeout",
+        "When \"/aa-dev-implement\" adds the setting",
+        "Then the key is added to the application configuration once",
+        "And it is not added to any environment template"
+      ]
+    },
+    {
+      id = "F-038-04",
+      title = "An agent asked where a setting goes asks which kind it is",
+      status = "Approved",
+      tags = ["@G-48"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/settings-split-by-what-varies.md#F-038-04",
+      steps = [
+        "Given a setting whose kind is not obvious from its name",
+        "When \"/aa-dev-implement\" decides where to put it",
+        "Then it asks whether the value differs between environments",
+        "And it puts the key in exactly one of the two places accordingly"
+      ]
+    },
+    {
+      id = "F-038-05",
+      title = "A functional override for one environment is a recorded decision",
+      status = "Approved",
+      tags = ["@G-48"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/settings-split-by-what-varies.md#F-038-05",
+      steps = [
+        "Given a performance environment that needs a longer timeout than every other environment",
+        "When the override is made",
+        "Then a decision record explains why that environment differs",
+        "And the override is a single key in that environment's file citing the record",
+        "And the application configuration still holds the default"
+      ]
+    },
+    {
+      id = "F-038-06",
+      title = "The diff between environments is short",
+      status = "Approved",
+      tags = ["@G-48"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/settings-split-by-what-varies.md#F-038-06",
+      steps = [
+        "Given the environment templates for two environments",
+        "When they are compared",
+        "Then the differences are endpoints, connection strings, resource names, and credentials only",
+        "And no functional setting appears in the diff"
+      ]
+    },
+    {
+      id = "F-038-07",
+      title = "Review catches a setting in the wrong place",
+      status = "Approved",
+      tags = ["@G-48"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/settings-split-by-what-varies.md#F-038-07",
+      steps = [
+        "Given a merge request that adds a connection string to the application configuration",
+        "When \"/aa-dev-review\" reviews it",
+        "Then a finding says the key varies by environment and belongs in the environment templates",
+        "And the finding cites O-25"
+      ]
+    },
+    {
+      id = "F-038-08",
+      title = "Environment files are templated, never secret-bearing",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/settings-split-by-what-varies.md#F-038-08",
+      steps = [
+        "Given an environment file holds a credential",
+        "When it is committed",
+        "Then only the template with a placeholder is committed",
+        "And the development environment configuration says where the value comes from"
+      ]
+    },
+    {
+      id = "F-038-09",
+      title = "Health reports a timeout in every environment file",
+      status = "Approved",
+      tags = ["@R-39"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/settings-split-by-what-varies.md#F-038-09",
+      steps = [
+        "Given a timeout appears in every environment template with the same value and no decision record",
+        "When \"/aa-fw-health\" runs",
+        "Then R-39 is reported as unmet with the key named"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-25-F-038-01", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-038#scenario/F-038-01" },
+    { id = "O-16-F-038-01", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-038#scenario/F-038-01" },
+    { id = "O-24-F-038-01", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-038#scenario/F-038-01" },
+    { id = "O-25-F-038-02", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-038#scenario/F-038-02" },
+    { id = "O-16-F-038-02", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-038#scenario/F-038-02" },
+    { id = "O-24-F-038-02", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-038#scenario/F-038-02" },
+    { id = "O-25-F-038-03", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-038#scenario/F-038-03" },
+    { id = "O-16-F-038-03", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-038#scenario/F-038-03" },
+    { id = "O-24-F-038-03", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-038#scenario/F-038-03" },
+    { id = "O-25-F-038-04", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-038#scenario/F-038-04" },
+    { id = "O-16-F-038-04", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-038#scenario/F-038-04" },
+    { id = "O-24-F-038-04", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-038#scenario/F-038-04" },
+    { id = "O-25-F-038-05", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-038#scenario/F-038-05" },
+    { id = "O-16-F-038-05", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-038#scenario/F-038-05" },
+    { id = "O-24-F-038-05", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-038#scenario/F-038-05" },
+    { id = "O-25-F-038-06", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-038#scenario/F-038-06" },
+    { id = "O-16-F-038-06", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-038#scenario/F-038-06" },
+    { id = "O-24-F-038-06", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-038#scenario/F-038-06" },
+    { id = "O-25-F-038-07", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-038#scenario/F-038-07" },
+    { id = "O-16-F-038-07", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-038#scenario/F-038-07" },
+    { id = "O-24-F-038-07", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-038#scenario/F-038-07" },
+    { id = "O-25-F-038-08", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-038#scenario/F-038-08" },
+    { id = "O-16-F-038-08", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-038#scenario/F-038-08" },
+    { id = "O-24-F-038-08", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-038#scenario/F-038-08" },
+    { id = "O-25-F-038-09", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-038#scenario/F-038-09" },
+    { id = "O-16-F-038-09", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-038#scenario/F-038-09" },
+    { id = "O-24-F-038-09", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-038#scenario/F-038-09" }
+  ]
+}

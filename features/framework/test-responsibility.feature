@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/test-responsibility. Do not edit: change the page, then pull it.
-# Checksum: sha256:616c3df0193363a6cb9eaedc4a6a7a8d6e6cbc7bfcc746d4f7ef198858731125
 @framework @agent @O-08 @T-07 @F-042
 Feature: Development proves the requirement; Testing goes beyond it
   The Development discipline writes the automated tests that show a requirement is met. The

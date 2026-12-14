@@ -15,17 +15,17 @@ inputs:
   - Any requirement or guidance the stance implies
 artifacts:
   - name: Opinion entry
-    location: docs/opinions.md, with the next O-nn id
+    location: ldl/framework.governance.ton and ldl/opinions.template.md, with the next O-nn id
     acceptance:
       - Has stance, why, rejected, would-change-our-mind, and the requirements it cites
       - Listed in the README's up-front opinions list and in the design's opinions sentence
   - name: Implied requirements and guidance
-    location: docs/requirements.md, docs/knowledge/Requirements/requirements/, docs/guidance.md
+    location: docs/requirements.md, ldl/requirements/requirements/, docs/guidance.md
     acceptance:
       - Every capability the opinion assumes is a requirement with met and unmet scenarios
       - Every practice the opinion demands is guidance attached to the steps it applies to
   - name: Decision and scenarios
-    location: docs/design.md decision log; docs/knowledge/Requirements/framework/ where the opinion changes framework behaviour, with features/ pulled from it
+    location: docs/design.md decision log; ldl/requirements/framework/ where the opinion changes framework behaviour
     acceptance:
       - The decision log has a row citing the opinion id
       - The unit test tier passes and the discipline review regenerates

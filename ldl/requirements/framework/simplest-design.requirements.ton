@@ -1,0 +1,145 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-039",
+    title = "The simplest design that meets the scenarios",
+    path = "framework/simplest-design.feature",
+    tags = ["@framework","@agent","@O-20","@O-01","@T-07"],
+    description = "The design of a system, a component, or a change is the simplest one that satisfies the\nscenarios that exist. Nothing is added for a scenario that does not exist yet. Every\ncomponent, boundary, and extension point names the scenario that requires it or the decision\nrecord that justifies it. When a new scenario arrives, the design changes to meet it.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an epic with refined scenarios in the features folder"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-039-01",
+      title = "The architecture maps every component to a scenario",
+      status = "Approved",
+      tags = ["@G-43"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/simplest-design.md#F-039-01",
+      steps = [
+        "When \"/aa-ta-architect\" produces the system architecture",
+        "Then every component, boundary, and extension point names a scenario that requires it",
+        "And any that a scenario does not require names a decision record that justifies it",
+        "And nothing else is in the architecture"
+      ]
+    },
+    {
+      id = "F-039-02",
+      title = "A speculative extension point is left out",
+      status = "Approved",
+      tags = ["@G-43"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/simplest-design.md#F-039-02",
+      steps = [
+        "Given the scenarios describe one payment provider",
+        "When \"/aa-ta-architect\" considers a provider abstraction",
+        "Then no abstraction is introduced for a second provider that no scenario names",
+        "And the architecture notes that a second provider would be a new scenario and a design change"
+      ]
+    },
+    {
+      id = "F-039-03",
+      title = "The plan is the smallest change that makes the scenarios pass",
+      status = "Approved",
+      tags = ["@G-43"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/simplest-design.md#F-039-03",
+      steps = [
+        "When \"/aa-ip-plan-implementation\" plans a ticket",
+        "Then every step in the plan serves a scenario of the ticket",
+        "And no step adds a configuration option, generalisation, or feature the scenarios do not need"
+      ]
+    },
+    {
+      id = "F-039-04",
+      title = "An agent asked for one thing does not build the general mechanism",
+      status = "Approved",
+      tags = ["@G-43"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/simplest-design.md#F-039-04",
+      steps = [
+        "Given a ticket whose scenario asks for a report exported as one format",
+        "When \"/aa-dev-implement\" builds it",
+        "Then the change exports that one format",
+        "And no export framework, format registry, or plugin interface is introduced",
+        "And a second format, when its scenario arrives, is a change to this code"
+      ]
+    },
+    {
+      id = "F-039-05",
+      title = "Review finds structure that serves no scenario",
+      status = "Approved",
+      tags = ["@G-43"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/simplest-design.md#F-039-05",
+      steps = [
+        "Given a merge request that introduces an interface with a single implementation and no scenario needing another",
+        "When \"/aa-dev-review\" reviews it",
+        "Then a finding names the interface and asks which scenario requires it",
+        "And the finding suggests removing it or recording a decision that justifies it"
+      ]
+    },
+    {
+      id = "F-039-06",
+      title = "Simple does not mean duplicated",
+      status = "Approved",
+      tags = ["@G-43"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/simplest-design.md#F-039-06",
+      steps = [
+        "Given a change that would copy the same logic a fourth time",
+        "When \"/aa-dev-review\" reviews it",
+        "Then a finding says the repeated logic should be named once",
+        "And the finding cites the scenarios the shared code serves"
+      ]
+    },
+    {
+      id = "F-039-07",
+      title = "A justified exception is recorded, not smuggled in",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/simplest-design.md#F-039-07",
+      steps = [
+        "Given a regulatory constraint requires an audit boundary no current scenario exercises",
+        "When \"/aa-ta-architect\" includes it",
+        "Then \"/aa-ta-decide\" writes a decision record naming the constraint",
+        "And the architecture maps the boundary to that record"
+      ]
+    },
+    {
+      id = "F-039-08",
+      title = "Health reports an unmapped component",
+      status = "Approved",
+      tags = ["@R-34"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/simplest-design.md#F-039-08",
+      steps = [
+        "Given the architecture names a component that maps to no scenario and no decision record",
+        "When \"/aa-fw-health\" runs",
+        "Then R-34 is reported as unmet with the component named"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-20-F-039-01", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-039#scenario/F-039-01" },
+    { id = "O-01-F-039-01", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-039#scenario/F-039-01" },
+    { id = "O-20-F-039-02", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-039#scenario/F-039-02" },
+    { id = "O-01-F-039-02", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-039#scenario/F-039-02" },
+    { id = "O-20-F-039-03", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-039#scenario/F-039-03" },
+    { id = "O-01-F-039-03", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-039#scenario/F-039-03" },
+    { id = "O-20-F-039-04", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-039#scenario/F-039-04" },
+    { id = "O-01-F-039-04", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-039#scenario/F-039-04" },
+    { id = "O-20-F-039-05", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-039#scenario/F-039-05" },
+    { id = "O-01-F-039-05", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-039#scenario/F-039-05" },
+    { id = "O-20-F-039-06", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-039#scenario/F-039-06" },
+    { id = "O-01-F-039-06", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-039#scenario/F-039-06" },
+    { id = "O-20-F-039-07", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-039#scenario/F-039-07" },
+    { id = "O-01-F-039-07", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-039#scenario/F-039-07" },
+    { id = "O-20-F-039-08", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-039#scenario/F-039-08" },
+    { id = "O-01-F-039-08", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-039#scenario/F-039-08" }
+  ]
+}

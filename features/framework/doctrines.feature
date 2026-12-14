@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/doctrines. Do not edit: change the page, then pull it.
-# Checksum: sha256:5a7f20f6b68b6902d4acecb12c2ea12e468c153e74ec8f1595a3349ac02c0854
 @framework @agent @O-28 @O-18 @T-03 @T-07 @F-087
 Feature: Every product has doctrines, and every requirement is checked against them
   Every product has one set of doctrines on a page in the Overview section of its knowledge base:

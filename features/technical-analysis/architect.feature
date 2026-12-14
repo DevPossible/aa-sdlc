@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/technical-analysis/architect. Do not edit: change the page, then pull it.
-# Checksum: sha256:b78468b8c7db91888ac302d171696c47eb1bf2e2b6ecb65457948145288ee9cc
 @agent @technical-analysis @O-04 @O-18 @O-20 @F-073
 Feature: /aa-ta-architect decides the shape of the system with the reasons
   Decide the components, boundaries, integrations, data, and technology stack for an epic,

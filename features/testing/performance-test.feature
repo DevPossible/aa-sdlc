@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/testing/performance-test. Do not edit: change the page, then pull it.
-# Checksum: sha256:62e064734133ded944782ba85652a2a197aeb2b20b400993990796cdb310023d
 @agent @testing @O-23 @F-079
 Feature: /aa-qa-performance-test measures the system against stated targets
   Establish how the system behaves under expected and peak load against numeric targets, in

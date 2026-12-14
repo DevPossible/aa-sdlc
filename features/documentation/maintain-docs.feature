@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/documentation/maintain-docs. Do not edit: change the page, then pull it.
-# Checksum: sha256:9eae413dcb533aef95279d302e5ea7d72f1286c5f04308a9f2515dbd8067d339
 @agent @documentation @O-16 @T-12 @F-017
 Feature: /aa-doc-maintain-docs audits feature files and documentation against the feature pages
   Walk from the feature pages outward: check that every feature file in the repository was

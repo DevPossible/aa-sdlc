@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/security/security-test. Do not edit: change the page, then pull it.
-# Checksum: sha256:84c7ba1daa08aff60c0c46a851dc73144a32f409094c56179071831d7e2eacd1
 @agent @security @F-068
 Feature: /aa-sec-security-test proves the built system against the threat model
   Test the built system for the weaknesses the threat model and the common weakness classes

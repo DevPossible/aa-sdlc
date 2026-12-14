@@ -20,6 +20,7 @@ before_script:
   - apt-get update -qq && apt-get install -y -qq powershell > /dev/null
   - pwsh -NoProfile -Command 'Install-Module Pester, powershell-yaml, PSScriptAnalyzer -Scope CurrentUser -Force -SkipPublisherCheck'
   - pwsh -NoProfile -Command '$PSVersionTable.PSVersion; go version; node --version'
+  - npm ci --prefix .config --ignore-scripts --no-audit --no-fund
 
 stages:
   - verify

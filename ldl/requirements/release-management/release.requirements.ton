@@ -1,0 +1,118 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-061",
+    title = "/aa-rel-release deploys a prepared release to production and proves it",
+    path = "release-management/release.feature",
+    tags = ["@agent","@release-management","@O-24"],
+    description = "The deployment goes through the pipeline with the artifact identity the release names, never\nrebuilt and never by hand; the user is asked before the irreversible step every time; the\nrelease is done when the checks pass in production, and a failure rolls back by default.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a prepared release with a go decision, an artifact identity, verification checks, and a deployment runbook"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-061-01",
+      title = "No go decision, no deployment",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/release-management/release.md#F-061-01",
+      steps = [
+        "Given the release ticket records no go decision",
+        "When \"/aa-rel-release\" runs",
+        "Then it stops before any deployment",
+        "And it says on the release ticket what is missing"
+      ]
+    },
+    {
+      id = "F-061-02",
+      title = "The user is asked before every production deployment",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/release-management/release.md#F-061-02",
+      steps = [
+        "When \"/aa-rel-release\" is ready to deploy",
+        "Then it presents the identity, the target, the pipeline run, the strategy, and what rollback would return to",
+        "And it deploys only when the user grants this deployment",
+        "And a permission granted for an earlier release does not carry over"
+      ]
+    },
+    {
+      id = "F-061-03",
+      title = "The same identity is deployed, through the pipeline",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/release-management/release.md#F-061-03",
+      steps = [
+        "Given the user grants the deployment",
+        "When \"/aa-rel-release\" deploys",
+        "Then the pipeline deploys the identity the release names",
+        "And nothing is rebuilt for production",
+        "And no deployment step is performed by hand"
+      ]
+    },
+    {
+      id = "F-061-04",
+      title = "A blocking gate is never bypassed",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/release-management/release.md#F-061-04",
+      steps = [
+        "Given a pipeline gate or check blocks the run",
+        "When \"/aa-rel-release\" reaches it",
+        "Then no bypass flag is used",
+        "And it fixes the cause or tells the user"
+      ]
+    },
+    {
+      id = "F-061-05",
+      title = "Verification happens before anything is announced",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/release-management/release.md#F-061-05",
+      steps = [
+        "Given the pipeline run is green",
+        "When \"/aa-rel-release\" verifies",
+        "Then every verification check on the release has a result with evidence",
+        "And the identity running in production is confirmed to be the one deployed",
+        "And the release is reported done only when the checks pass"
+      ]
+    },
+    {
+      id = "F-061-06",
+      title = "A failed check rolls back by default",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/release-management/release.md#F-061-06",
+      steps = [
+        "Given a verification check fails in production",
+        "When \"/aa-rel-release\" handles it",
+        "Then it returns to the previous known-good identity through the pipeline, or raises an incident where the runbook says rollback is unsafe",
+        "And which was done and why is recorded on the release ticket"
+      ]
+    },
+    {
+      id = "F-061-07",
+      title = "The deployment is recorded",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/release-management/release.md#F-061-07",
+      steps = [
+        "When \"/aa-rel-release\" finishes",
+        "Then the release ticket and the knowledge base record what was deployed by identity, when, by whom, and with which pipeline run",
+        "And the verification report on the release ticket has every check's result"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-24-F-061-01", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-061#scenario/F-061-01" },
+    { id = "O-24-F-061-02", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-061#scenario/F-061-02" },
+    { id = "O-24-F-061-03", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-061#scenario/F-061-03" },
+    { id = "O-24-F-061-04", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-061#scenario/F-061-04" },
+    { id = "O-24-F-061-05", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-061#scenario/F-061-05" },
+    { id = "O-24-F-061-06", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-061#scenario/F-061-06" },
+    { id = "O-24-F-061-07", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-061#scenario/F-061-07" }
+  ]
+}

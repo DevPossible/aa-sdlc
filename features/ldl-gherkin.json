@@ -1,0 +1,2886 @@
+{
+  "format": "ldl-gherkin/1",
+  "selection": [],
+  "executorTags": [
+    "@agent",
+    "@cli",
+    "@health"
+  ],
+  "documents": [
+    {
+      "feature": "F-001",
+      "path": "agent/health.feature",
+      "input": "requirements/agent/health.requirements.ton",
+      "sha256": "4d3e6d87c901db877f6084d85805725b9aabcf61d790b3a5dbd619d96116ac90",
+      "source": [
+        "F-001-01",
+        "F-001-02",
+        "F-001-03",
+        "F-001-04",
+        "F-001-05",
+        "F-001-06",
+        "F-001-07",
+        "F-001-08",
+        "F-001-09",
+        "F-001-10",
+        "F-001-11",
+        "F-001-12",
+        "F-001-13"
+      ],
+      "generated": [
+        "F-001-01",
+        "F-001-02",
+        "F-001-03",
+        "F-001-04",
+        "F-001-05",
+        "F-001-06",
+        "F-001-07",
+        "F-001-08",
+        "F-001-09",
+        "F-001-10",
+        "F-001-11",
+        "F-001-12",
+        "F-001-13"
+      ],
+      "omitted": [],
+      "outputSha256": "7afdad806b1f9679adcffea5f57a38ee499aa8fa04a28acebc543fe5aeeca8f1"
+    },
+    {
+      "feature": "F-002",
+      "path": "agent/init.feature",
+      "input": "requirements/agent/init.requirements.ton",
+      "sha256": "5b786cd21c8e0af554dc42e452e8f7fb5c91d72c0fcad26a56a2460a75dc8b7a",
+      "source": [
+        "F-002-01",
+        "F-002-02",
+        "F-002-03",
+        "F-002-04",
+        "F-002-05",
+        "F-002-06",
+        "F-002-07",
+        "F-002-08",
+        "F-002-09",
+        "F-002-10",
+        "F-002-11",
+        "F-002-12",
+        "F-002-13",
+        "F-002-14",
+        "F-002-15",
+        "F-002-16",
+        "F-002-17",
+        "F-002-18",
+        "F-002-19",
+        "F-002-20"
+      ],
+      "generated": [
+        "F-002-01",
+        "F-002-02",
+        "F-002-03",
+        "F-002-04",
+        "F-002-05",
+        "F-002-06",
+        "F-002-07",
+        "F-002-08",
+        "F-002-09",
+        "F-002-10",
+        "F-002-11",
+        "F-002-12",
+        "F-002-13",
+        "F-002-14",
+        "F-002-15",
+        "F-002-16",
+        "F-002-17",
+        "F-002-18",
+        "F-002-19",
+        "F-002-20"
+      ],
+      "omitted": [],
+      "outputSha256": "3c4d491530218134842375f6cd2caa4dbda106d7c22094051d12c25328ab3d9f"
+    },
+    {
+      "feature": "F-003",
+      "path": "business-analysis/discover.feature",
+      "input": "requirements/business-analysis/discover.requirements.ton",
+      "sha256": "125e3dc98eeead596a966423b1a8387675a53504c9910e6128c578ceb278d577",
+      "source": [
+        "F-003-01",
+        "F-003-02",
+        "F-003-03",
+        "F-003-04",
+        "F-003-05",
+        "F-003-06",
+        "F-003-07",
+        "F-003-08"
+      ],
+      "generated": [
+        "F-003-01",
+        "F-003-02",
+        "F-003-03",
+        "F-003-04",
+        "F-003-05",
+        "F-003-06",
+        "F-003-07",
+        "F-003-08"
+      ],
+      "omitted": [],
+      "outputSha256": "3cec4a09a6f737740db86b06a6450c1cc50f5bd1147c76830bda8e48bb46241d"
+    },
+    {
+      "feature": "F-004",
+      "path": "business-analysis/refine-requirements.feature",
+      "input": "requirements/business-analysis/refine-requirements.requirements.ton",
+      "sha256": "9bb0009aeb642e10c70905aaa700bc271efeb2a98f5ab8fb92067077a2dae7fd",
+      "source": [
+        "F-004-01",
+        "F-004-02",
+        "F-004-03",
+        "F-004-04",
+        "F-004-05",
+        "F-004-06",
+        "F-004-07",
+        "F-004-08",
+        "F-004-09"
+      ],
+      "generated": [
+        "F-004-01",
+        "F-004-02",
+        "F-004-03",
+        "F-004-04",
+        "F-004-05",
+        "F-004-06",
+        "F-004-07",
+        "F-004-08",
+        "F-004-09"
+      ],
+      "omitted": [],
+      "outputSha256": "6b3543e6da4da5d6e43b6147147492a0b11f45ddbfc54ed73a7dc1ad07d7cd11"
+    },
+    {
+      "feature": "F-005",
+      "path": "business-analysis/uat.feature",
+      "input": "requirements/business-analysis/uat.requirements.ton",
+      "sha256": "4b676c5f01e05447bc48e548fa852507e45696f22c2f598ef303284a0c8a9a2f",
+      "source": [
+        "F-005-01",
+        "F-005-02",
+        "F-005-03",
+        "F-005-04",
+        "F-005-05",
+        "F-005-06",
+        "F-005-07"
+      ],
+      "generated": [
+        "F-005-01",
+        "F-005-02",
+        "F-005-03",
+        "F-005-04",
+        "F-005-05",
+        "F-005-06",
+        "F-005-07"
+      ],
+      "omitted": [],
+      "outputSha256": "8105441d39a4baf89d7d1646189a93f367c4e765bf9fdcec45feafdc6c590a86"
+    },
+    {
+      "feature": "F-006",
+      "path": "cli/init.feature",
+      "input": "requirements/cli/init.requirements.ton",
+      "sha256": "cff8dad8ab82fd32898a180c9bfcff790f9b4d950962970dc935b2b68d7d455d",
+      "source": [
+        "F-006-01",
+        "F-006-02",
+        "F-006-03",
+        "F-006-04",
+        "F-006-05",
+        "F-006-06",
+        "F-006-07",
+        "F-006-08",
+        "F-006-09",
+        "F-006-10",
+        "F-006-11",
+        "F-006-12",
+        "F-006-13",
+        "F-006-14",
+        "F-006-15",
+        "F-006-16",
+        "F-006-17",
+        "F-006-18",
+        "F-006-19",
+        "F-006-20",
+        "F-006-21",
+        "F-006-22",
+        "F-006-23",
+        "F-006-24"
+      ],
+      "generated": [
+        "F-006-01",
+        "F-006-02",
+        "F-006-03",
+        "F-006-04",
+        "F-006-05",
+        "F-006-06",
+        "F-006-07",
+        "F-006-08",
+        "F-006-09",
+        "F-006-10",
+        "F-006-11",
+        "F-006-12",
+        "F-006-13",
+        "F-006-14",
+        "F-006-15",
+        "F-006-16",
+        "F-006-17",
+        "F-006-18",
+        "F-006-19",
+        "F-006-20",
+        "F-006-21",
+        "F-006-22",
+        "F-006-23",
+        "F-006-24"
+      ],
+      "omitted": [],
+      "outputSha256": "f2eff188ca53d4a17889acf4ef83cd081e7ea9e13918df11a4bf8a3d62cb2ded"
+    },
+    {
+      "feature": "F-007",
+      "path": "cli/plugin.feature",
+      "input": "requirements/cli/plugin.requirements.ton",
+      "sha256": "5d56aa63e7ef5f310059950a648e0642b4e485514a4ee9ef57815dbac1de7b72",
+      "source": [
+        "F-007-01",
+        "F-007-02",
+        "F-007-03",
+        "F-007-04",
+        "F-007-05",
+        "F-007-06",
+        "F-007-07",
+        "F-007-08",
+        "F-007-09",
+        "F-007-10",
+        "F-007-11"
+      ],
+      "generated": [
+        "F-007-01",
+        "F-007-02",
+        "F-007-03",
+        "F-007-04",
+        "F-007-05",
+        "F-007-06",
+        "F-007-07",
+        "F-007-08",
+        "F-007-09",
+        "F-007-10",
+        "F-007-11"
+      ],
+      "omitted": [],
+      "outputSha256": "5f74ab45182fd4020df2ac5df7439ad0af7741c8292acea2982917bd201522b2"
+    },
+    {
+      "feature": "F-008",
+      "path": "cli/setup.feature",
+      "input": "requirements/cli/setup.requirements.ton",
+      "sha256": "d9707585e244c1302da03d15c31baf849abcf385f8bee3e9ef1fe6a85ce2666c",
+      "source": [
+        "F-008-01",
+        "F-008-02",
+        "F-008-03",
+        "F-008-04",
+        "F-008-05",
+        "F-008-06",
+        "F-008-07",
+        "F-008-08",
+        "F-008-09",
+        "F-008-10",
+        "F-008-11",
+        "F-008-12",
+        "F-008-13",
+        "F-008-14",
+        "F-008-15",
+        "F-008-16"
+      ],
+      "generated": [
+        "F-008-01",
+        "F-008-02",
+        "F-008-03",
+        "F-008-04",
+        "F-008-05",
+        "F-008-06",
+        "F-008-07",
+        "F-008-08",
+        "F-008-09",
+        "F-008-10",
+        "F-008-11",
+        "F-008-12",
+        "F-008-13",
+        "F-008-14",
+        "F-008-15",
+        "F-008-16"
+      ],
+      "omitted": [],
+      "outputSha256": "750ff5f501076ac4c570ac1db4c97a9edf94e83aae50a11e3aabcba2158712e6"
+    },
+    {
+      "feature": "F-083",
+      "path": "cli/uninstall.feature",
+      "input": "requirements/cli/uninstall.requirements.ton",
+      "sha256": "558014a9fcb15d8cf95c8806c7c4b1ec7b6902b195611b0f77aeabc29ce7b2e9",
+      "source": [
+        "F-083-01",
+        "F-083-02",
+        "F-083-03",
+        "F-083-04",
+        "F-083-05",
+        "F-083-06",
+        "F-083-07"
+      ],
+      "generated": [
+        "F-083-01",
+        "F-083-02",
+        "F-083-03",
+        "F-083-04",
+        "F-083-05",
+        "F-083-06",
+        "F-083-07"
+      ],
+      "omitted": [],
+      "outputSha256": "161310de4ba8dd25d4030f63a27c00b6e78e777bab790287c838e32906ee1372"
+    },
+    {
+      "feature": "F-009",
+      "path": "cli/update.feature",
+      "input": "requirements/cli/update.requirements.ton",
+      "sha256": "b488c56acbb5eafb90644cc7ad0ae37c431e89053550f74d06b71a2df2b59a50",
+      "source": [
+        "F-009-01",
+        "F-009-02",
+        "F-009-03",
+        "F-009-04",
+        "F-009-05"
+      ],
+      "generated": [
+        "F-009-01",
+        "F-009-02",
+        "F-009-03",
+        "F-009-04",
+        "F-009-05"
+      ],
+      "omitted": [],
+      "outputSha256": "19f49ad038632a24bd6d08764868743095ac13bae6ffb4897e7dac18a3fdc085"
+    },
+    {
+      "feature": "F-010",
+      "path": "development/finish-branch.feature",
+      "input": "requirements/development/finish-branch.requirements.ton",
+      "sha256": "119659482c930c99bf09f9fad7231aa7bbd74230dcd387d259d2f797775cd97e",
+      "source": [
+        "F-010-01",
+        "F-010-02",
+        "F-010-03",
+        "F-010-04",
+        "F-010-05",
+        "F-010-06",
+        "F-010-07"
+      ],
+      "generated": [
+        "F-010-01",
+        "F-010-02",
+        "F-010-03",
+        "F-010-04",
+        "F-010-05",
+        "F-010-06",
+        "F-010-07"
+      ],
+      "omitted": [],
+      "outputSha256": "f363e5bfbc92347fb1c0967105d08b4b75aa1a288fddb92605159ab093139ce0"
+    },
+    {
+      "feature": "F-011",
+      "path": "development/fix-bug.feature",
+      "input": "requirements/development/fix-bug.requirements.ton",
+      "sha256": "da6af05c13c9517ea7a610ca4969b4da63aac6cabbcbd845b338f3d2191c86e9",
+      "source": [
+        "F-011-01",
+        "F-011-02",
+        "F-011-03",
+        "F-011-04",
+        "F-011-05",
+        "F-011-06",
+        "F-011-07"
+      ],
+      "generated": [
+        "F-011-01",
+        "F-011-02",
+        "F-011-03",
+        "F-011-05",
+        "F-011-06",
+        "F-011-07"
+      ],
+      "omitted": [
+        {
+          "id": "F-011-04",
+          "reason": "Retired"
+        }
+      ],
+      "outputSha256": "a1e5ca80c3bfbb16d815ddfc8998431541e53567ef938df04e4ddb4020ba7b24"
+    },
+    {
+      "feature": "F-012",
+      "path": "development/implement.feature",
+      "input": "requirements/development/implement.requirements.ton",
+      "sha256": "4e9bd5f20c3c39af007757f2631618a6eef95b3d46cbbdad45a861a8e7385754",
+      "source": [
+        "F-012-01",
+        "F-012-02",
+        "F-012-03",
+        "F-012-04",
+        "F-012-05",
+        "F-012-06"
+      ],
+      "generated": [
+        "F-012-01",
+        "F-012-02",
+        "F-012-03",
+        "F-012-04",
+        "F-012-05",
+        "F-012-06"
+      ],
+      "omitted": [],
+      "outputSha256": "ab401d315336e2f94622ed93955c664b69f4a11d3ea35555cd8c2edb53682ea6"
+    },
+    {
+      "feature": "F-013",
+      "path": "development/optimize.feature",
+      "input": "requirements/development/optimize.requirements.ton",
+      "sha256": "76361a24c2794ab0b6d6533e57a8c6f06724742b7d0bb6f0a4ace581b4e0c6b6",
+      "source": [
+        "F-013-01",
+        "F-013-02",
+        "F-013-03",
+        "F-013-04",
+        "F-013-05",
+        "F-013-06",
+        "F-013-07",
+        "F-013-08"
+      ],
+      "generated": [
+        "F-013-01",
+        "F-013-02",
+        "F-013-03",
+        "F-013-04",
+        "F-013-05",
+        "F-013-06",
+        "F-013-07",
+        "F-013-08"
+      ],
+      "omitted": [],
+      "outputSha256": "54a9872ee1f99577b97ef9dc8b7172896d0c8970c2b5618093d0951a91269004"
+    },
+    {
+      "feature": "F-014",
+      "path": "development/review.feature",
+      "input": "requirements/development/review.requirements.ton",
+      "sha256": "d59ccaa251a78a34ac96999283fdb01b888bfbfa5c2ad37e99a61e2e7a18f28e",
+      "source": [
+        "F-014-01",
+        "F-014-02",
+        "F-014-03",
+        "F-014-04",
+        "F-014-05",
+        "F-014-06",
+        "F-014-07",
+        "F-014-08",
+        "F-014-09"
+      ],
+      "generated": [
+        "F-014-01",
+        "F-014-02",
+        "F-014-03",
+        "F-014-04",
+        "F-014-05",
+        "F-014-06",
+        "F-014-07",
+        "F-014-08",
+        "F-014-09"
+      ],
+      "omitted": [],
+      "outputSha256": "ff652efd2cb19d545f92b58a4ea8281615b3b13d50c9419aa8ef5dc3c3935324"
+    },
+    {
+      "feature": "F-015",
+      "path": "development/setup-environment.feature",
+      "input": "requirements/development/setup-environment.requirements.ton",
+      "sha256": "9a9ef109972793bb7ce873442bed39a6c1a764ffb5c27951db6a0d664349f489",
+      "source": [
+        "F-015-01",
+        "F-015-02",
+        "F-015-03",
+        "F-015-04",
+        "F-015-05",
+        "F-015-06",
+        "F-015-07",
+        "F-015-08",
+        "F-015-09"
+      ],
+      "generated": [
+        "F-015-01",
+        "F-015-02",
+        "F-015-03",
+        "F-015-04",
+        "F-015-05",
+        "F-015-06",
+        "F-015-07",
+        "F-015-08",
+        "F-015-09"
+      ],
+      "omitted": [],
+      "outputSha256": "8f4c0d181acf5cea90ab38f6a44bb4c2ab14bd2b04543c784e5f8467b5b37a45"
+    },
+    {
+      "feature": "F-016",
+      "path": "documentation/document-feature.feature",
+      "input": "requirements/documentation/document-feature.requirements.ton",
+      "sha256": "b1ef2d040004393e788ad9ff23c07dd4a20b4b9f5eea9ae43ace3993ce425e53",
+      "source": [
+        "F-016-01",
+        "F-016-02",
+        "F-016-03",
+        "F-016-04",
+        "F-016-05",
+        "F-016-06",
+        "F-016-07"
+      ],
+      "generated": [
+        "F-016-01",
+        "F-016-02",
+        "F-016-03",
+        "F-016-04",
+        "F-016-05",
+        "F-016-06",
+        "F-016-07"
+      ],
+      "omitted": [],
+      "outputSha256": "cb9c66e999acfa22cdcefcecb468627a982fc3feef20b38c86cc3c9ba4e2f40b"
+    },
+    {
+      "feature": "F-017",
+      "path": "documentation/maintain-docs.feature",
+      "input": "requirements/documentation/maintain-docs.requirements.ton",
+      "sha256": "3eb139e3bde55f474280153618fe02ffed73306ec4ad1be92d1c8770afc4c0a3",
+      "source": [
+        "F-017-01",
+        "F-017-02",
+        "F-017-03",
+        "F-017-04",
+        "F-017-05",
+        "F-017-06",
+        "F-017-07",
+        "F-017-08",
+        "F-017-09",
+        "F-017-10"
+      ],
+      "generated": [
+        "F-017-01",
+        "F-017-03",
+        "F-017-04",
+        "F-017-05",
+        "F-017-06",
+        "F-017-07",
+        "F-017-08",
+        "F-017-09",
+        "F-017-10"
+      ],
+      "omitted": [
+        {
+          "id": "F-017-02",
+          "reason": "Retired"
+        }
+      ],
+      "outputSha256": "9eae413dcb533aef95279d302e5ea7d72f1286c5f04308a9f2515dbd8067d339"
+    },
+    {
+      "feature": "F-018",
+      "path": "framework/build-once-promote.feature",
+      "input": "requirements/framework/build-once-promote.requirements.ton",
+      "sha256": "2154b6f82bebf45ffa94f25011a0df8ba187d36f2f4cf360347e5a9fa0f755e0",
+      "source": [
+        "F-018-01",
+        "F-018-02",
+        "F-018-03",
+        "F-018-04",
+        "F-018-05",
+        "F-018-06",
+        "F-018-07",
+        "F-018-08"
+      ],
+      "generated": [
+        "F-018-01",
+        "F-018-02",
+        "F-018-03",
+        "F-018-04",
+        "F-018-05",
+        "F-018-06",
+        "F-018-07",
+        "F-018-08"
+      ],
+      "omitted": [],
+      "outputSha256": "848a5d2aea9c4fab0ae65a54c5167366a3b31b834ff7457163d81508b89bdbcd"
+    },
+    {
+      "feature": "F-019",
+      "path": "framework/check-currency-before-starting.feature",
+      "input": "requirements/framework/check-currency-before-starting.requirements.ton",
+      "sha256": "f31b59e5759a0b67d23d683ad908265e4b63283a617340ecda85e6c05664a290",
+      "source": [
+        "F-019-01",
+        "F-019-02",
+        "F-019-03",
+        "F-019-04",
+        "F-019-05",
+        "F-019-06",
+        "F-019-07"
+      ],
+      "generated": [
+        "F-019-01",
+        "F-019-02",
+        "F-019-03",
+        "F-019-04",
+        "F-019-05",
+        "F-019-06",
+        "F-019-07"
+      ],
+      "omitted": [],
+      "outputSha256": "369802ef00210a41d657c689c88433bc1aa554e8e4a12c193975d8a6ca5982ad"
+    },
+    {
+      "feature": "F-094",
+      "path": "framework/checkpoint-full-suite.feature",
+      "input": "requirements/framework/checkpoint-full-suite.requirements.ton",
+      "sha256": "7ba4ac3f2556759bcf0d74225726cefc8a29e8c85f4185d998d4f03e9454868a",
+      "source": [
+        "F-094-01",
+        "F-094-02",
+        "F-094-03",
+        "F-094-04",
+        "F-094-05",
+        "F-094-06",
+        "F-094-07",
+        "F-094-08",
+        "F-094-09",
+        "F-094-10"
+      ],
+      "generated": [
+        "F-094-01",
+        "F-094-02",
+        "F-094-03",
+        "F-094-04",
+        "F-094-05",
+        "F-094-06",
+        "F-094-07",
+        "F-094-08",
+        "F-094-09",
+        "F-094-10"
+      ],
+      "omitted": [],
+      "outputSha256": "2f913ad9179d8a24ed1305d1878fad9d0eb388f8055f4d72940d1f7d59d670c4"
+    },
+    {
+      "feature": "F-020",
+      "path": "framework/containers-for-e2e.feature",
+      "input": "requirements/framework/containers-for-e2e.requirements.ton",
+      "sha256": "50b3b38ec05196d4111bf3115bc5ea39dfa3e41664baf4e817a010a84467509d",
+      "source": [
+        "F-020-01",
+        "F-020-02",
+        "F-020-03",
+        "F-020-04",
+        "F-020-05",
+        "F-020-06"
+      ],
+      "generated": [
+        "F-020-01",
+        "F-020-02",
+        "F-020-03",
+        "F-020-04",
+        "F-020-05",
+        "F-020-06"
+      ],
+      "omitted": [],
+      "outputSha256": "d50b7f0846118675763646f88ba12aecd66532ee736893fb2da7c310eb01b3f8"
+    },
+    {
+      "feature": "F-021",
+      "path": "framework/conventional-commits.feature",
+      "input": "requirements/framework/conventional-commits.requirements.ton",
+      "sha256": "836c5976158f3a91613c2007885d467e5aa09600729767fe93ceba60b89a56c1",
+      "source": [
+        "F-021-01",
+        "F-021-02",
+        "F-021-03",
+        "F-021-04",
+        "F-021-05",
+        "F-021-06",
+        "F-021-07",
+        "F-021-08"
+      ],
+      "generated": [
+        "F-021-01",
+        "F-021-02",
+        "F-021-03",
+        "F-021-04",
+        "F-021-05",
+        "F-021-06",
+        "F-021-07",
+        "F-021-08"
+      ],
+      "omitted": [],
+      "outputSha256": "8caf6ced698b850fa87f696fc0c51f7e20aee7845f850a33a90024efd63b096a"
+    },
+    {
+      "feature": "F-022",
+      "path": "framework/conventions-by-tools.feature",
+      "input": "requirements/framework/conventions-by-tools.requirements.ton",
+      "sha256": "67549b1de71152a06cd2f56d41f236020f5e570d5d042ee04f7044c52fe3cc8c",
+      "source": [
+        "F-022-01",
+        "F-022-02",
+        "F-022-03",
+        "F-022-04",
+        "F-022-05",
+        "F-022-06",
+        "F-022-07",
+        "F-022-08"
+      ],
+      "generated": [
+        "F-022-01",
+        "F-022-02",
+        "F-022-03",
+        "F-022-04",
+        "F-022-05",
+        "F-022-06",
+        "F-022-07",
+        "F-022-08"
+      ],
+      "omitted": [],
+      "outputSha256": "4e9c966d45abd9e9e337986746fe904b1cf783bd79c1384309f064232806b04a"
+    },
+    {
+      "feature": "F-023",
+      "path": "framework/decision-records.feature",
+      "input": "requirements/framework/decision-records.requirements.ton",
+      "sha256": "97ff24d5abc042ab2cec0ea6fca641eb8354ea6462bb93b21af88043ccdeee73",
+      "source": [
+        "F-023-01",
+        "F-023-02",
+        "F-023-03",
+        "F-023-04",
+        "F-023-05",
+        "F-023-06",
+        "F-023-07",
+        "F-023-08"
+      ],
+      "generated": [
+        "F-023-01",
+        "F-023-02",
+        "F-023-03",
+        "F-023-04",
+        "F-023-05",
+        "F-023-06",
+        "F-023-07",
+        "F-023-08"
+      ],
+      "omitted": [],
+      "outputSha256": "eec6f996290581350ba7835860865d05a4c685031178272767ac9ad4b66da18d"
+    },
+    {
+      "feature": "F-024",
+      "path": "framework/dependencies-via-tooling.feature",
+      "input": "requirements/framework/dependencies-via-tooling.requirements.ton",
+      "sha256": "0fa9213db861582756a98ff7ec031592076bbce24440a14ea86013882b9a395b",
+      "source": [
+        "F-024-01",
+        "F-024-02",
+        "F-024-03",
+        "F-024-04",
+        "F-024-05",
+        "F-024-06",
+        "F-024-07"
+      ],
+      "generated": [
+        "F-024-01",
+        "F-024-02",
+        "F-024-03",
+        "F-024-04",
+        "F-024-05",
+        "F-024-06",
+        "F-024-07"
+      ],
+      "omitted": [],
+      "outputSha256": "b88ed346f8e206a14552456dd09bcb11ca6527fee8e5389eaff964b146a0ad7c"
+    },
+    {
+      "feature": "F-025",
+      "path": "framework/deterministic-tests.feature",
+      "input": "requirements/framework/deterministic-tests.requirements.ton",
+      "sha256": "aa31825248d47a81006dd7171d99a4e2cfd0dd0f40f8be98f6e39ab0175755af",
+      "source": [
+        "F-025-01",
+        "F-025-02",
+        "F-025-03",
+        "F-025-04",
+        "F-025-05",
+        "F-025-06",
+        "F-025-07",
+        "F-025-08",
+        "F-025-09"
+      ],
+      "generated": [
+        "F-025-01",
+        "F-025-02",
+        "F-025-03",
+        "F-025-04",
+        "F-025-05",
+        "F-025-06",
+        "F-025-07",
+        "F-025-08",
+        "F-025-09"
+      ],
+      "omitted": [],
+      "outputSha256": "e438a0fd6a09d5e07ee804bb6b90a48b180bb248eafb7d59130630e53f7b0de3"
+    },
+    {
+      "feature": "F-086",
+      "path": "framework/discipline-subagents.feature",
+      "input": "requirements/framework/discipline-subagents.requirements.ton",
+      "sha256": "5dc07d0bafc73ef41421b9f25fa0f16961218a30778db31d3e2ed9bf26c63317",
+      "source": [
+        "F-086-01",
+        "F-086-02",
+        "F-086-03",
+        "F-086-04"
+      ],
+      "generated": [
+        "F-086-01",
+        "F-086-02",
+        "F-086-03",
+        "F-086-04"
+      ],
+      "omitted": [],
+      "outputSha256": "40c7724d2232f6959fffb2a44ac9c9650020347b6cfe7abd446d63aa12ec73f0"
+    },
+    {
+      "feature": "F-087",
+      "path": "framework/doctrines.feature",
+      "input": "requirements/framework/doctrines.requirements.ton",
+      "sha256": "434c8d6425573c31a906cbb6f702df8e163bba630a4c9c134d7208c98ff0fd5f",
+      "source": [
+        "F-087-01",
+        "F-087-02",
+        "F-087-03",
+        "F-087-04",
+        "F-087-05"
+      ],
+      "generated": [
+        "F-087-01",
+        "F-087-02",
+        "F-087-03",
+        "F-087-04",
+        "F-087-05"
+      ],
+      "omitted": [],
+      "outputSha256": "5a7f20f6b68b6902d4acecb12c2ea12e468c153e74ec8f1595a3349ac02c0854"
+    },
+    {
+      "feature": "F-026",
+      "path": "framework/extend-step.feature",
+      "input": "requirements/framework/extend-step.requirements.ton",
+      "sha256": "408a744b757a4c165a8e6e49e0e8cb9e1eee67e6fbff520b0708e8846152259d",
+      "source": [
+        "F-026-01",
+        "F-026-02",
+        "F-026-03",
+        "F-026-04",
+        "F-026-05",
+        "F-026-06",
+        "F-026-07",
+        "F-026-08"
+      ],
+      "generated": [
+        "F-026-01",
+        "F-026-02",
+        "F-026-03",
+        "F-026-04",
+        "F-026-05",
+        "F-026-06",
+        "F-026-07",
+        "F-026-08"
+      ],
+      "omitted": [],
+      "outputSha256": "d5c1311b7326f9a5eebbe21842b2fdf18718cc1efe80a1f04f4331082b5b2386"
+    },
+    {
+      "feature": "F-027",
+      "path": "framework/extensibility.feature",
+      "input": "requirements/framework/extensibility.requirements.ton",
+      "sha256": "2fd3c8a030888a258b0cdb45da1b6135b96511dae1e7b7145412377c2186ab96",
+      "source": [
+        "F-027-01",
+        "F-027-02",
+        "F-027-03",
+        "F-027-04",
+        "F-027-05",
+        "F-027-06",
+        "F-027-07",
+        "F-027-08",
+        "F-027-09",
+        "F-027-10",
+        "F-027-11",
+        "F-027-12",
+        "F-027-13",
+        "F-027-14"
+      ],
+      "generated": [
+        "F-027-01",
+        "F-027-02",
+        "F-027-03",
+        "F-027-04",
+        "F-027-05",
+        "F-027-06",
+        "F-027-07",
+        "F-027-08",
+        "F-027-09",
+        "F-027-10",
+        "F-027-11",
+        "F-027-12",
+        "F-027-13",
+        "F-027-14"
+      ],
+      "omitted": [],
+      "outputSha256": "37ce03a2beb0c930d71a69057500df4c3236c66b396574d6580a8ca569511cbd"
+    },
+    {
+      "feature": "F-093",
+      "path": "framework/feature-tooling.feature",
+      "input": "requirements/framework/feature-tooling.requirements.ton",
+      "sha256": "f98965f2859f7e6868fa446fcbb7e30e0dddd922e6b6b58b037906cad9366bcd",
+      "source": [
+        "F-093-01",
+        "F-093-02",
+        "F-093-03",
+        "F-093-04",
+        "F-093-05",
+        "F-093-06",
+        "F-093-07",
+        "F-093-08",
+        "F-093-09",
+        "F-093-10"
+      ],
+      "generated": [
+        "F-093-01",
+        "F-093-02",
+        "F-093-03",
+        "F-093-04",
+        "F-093-05",
+        "F-093-06",
+        "F-093-07",
+        "F-093-08",
+        "F-093-09",
+        "F-093-10"
+      ],
+      "omitted": [],
+      "outputSha256": "f0814a8c3d04187b0824254d5c11922260be23930ee6220fda81c89317f6b51f"
+    },
+    {
+      "feature": "F-028",
+      "path": "framework/goals-before-mockups.feature",
+      "input": "requirements/framework/goals-before-mockups.requirements.ton",
+      "sha256": "0990c14f35a141e4b2769a9e72898be8c655e21db243e897fd6fa13e27c08cf0",
+      "source": [
+        "F-028-01",
+        "F-028-02",
+        "F-028-03",
+        "F-028-04",
+        "F-028-05",
+        "F-028-06",
+        "F-028-07"
+      ],
+      "generated": [
+        "F-028-01",
+        "F-028-02",
+        "F-028-03",
+        "F-028-04",
+        "F-028-05",
+        "F-028-06",
+        "F-028-07"
+      ],
+      "omitted": [],
+      "outputSha256": "56d3b9b28d90a41e0d035a515ec81ddf7835f5e206f56f79c2061b135b84dcc0"
+    },
+    {
+      "feature": "F-084",
+      "path": "framework/knowledge-base-structure.feature",
+      "input": "requirements/framework/knowledge-base-structure.requirements.ton",
+      "sha256": "63403d561e43881b6cb7bf643fcc3e96751f3de1ef5e3bbbace2f42e82b53a6b",
+      "source": [
+        "F-084-01",
+        "F-084-02",
+        "F-084-03",
+        "F-084-04",
+        "F-084-05"
+      ],
+      "generated": [
+        "F-084-01",
+        "F-084-02",
+        "F-084-03",
+        "F-084-04",
+        "F-084-05"
+      ],
+      "omitted": [],
+      "outputSha256": "1c3d6b416eda0aac3404129a48b03761af8b1947f0d76c2aaa838746d50b6c01"
+    },
+    {
+      "feature": "F-029",
+      "path": "framework/new-discipline.feature",
+      "input": "requirements/framework/new-discipline.requirements.ton",
+      "sha256": "f88713a288c387cc5bbcdbf50c0047c7d3ed5d50bb312abe23b0e76d080e4296",
+      "source": [
+        "F-029-01",
+        "F-029-02",
+        "F-029-03",
+        "F-029-04",
+        "F-029-05"
+      ],
+      "generated": [
+        "F-029-01",
+        "F-029-02",
+        "F-029-03",
+        "F-029-04",
+        "F-029-05"
+      ],
+      "omitted": [],
+      "outputSha256": "f27120f8b370211901f6d851214d6753c4f4321a82f30451b0a9ad088b1ccbba"
+    },
+    {
+      "feature": "F-030",
+      "path": "framework/new-opinion.feature",
+      "input": "requirements/framework/new-opinion.requirements.ton",
+      "sha256": "b8b75150d80962d6de0f9f345cfddfa96ef617ee1aa86bf79c82b7f55490b905",
+      "source": [
+        "F-030-01",
+        "F-030-02",
+        "F-030-03",
+        "F-030-04",
+        "F-030-05"
+      ],
+      "generated": [
+        "F-030-01",
+        "F-030-02",
+        "F-030-03",
+        "F-030-04",
+        "F-030-05"
+      ],
+      "omitted": [],
+      "outputSha256": "32c8794f2139fd5d11d346a57448ca98d16a3c401653093da8955222f0e7f29a"
+    },
+    {
+      "feature": "F-031",
+      "path": "framework/new-process.feature",
+      "input": "requirements/framework/new-process.requirements.ton",
+      "sha256": "f5a43acf0008f5156a1fe9012036f731012bbde59e9d5594bd2a8ce056581125",
+      "source": [
+        "F-031-01",
+        "F-031-02",
+        "F-031-03",
+        "F-031-04"
+      ],
+      "generated": [
+        "F-031-01",
+        "F-031-02",
+        "F-031-03",
+        "F-031-04"
+      ],
+      "omitted": [],
+      "outputSha256": "38b3946b6a23043ed54abe6f46dcae44a55ad0effd6032738b981a80336791e2"
+    },
+    {
+      "feature": "F-032",
+      "path": "framework/new-step.feature",
+      "input": "requirements/framework/new-step.requirements.ton",
+      "sha256": "624099ed5ca07767fa7daf0102ccdcfa0de2c59890ef5e21649e0fd0ed3abecb",
+      "source": [
+        "F-032-01",
+        "F-032-02",
+        "F-032-03",
+        "F-032-04",
+        "F-032-05",
+        "F-032-06",
+        "F-032-07"
+      ],
+      "generated": [
+        "F-032-01",
+        "F-032-02",
+        "F-032-03",
+        "F-032-04",
+        "F-032-05",
+        "F-032-06",
+        "F-032-07"
+      ],
+      "omitted": [],
+      "outputSha256": "273440e485839bb97d16c1a3ced6842c50f4267f87aeaace6946c24bcbd333bd"
+    },
+    {
+      "feature": "F-033",
+      "path": "framework/new-tenet.feature",
+      "input": "requirements/framework/new-tenet.requirements.ton",
+      "sha256": "8adacf9bd8fb9ca7c03f6928af9ab99324d5a747352f5000d71ef72f771fd241",
+      "source": [
+        "F-033-01",
+        "F-033-02",
+        "F-033-03",
+        "F-033-04"
+      ],
+      "generated": [
+        "F-033-01",
+        "F-033-02",
+        "F-033-03",
+        "F-033-04"
+      ],
+      "omitted": [],
+      "outputSha256": "19bc60088e50e16e74c8cd0a91909912da1b70af552a31598f4a2bc4f7954251"
+    },
+    {
+      "feature": "F-034",
+      "path": "framework/one-person-or-fifteen.feature",
+      "input": "requirements/framework/one-person-or-fifteen.requirements.ton",
+      "sha256": "bc29a0f5aa55e7fe70bc002279091aa90318684c6ffd61cdd5eacc1b93c89e2c",
+      "source": [
+        "F-034-01",
+        "F-034-02",
+        "F-034-03",
+        "F-034-04",
+        "F-034-05",
+        "F-034-06"
+      ],
+      "generated": [
+        "F-034-01",
+        "F-034-02",
+        "F-034-03",
+        "F-034-04",
+        "F-034-05",
+        "F-034-06"
+      ],
+      "omitted": [],
+      "outputSha256": "5c0e90be3174b7edb02b7e3c77609bfba20f21dfa43f82b2366dbe1198d7bbe6"
+    },
+    {
+      "feature": "F-035",
+      "path": "framework/one-ticket-project.feature",
+      "input": "requirements/framework/one-ticket-project.requirements.ton",
+      "sha256": "9e3633a2012b732d0b77940aa245cfa38f008ac3536892e3815b0afb5af69727",
+      "source": [
+        "F-035-01",
+        "F-035-02",
+        "F-035-03",
+        "F-035-04"
+      ],
+      "generated": [
+        "F-035-01",
+        "F-035-02",
+        "F-035-03",
+        "F-035-04"
+      ],
+      "omitted": [],
+      "outputSha256": "b57c2bf433952e17a34c5267932bfc289c4912033ae3ac006d5332d18886579a"
+    },
+    {
+      "feature": "F-036",
+      "path": "framework/pipeline-runs-locally.feature",
+      "input": "requirements/framework/pipeline-runs-locally.requirements.ton",
+      "sha256": "4101d487104b77aac162f32d85f8118c8db6908a814b609b79a92361e6bcbc75",
+      "source": [
+        "F-036-01",
+        "F-036-02",
+        "F-036-03",
+        "F-036-04",
+        "F-036-05"
+      ],
+      "generated": [
+        "F-036-01",
+        "F-036-02",
+        "F-036-03",
+        "F-036-04",
+        "F-036-05"
+      ],
+      "omitted": [],
+      "outputSha256": "41b121cabd6d92ba3cb101911a073751e40088339439915cda7eb1aa95953560"
+    },
+    {
+      "feature": "F-092",
+      "path": "framework/proportionate-delivery.feature",
+      "input": "requirements/framework/proportionate-delivery.requirements.ton",
+      "sha256": "4a2c06dd27f4826de2e1764187cdf592110b87d48052f30c4727178353f9deac",
+      "source": [
+        "F-092-01",
+        "F-092-02",
+        "F-092-03",
+        "F-092-04",
+        "F-092-05",
+        "F-092-06",
+        "F-092-07",
+        "F-092-08",
+        "F-092-09",
+        "F-092-10",
+        "F-092-11",
+        "F-092-12",
+        "F-092-13",
+        "F-092-14",
+        "F-092-15",
+        "F-092-16"
+      ],
+      "generated": [
+        "F-092-01",
+        "F-092-02",
+        "F-092-03",
+        "F-092-04",
+        "F-092-05",
+        "F-092-06",
+        "F-092-07",
+        "F-092-08",
+        "F-092-09",
+        "F-092-10",
+        "F-092-11",
+        "F-092-12",
+        "F-092-13",
+        "F-092-14",
+        "F-092-15",
+        "F-092-16"
+      ],
+      "omitted": [],
+      "outputSha256": "11b10fc8fa18e774d66a0e111194fb9e4bc64eebce688b4f6b104955aff450ff"
+    },
+    {
+      "feature": "F-037",
+      "path": "framework/requirements-are-gherkin.feature",
+      "input": "requirements/framework/requirements-are-gherkin.requirements.ton",
+      "sha256": "234781d9d12be61e57c7fd5c47875180142de2af95ba9074666d31facea7ec1a",
+      "source": [
+        "F-037-01",
+        "F-037-02",
+        "F-037-03",
+        "F-037-04",
+        "F-037-05",
+        "F-037-06",
+        "F-037-07",
+        "F-037-08",
+        "F-037-09",
+        "F-037-10",
+        "F-037-11",
+        "F-037-12",
+        "F-037-13",
+        "F-037-14",
+        "F-037-15",
+        "F-037-16",
+        "F-037-17",
+        "F-037-18",
+        "F-037-19",
+        "F-037-20"
+      ],
+      "generated": [
+        "F-037-06",
+        "F-037-09",
+        "F-037-10",
+        "F-037-11",
+        "F-037-12",
+        "F-037-13",
+        "F-037-14",
+        "F-037-15",
+        "F-037-16",
+        "F-037-17",
+        "F-037-18",
+        "F-037-19",
+        "F-037-20"
+      ],
+      "omitted": [
+        {
+          "id": "F-037-01",
+          "reason": "Retired"
+        },
+        {
+          "id": "F-037-02",
+          "reason": "Retired"
+        },
+        {
+          "id": "F-037-03",
+          "reason": "Retired"
+        },
+        {
+          "id": "F-037-04",
+          "reason": "Retired"
+        },
+        {
+          "id": "F-037-05",
+          "reason": "Retired"
+        },
+        {
+          "id": "F-037-07",
+          "reason": "Retired"
+        },
+        {
+          "id": "F-037-08",
+          "reason": "Retired"
+        }
+      ],
+      "outputSha256": "06604dee32b8ece08d87b373381e480ca1c6fa1120288823c653c572d9961b54"
+    },
+    {
+      "feature": "F-038",
+      "path": "framework/settings-split-by-what-varies.feature",
+      "input": "requirements/framework/settings-split-by-what-varies.requirements.ton",
+      "sha256": "35e2b61f1a746e939145b15d60ee51d8ac389444df5e8592abff75a4832b4c6e",
+      "source": [
+        "F-038-01",
+        "F-038-02",
+        "F-038-03",
+        "F-038-04",
+        "F-038-05",
+        "F-038-06",
+        "F-038-07",
+        "F-038-08",
+        "F-038-09"
+      ],
+      "generated": [
+        "F-038-01",
+        "F-038-02",
+        "F-038-03",
+        "F-038-04",
+        "F-038-05",
+        "F-038-06",
+        "F-038-07",
+        "F-038-08",
+        "F-038-09"
+      ],
+      "omitted": [],
+      "outputSha256": "7ffbdfa6c36dca4d4c193390ddb27f9bc92e51ec2a00290fffd37c7959aec7ee"
+    },
+    {
+      "feature": "F-039",
+      "path": "framework/simplest-design.feature",
+      "input": "requirements/framework/simplest-design.requirements.ton",
+      "sha256": "9ff27d9392ce14fdd90eb23bad3ec5388f67c79d5877f66752a55916e7ad8501",
+      "source": [
+        "F-039-01",
+        "F-039-02",
+        "F-039-03",
+        "F-039-04",
+        "F-039-05",
+        "F-039-06",
+        "F-039-07",
+        "F-039-08"
+      ],
+      "generated": [
+        "F-039-01",
+        "F-039-02",
+        "F-039-03",
+        "F-039-04",
+        "F-039-05",
+        "F-039-06",
+        "F-039-07",
+        "F-039-08"
+      ],
+      "omitted": [],
+      "outputSha256": "18d9b8b13e071fbe8038e7274907a0bec86ea7c688dc3355b417173f6dda7268"
+    },
+    {
+      "feature": "F-040",
+      "path": "framework/size-from-thinking.feature",
+      "input": "requirements/framework/size-from-thinking.requirements.ton",
+      "sha256": "c9dd9a7e8789189d044a544f5e8ef56f15d419504ac9ed519a33aa172adfa5a8",
+      "source": [
+        "F-040-01",
+        "F-040-02",
+        "F-040-03",
+        "F-040-04",
+        "F-040-05",
+        "F-040-06"
+      ],
+      "generated": [
+        "F-040-01",
+        "F-040-02",
+        "F-040-03",
+        "F-040-04",
+        "F-040-05",
+        "F-040-06"
+      ],
+      "omitted": [],
+      "outputSha256": "cfba18a0d53ef4d1eca30b7d906cb33aa85a6ff4bf8a41f9bb5888c01e13262e"
+    },
+    {
+      "feature": "F-041",
+      "path": "framework/small-commits-made-by-the-user.feature",
+      "input": "requirements/framework/small-commits-made-by-the-user.requirements.ton",
+      "sha256": "5f0db5d85f7e34b36d546a60df5be5c44843c0de533737638c9460b374409b45",
+      "source": [
+        "F-041-01",
+        "F-041-02",
+        "F-041-03",
+        "F-041-04",
+        "F-041-05",
+        "F-041-06",
+        "F-041-07",
+        "F-041-08"
+      ],
+      "generated": [
+        "F-041-01",
+        "F-041-02",
+        "F-041-03",
+        "F-041-04",
+        "F-041-05",
+        "F-041-06",
+        "F-041-07",
+        "F-041-08"
+      ],
+      "omitted": [],
+      "outputSha256": "10eef1e6f876830ab2beb209c868718e6992d25dae8cf0844fc86e003136c274"
+    },
+    {
+      "feature": "F-042",
+      "path": "framework/test-responsibility.feature",
+      "input": "requirements/framework/test-responsibility.requirements.ton",
+      "sha256": "19ce256661943898b0cc57ea2479c63937ab277837bf00778d0f98cc379ee836",
+      "source": [
+        "F-042-01",
+        "F-042-02",
+        "F-042-03",
+        "F-042-04",
+        "F-042-05",
+        "F-042-06"
+      ],
+      "generated": [
+        "F-042-01",
+        "F-042-02",
+        "F-042-03",
+        "F-042-04",
+        "F-042-05",
+        "F-042-06"
+      ],
+      "omitted": [],
+      "outputSha256": "616c3df0193363a6cb9eaedc4a6a7a8d6e6cbc7bfcc746d4f7ef198858731125"
+    },
+    {
+      "feature": "F-085",
+      "path": "framework/ticket-life-cycle.feature",
+      "input": "requirements/framework/ticket-life-cycle.requirements.ton",
+      "sha256": "2db79cef5e34641b16c7b0b2b6cadca24425218a9e6607f848755faa57acf234",
+      "source": [
+        "F-085-01",
+        "F-085-02",
+        "F-085-03",
+        "F-085-04",
+        "F-085-05"
+      ],
+      "generated": [
+        "F-085-01",
+        "F-085-02",
+        "F-085-03",
+        "F-085-04",
+        "F-085-05"
+      ],
+      "omitted": [],
+      "outputSha256": "b50d5da2643d07f25f34100a131496e25d795be3c92fe705fa0d475718f45673"
+    },
+    {
+      "feature": "F-043",
+      "path": "framework/trace-to-purpose.feature",
+      "input": "requirements/framework/trace-to-purpose.requirements.ton",
+      "sha256": "be13cb6a8b1f01f9585cc6235cdf8416fa7e9981cd7d8d5fdbfa064264358fbe",
+      "source": [
+        "F-043-01",
+        "F-043-02",
+        "F-043-03",
+        "F-043-04",
+        "F-043-05",
+        "F-043-06",
+        "F-043-07",
+        "F-043-08"
+      ],
+      "generated": [
+        "F-043-01",
+        "F-043-02",
+        "F-043-03",
+        "F-043-04",
+        "F-043-05",
+        "F-043-06",
+        "F-043-07",
+        "F-043-08"
+      ],
+      "omitted": [],
+      "outputSha256": "812e8342baf17072a1e85afe983498c0c92f3a4bdb0abca9b0842cbea14710e5"
+    },
+    {
+      "feature": "F-044",
+      "path": "framework/version-everything.feature",
+      "input": "requirements/framework/version-everything.requirements.ton",
+      "sha256": "45f5ae7bdf2ecf9e203240364b6b2abc89ed2f00f7c8b1fc3bbba64b711ae0b6",
+      "source": [
+        "F-044-01",
+        "F-044-02",
+        "F-044-03",
+        "F-044-04",
+        "F-044-05",
+        "F-044-06",
+        "F-044-07"
+      ],
+      "generated": [
+        "F-044-01",
+        "F-044-02",
+        "F-044-03",
+        "F-044-04",
+        "F-044-05",
+        "F-044-06",
+        "F-044-07"
+      ],
+      "omitted": [],
+      "outputSha256": "21621933f0d2b722e8434c7df5612380a6c64f8ffe55cbc30ed1efae6bb35820"
+    },
+    {
+      "feature": "F-045",
+      "path": "framework/whatsnext.feature",
+      "input": "requirements/framework/whatsnext.requirements.ton",
+      "sha256": "d4e2c34031725e0a151edbabe8b6a8962daceab9dcc9f97a458a4107eb070742",
+      "source": [
+        "F-045-01",
+        "F-045-02",
+        "F-045-03",
+        "F-045-04",
+        "F-045-14",
+        "F-045-05",
+        "F-045-06",
+        "F-045-07",
+        "F-045-08",
+        "F-045-09",
+        "F-045-10",
+        "F-045-11",
+        "F-045-12",
+        "F-045-15",
+        "F-045-13",
+        "F-045-16"
+      ],
+      "generated": [
+        "F-045-01",
+        "F-045-02",
+        "F-045-03",
+        "F-045-04",
+        "F-045-14",
+        "F-045-05",
+        "F-045-06",
+        "F-045-07",
+        "F-045-08",
+        "F-045-09",
+        "F-045-10",
+        "F-045-11",
+        "F-045-12",
+        "F-045-15",
+        "F-045-13",
+        "F-045-16"
+      ],
+      "omitted": [],
+      "outputSha256": "4f2fe9904485b2ac7e2b68cb86af02ea0e10e97b535bdd474e45885a762ff0b9"
+    },
+    {
+      "feature": "F-046",
+      "path": "implementation-planning/breakdown-tasks.feature",
+      "input": "requirements/implementation-planning/breakdown-tasks.requirements.ton",
+      "sha256": "ef0ea5e7657bb5608a0c25b99ef2a9e5dcf7cad3b0c4807a632824062a49a8f4",
+      "source": [
+        "F-046-01",
+        "F-046-02",
+        "F-046-03",
+        "F-046-04",
+        "F-046-05",
+        "F-046-06"
+      ],
+      "generated": [
+        "F-046-01",
+        "F-046-02",
+        "F-046-03",
+        "F-046-04",
+        "F-046-05",
+        "F-046-06"
+      ],
+      "omitted": [],
+      "outputSha256": "872d315a8f123a6075ad6f6b96e31f61c65c0fbd68c5a42c1074a9f7810cff21"
+    },
+    {
+      "feature": "F-047",
+      "path": "implementation-planning/plan-implementation.feature",
+      "input": "requirements/implementation-planning/plan-implementation.requirements.ton",
+      "sha256": "1084b7e2e71ed6e463c23a73e61a0f82c398110eb744393d37825a268a78db31",
+      "source": [
+        "F-047-01",
+        "F-047-02",
+        "F-047-03",
+        "F-047-04",
+        "F-047-05",
+        "F-047-06"
+      ],
+      "generated": [
+        "F-047-01",
+        "F-047-02",
+        "F-047-03",
+        "F-047-04",
+        "F-047-05",
+        "F-047-06"
+      ],
+      "omitted": [],
+      "outputSha256": "301b683f15a6f36ed933598e4ae03f9e3f1ab0d897e907cc10a329d9a63717de"
+    },
+    {
+      "feature": "F-048",
+      "path": "operations/observability.feature",
+      "input": "requirements/operations/observability.requirements.ton",
+      "sha256": "40352b3bff9589d969cbaa015f8cc18c043383072ce103945ae709b23358f851",
+      "source": [
+        "F-048-01",
+        "F-048-02",
+        "F-048-03",
+        "F-048-04",
+        "F-048-05",
+        "F-048-06",
+        "F-048-07",
+        "F-048-08"
+      ],
+      "generated": [
+        "F-048-01",
+        "F-048-02",
+        "F-048-03",
+        "F-048-04",
+        "F-048-05",
+        "F-048-06",
+        "F-048-07",
+        "F-048-08"
+      ],
+      "omitted": [],
+      "outputSha256": "355082a46467e8e8aed8d4435e9b9767b2dff64771e5cec06592a515033daa5a"
+    },
+    {
+      "feature": "F-049",
+      "path": "operations/setup-infrastructure.feature",
+      "input": "requirements/operations/setup-infrastructure.requirements.ton",
+      "sha256": "a8e44807df8cb334bd1351c0e2b411d324a898b714bd4ba504b3dd1a41d2c573",
+      "source": [
+        "F-049-01",
+        "F-049-02",
+        "F-049-03",
+        "F-049-04",
+        "F-049-05",
+        "F-049-06",
+        "F-049-07"
+      ],
+      "generated": [
+        "F-049-01",
+        "F-049-02",
+        "F-049-03",
+        "F-049-04",
+        "F-049-05",
+        "F-049-06",
+        "F-049-07"
+      ],
+      "omitted": [],
+      "outputSha256": "d81a48ddddeaf828e81c9b07095d5c380ce9d80993cf2fc660bc7e208cd7d267"
+    },
+    {
+      "feature": "F-050",
+      "path": "operations/setup-pipeline.feature",
+      "input": "requirements/operations/setup-pipeline.requirements.ton",
+      "sha256": "9c140c6eadcd059cdb2321c173b8b458b58ef33b10b8c08372e8a4cf59d950dd",
+      "source": [
+        "F-050-01",
+        "F-050-02",
+        "F-050-03",
+        "F-050-04",
+        "F-050-05",
+        "F-050-06",
+        "F-050-07",
+        "F-050-08",
+        "F-050-09"
+      ],
+      "generated": [
+        "F-050-01",
+        "F-050-02",
+        "F-050-03",
+        "F-050-04",
+        "F-050-05",
+        "F-050-06",
+        "F-050-07",
+        "F-050-08",
+        "F-050-09"
+      ],
+      "omitted": [],
+      "outputSha256": "26863d3d92fa25498d3737cbf99c181b031d0502006a3e0af0ef00fcd34ed76f"
+    },
+    {
+      "feature": "F-051",
+      "path": "operations/validate-production.feature",
+      "input": "requirements/operations/validate-production.requirements.ton",
+      "sha256": "019ff7b944dc6c8828cc8864094bc4334c3a99c02fc4b5ceead0ad43598346e1",
+      "source": [
+        "F-051-01",
+        "F-051-02",
+        "F-051-03",
+        "F-051-04",
+        "F-051-05",
+        "F-051-06"
+      ],
+      "generated": [
+        "F-051-01",
+        "F-051-02",
+        "F-051-03",
+        "F-051-04",
+        "F-051-05",
+        "F-051-06"
+      ],
+      "omitted": [],
+      "outputSha256": "6e1d507873c0de98fd37ccf523c25934c7ae7e350287261f3f65f2eaa8af9a0f"
+    },
+    {
+      "feature": "F-088",
+      "path": "product-management/amend-doctrines.feature",
+      "input": "requirements/product-management/amend-doctrines.requirements.ton",
+      "sha256": "5ccfaf69b949932e9b4fcc8b06f40281f717d682fc7410ae400fd1fa4d521afc",
+      "source": [
+        "F-088-01",
+        "F-088-02",
+        "F-088-03",
+        "F-088-04",
+        "F-088-05"
+      ],
+      "generated": [
+        "F-088-01",
+        "F-088-02",
+        "F-088-03",
+        "F-088-04",
+        "F-088-05"
+      ],
+      "omitted": [],
+      "outputSha256": "e26748c2fb51c52e697c4b8745e4888e3e85f0da4158df58f8ed6d2ee8ab4bcb"
+    },
+    {
+      "feature": "F-089",
+      "path": "product-management/check-doctrines.feature",
+      "input": "requirements/product-management/check-doctrines.requirements.ton",
+      "sha256": "53b5900e8ce2362178574bb24de462a2b8fd0bfb2c293c776fc80bb3403d8264",
+      "source": [
+        "F-089-01",
+        "F-089-02",
+        "F-089-03",
+        "F-089-04",
+        "F-089-05"
+      ],
+      "generated": [
+        "F-089-01",
+        "F-089-02",
+        "F-089-03",
+        "F-089-04",
+        "F-089-05"
+      ],
+      "omitted": [],
+      "outputSha256": "0a5b56c7e29a1d5a3fbff9aa3460a7a22e9bb745a7043ed9712a7a61432efcc5"
+    },
+    {
+      "feature": "F-090",
+      "path": "product-management/define-doctrines.feature",
+      "input": "requirements/product-management/define-doctrines.requirements.ton",
+      "sha256": "934b10caa3118b04e50ccf616497c0167fe547d11c012974d4b0bbc3d7ca1a13",
+      "source": [
+        "F-090-01",
+        "F-090-02",
+        "F-090-03",
+        "F-090-04",
+        "F-090-05",
+        "F-090-06"
+      ],
+      "generated": [
+        "F-090-01",
+        "F-090-02",
+        "F-090-03",
+        "F-090-04",
+        "F-090-05",
+        "F-090-06"
+      ],
+      "omitted": [],
+      "outputSha256": "29a692c69008dd283abf3d0c1c61aea680d0171feb3016a8494d518058582ea8"
+    },
+    {
+      "feature": "F-052",
+      "path": "product-management/define-outcome.feature",
+      "input": "requirements/product-management/define-outcome.requirements.ton",
+      "sha256": "75b6682571c1cb9582e1a527d7b46bb3ab8910c157fdb2753eb71860f3c6099a",
+      "source": [
+        "F-052-01",
+        "F-052-02",
+        "F-052-03",
+        "F-052-04",
+        "F-052-05",
+        "F-052-06",
+        "F-052-07"
+      ],
+      "generated": [
+        "F-052-01",
+        "F-052-02",
+        "F-052-03",
+        "F-052-04",
+        "F-052-05",
+        "F-052-06",
+        "F-052-07"
+      ],
+      "omitted": [],
+      "outputSha256": "5f8584fe633690dca75b4b857e0baedac606f43bfe1dfb78da21d274dc402af9"
+    },
+    {
+      "feature": "F-091",
+      "path": "product-management/discover-doctrines.feature",
+      "input": "requirements/product-management/discover-doctrines.requirements.ton",
+      "sha256": "e5df82485be9f898c13878a4de22c23b2b3dd22f97cddcde10bbac0a64fcead7",
+      "source": [
+        "F-091-01",
+        "F-091-02",
+        "F-091-03",
+        "F-091-04",
+        "F-091-05",
+        "F-091-06"
+      ],
+      "generated": [
+        "F-091-01",
+        "F-091-02",
+        "F-091-03",
+        "F-091-04",
+        "F-091-05",
+        "F-091-06"
+      ],
+      "omitted": [],
+      "outputSha256": "3034174925ee15b3ac8f1776418dbc452802987608ddb6346666118927a6ba26"
+    },
+    {
+      "feature": "F-053",
+      "path": "product-management/iterate.feature",
+      "input": "requirements/product-management/iterate.requirements.ton",
+      "sha256": "a3c368cac1fccb7796294bdcd666c74d43fdd6af9654b2a0901fd3ef59927aa2",
+      "source": [
+        "F-053-01",
+        "F-053-02",
+        "F-053-03",
+        "F-053-04",
+        "F-053-05",
+        "F-053-06",
+        "F-053-07"
+      ],
+      "generated": [
+        "F-053-01",
+        "F-053-02",
+        "F-053-03",
+        "F-053-04",
+        "F-053-05",
+        "F-053-06",
+        "F-053-07"
+      ],
+      "omitted": [],
+      "outputSha256": "1720fd4bbf84ea9b63306341560d38cc827a73279808601cc98694e7ef4b0f13"
+    },
+    {
+      "feature": "F-054",
+      "path": "product-management/prioritise.feature",
+      "input": "requirements/product-management/prioritise.requirements.ton",
+      "sha256": "bb6ab656fe5e3cdae5eb3baf3d61ff78cc8d2ea34744234c4e7458a5ab605fb0",
+      "source": [
+        "F-054-01",
+        "F-054-02",
+        "F-054-03",
+        "F-054-04",
+        "F-054-05",
+        "F-054-06",
+        "F-054-07"
+      ],
+      "generated": [
+        "F-054-01",
+        "F-054-02",
+        "F-054-03",
+        "F-054-04",
+        "F-054-05",
+        "F-054-06",
+        "F-054-07"
+      ],
+      "omitted": [],
+      "outputSha256": "5e833b676b74e60200c53ae78c73f503c686951b99158ff9f2d895699e674bbf"
+    },
+    {
+      "feature": "F-055",
+      "path": "project-management/plan-iteration.feature",
+      "input": "requirements/project-management/plan-iteration.requirements.ton",
+      "sha256": "4080b72e4193480ad22c8a4ba1dbec767bbc22ca2d36c032d249aeea07f1e6f7",
+      "source": [
+        "F-055-01",
+        "F-055-02",
+        "F-055-03",
+        "F-055-04",
+        "F-055-05",
+        "F-055-06",
+        "F-055-07"
+      ],
+      "generated": [
+        "F-055-01",
+        "F-055-02",
+        "F-055-03",
+        "F-055-04",
+        "F-055-05",
+        "F-055-06",
+        "F-055-07"
+      ],
+      "omitted": [],
+      "outputSha256": "3a8663f90f3e0e103614745c51ce68420be235300348bfbe5da12a3333d164e3"
+    },
+    {
+      "feature": "F-056",
+      "path": "project-management/retrospective.feature",
+      "input": "requirements/project-management/retrospective.requirements.ton",
+      "sha256": "0792f5a53fc3ce725d2c6a8bebb05c374b6bcd030bbf3320ad02474e7c4204cc",
+      "source": [
+        "F-056-01",
+        "F-056-02",
+        "F-056-03",
+        "F-056-04",
+        "F-056-05",
+        "F-056-06",
+        "F-056-07"
+      ],
+      "generated": [
+        "F-056-01",
+        "F-056-02",
+        "F-056-03",
+        "F-056-04",
+        "F-056-05",
+        "F-056-06",
+        "F-056-07"
+      ],
+      "omitted": [],
+      "outputSha256": "4e0fa5011d80a110408212996437a0bb0831b8e27c31f830522f8ba2ff2ad2b8"
+    },
+    {
+      "feature": "F-057",
+      "path": "project-management/status.feature",
+      "input": "requirements/project-management/status.requirements.ton",
+      "sha256": "f885bd46b0ae2bcece280e93c769b1d87a03cb0644dd2d1c647ffbcf8612747c",
+      "source": [
+        "F-057-01",
+        "F-057-02",
+        "F-057-03",
+        "F-057-04",
+        "F-057-05",
+        "F-057-06",
+        "F-057-07"
+      ],
+      "generated": [
+        "F-057-01",
+        "F-057-02",
+        "F-057-03",
+        "F-057-04",
+        "F-057-05",
+        "F-057-06",
+        "F-057-07"
+      ],
+      "omitted": [],
+      "outputSha256": "238024a76e1ca6e4599412722c3d129474afcbb12553342c78085589021b24a9"
+    },
+    {
+      "feature": "F-058",
+      "path": "refinement/plan-work.feature",
+      "input": "requirements/refinement/plan-work.requirements.ton",
+      "sha256": "0ed577b00d7d307eeb6ee1583bd50900d23d336e0a09967263f09b2040cc0acb",
+      "source": [
+        "F-058-01",
+        "F-058-02",
+        "F-058-03",
+        "F-058-04",
+        "F-058-05",
+        "F-058-06",
+        "F-058-07",
+        "F-058-08",
+        "F-058-09"
+      ],
+      "generated": [
+        "F-058-01",
+        "F-058-02",
+        "F-058-03",
+        "F-058-04",
+        "F-058-05",
+        "F-058-06",
+        "F-058-07",
+        "F-058-08",
+        "F-058-09"
+      ],
+      "omitted": [],
+      "outputSha256": "8616e284a73bd0c48285642750c13df2c54538c5ea1df4039ea1a1386155ec80"
+    },
+    {
+      "feature": "F-059",
+      "path": "refinement/refine-ticket.feature",
+      "input": "requirements/refinement/refine-ticket.requirements.ton",
+      "sha256": "78daf78ec2875d8145833393fc57d485a30ebbc1167f25cb229236331d876e61",
+      "source": [
+        "F-059-01",
+        "F-059-02",
+        "F-059-03",
+        "F-059-04",
+        "F-059-05",
+        "F-059-06"
+      ],
+      "generated": [
+        "F-059-01",
+        "F-059-02",
+        "F-059-03",
+        "F-059-04",
+        "F-059-05",
+        "F-059-06"
+      ],
+      "omitted": [],
+      "outputSha256": "7ee28fdfa5ddc737ac8a5df96e6bdb9a87e381456ddee79146639d739e7c3b22"
+    },
+    {
+      "feature": "F-060",
+      "path": "release-management/prepare-release.feature",
+      "input": "requirements/release-management/prepare-release.requirements.ton",
+      "sha256": "fdc3e184b7c26c44ac6fbbc5fefc8f261ca9d915a0e1dbc59744be1090622292",
+      "source": [
+        "F-060-01",
+        "F-060-02",
+        "F-060-03",
+        "F-060-04",
+        "F-060-05",
+        "F-060-06",
+        "F-060-07"
+      ],
+      "generated": [
+        "F-060-01",
+        "F-060-02",
+        "F-060-03",
+        "F-060-04",
+        "F-060-05",
+        "F-060-06",
+        "F-060-07"
+      ],
+      "omitted": [],
+      "outputSha256": "b89de119e65c1fc2fd7c28165b0f41becd981f6738e78fd65680a4a890862888"
+    },
+    {
+      "feature": "F-061",
+      "path": "release-management/release.feature",
+      "input": "requirements/release-management/release.requirements.ton",
+      "sha256": "338091e243579f9140c684af2920e8678269b3b1f5980da80999ef62dd0ba124",
+      "source": [
+        "F-061-01",
+        "F-061-02",
+        "F-061-03",
+        "F-061-04",
+        "F-061-05",
+        "F-061-06",
+        "F-061-07"
+      ],
+      "generated": [
+        "F-061-01",
+        "F-061-02",
+        "F-061-03",
+        "F-061-04",
+        "F-061-05",
+        "F-061-06",
+        "F-061-07"
+      ],
+      "omitted": [],
+      "outputSha256": "b7d793d3e67ebaf957fba91e9c29848874dcb3343b2a3b36d5e7a903990e0e00"
+    },
+    {
+      "feature": "F-062",
+      "path": "release-management/rollback.feature",
+      "input": "requirements/release-management/rollback.requirements.ton",
+      "sha256": "dce4e026c145e881c0a1a6490860602e6082eb0e80378487d2a2c3ad08bf90d9",
+      "source": [
+        "F-062-01",
+        "F-062-02",
+        "F-062-03",
+        "F-062-04",
+        "F-062-05",
+        "F-062-06",
+        "F-062-07"
+      ],
+      "generated": [
+        "F-062-01",
+        "F-062-02",
+        "F-062-03",
+        "F-062-04",
+        "F-062-05",
+        "F-062-06",
+        "F-062-07"
+      ],
+      "omitted": [],
+      "outputSha256": "486525ad471e37b548f293bd01b04890f6f23e5c656984dabaa1aa7f185bb799"
+    },
+    {
+      "feature": "F-063",
+      "path": "requirements/coverage.feature",
+      "input": "requirements/requirements/coverage.requirements.ton",
+      "sha256": "8bd794753d2972ca6224c9061923198f39e158d0be4dba8b07956afeeacdcebb",
+      "source": [
+        "F-063-01",
+        "F-063-02",
+        "F-063-03",
+        "F-063-04",
+        "F-063-05",
+        "F-063-06",
+        "F-063-07"
+      ],
+      "generated": [
+        "F-063-01",
+        "F-063-02",
+        "F-063-03",
+        "F-063-04",
+        "F-063-05",
+        "F-063-06",
+        "F-063-07"
+      ],
+      "omitted": [],
+      "outputSha256": "5f4f322b073dcd865bbfaf43c4cb5fe0508c7829b17c2657d29a9fdc0ea87815"
+    },
+    {
+      "feature": "F-064",
+      "path": "requirements/environment.feature",
+      "input": "requirements/requirements/environment.requirements.ton",
+      "sha256": "b9344c7a37c908ff70d51818da4c197e075eb6b753d8c748044d1f71fedcb9af",
+      "source": [
+        "F-064-01",
+        "F-064-02",
+        "F-064-03",
+        "F-064-04",
+        "F-064-05",
+        "F-064-06",
+        "F-064-07",
+        "F-064-08",
+        "F-064-09",
+        "F-064-10",
+        "F-064-11",
+        "F-064-12",
+        "F-064-13",
+        "F-064-14"
+      ],
+      "generated": [
+        "F-064-01",
+        "F-064-02",
+        "F-064-03",
+        "F-064-04",
+        "F-064-05",
+        "F-064-07",
+        "F-064-08",
+        "F-064-09",
+        "F-064-10",
+        "F-064-11",
+        "F-064-12",
+        "F-064-13",
+        "F-064-14"
+      ],
+      "omitted": [
+        {
+          "id": "F-064-06",
+          "reason": "Retired"
+        }
+      ],
+      "outputSha256": "e33d5345e2831e176990b0a3b134c073d6f054e25863369d4b687e5cef4ff5ec"
+    },
+    {
+      "feature": "F-065",
+      "path": "requirements/project.feature",
+      "input": "requirements/requirements/project.requirements.ton",
+      "sha256": "798c66ee801f32b250b59973b7dcfd9d9e0939699c0d8471ae36552142fa12e4",
+      "source": [
+        "F-065-01",
+        "F-065-02",
+        "F-065-03",
+        "F-065-04",
+        "F-065-05",
+        "F-065-06",
+        "F-065-07",
+        "F-065-08",
+        "F-065-09",
+        "F-065-10",
+        "F-065-11",
+        "F-065-12",
+        "F-065-13",
+        "F-065-14",
+        "F-065-15",
+        "F-065-16",
+        "F-065-17",
+        "F-065-18",
+        "F-065-19",
+        "F-065-20",
+        "F-065-21",
+        "F-065-22",
+        "F-065-23",
+        "F-065-24",
+        "F-065-25",
+        "F-065-26",
+        "F-065-27",
+        "F-065-28",
+        "F-065-29",
+        "F-065-30",
+        "F-065-31",
+        "F-065-32",
+        "F-065-33",
+        "F-065-34",
+        "F-065-35",
+        "F-065-36",
+        "F-065-37",
+        "F-065-38",
+        "F-065-39",
+        "F-065-40",
+        "F-065-41",
+        "F-065-42",
+        "F-065-43",
+        "F-065-44",
+        "F-065-45",
+        "F-065-46",
+        "F-065-47",
+        "F-065-48",
+        "F-065-49",
+        "F-065-50",
+        "F-065-51",
+        "F-065-52",
+        "F-065-53",
+        "F-065-54",
+        "F-065-55",
+        "F-065-56",
+        "F-065-57",
+        "F-065-58",
+        "F-065-59",
+        "F-065-60",
+        "F-065-61",
+        "F-065-62",
+        "F-065-63",
+        "F-065-64",
+        "F-065-65",
+        "F-065-66",
+        "F-065-67",
+        "F-065-68",
+        "F-065-69",
+        "F-065-70",
+        "F-065-71",
+        "F-065-72",
+        "F-065-73",
+        "F-065-74",
+        "F-065-75",
+        "F-065-76",
+        "F-065-77",
+        "F-065-78",
+        "F-065-79",
+        "F-065-80",
+        "F-065-81",
+        "F-065-82"
+      ],
+      "generated": [
+        "F-065-01",
+        "F-065-02",
+        "F-065-03",
+        "F-065-04",
+        "F-065-05",
+        "F-065-06",
+        "F-065-07",
+        "F-065-08",
+        "F-065-09",
+        "F-065-10",
+        "F-065-11",
+        "F-065-12",
+        "F-065-13",
+        "F-065-14",
+        "F-065-15",
+        "F-065-16",
+        "F-065-17",
+        "F-065-18",
+        "F-065-19",
+        "F-065-20",
+        "F-065-21",
+        "F-065-22",
+        "F-065-23",
+        "F-065-24",
+        "F-065-25",
+        "F-065-26",
+        "F-065-27",
+        "F-065-28",
+        "F-065-29",
+        "F-065-30",
+        "F-065-31",
+        "F-065-32",
+        "F-065-33",
+        "F-065-34",
+        "F-065-35",
+        "F-065-36",
+        "F-065-37",
+        "F-065-38",
+        "F-065-39",
+        "F-065-40",
+        "F-065-41",
+        "F-065-42",
+        "F-065-43",
+        "F-065-44",
+        "F-065-45",
+        "F-065-46",
+        "F-065-47",
+        "F-065-48",
+        "F-065-49",
+        "F-065-50",
+        "F-065-51",
+        "F-065-52",
+        "F-065-53",
+        "F-065-54",
+        "F-065-55",
+        "F-065-56",
+        "F-065-57",
+        "F-065-58",
+        "F-065-59",
+        "F-065-60",
+        "F-065-61",
+        "F-065-64",
+        "F-065-65",
+        "F-065-66",
+        "F-065-67",
+        "F-065-68",
+        "F-065-69",
+        "F-065-70",
+        "F-065-71",
+        "F-065-72",
+        "F-065-73",
+        "F-065-74",
+        "F-065-75",
+        "F-065-76",
+        "F-065-77",
+        "F-065-78",
+        "F-065-79",
+        "F-065-80",
+        "F-065-81",
+        "F-065-82"
+      ],
+      "omitted": [
+        {
+          "id": "F-065-62",
+          "reason": "Retired"
+        },
+        {
+          "id": "F-065-63",
+          "reason": "Retired"
+        }
+      ],
+      "outputSha256": "29ab3e4cdd6507f6c2598059d3550f0ed5b69c9f197381faf1a2c91e467f79ce"
+    },
+    {
+      "feature": "F-066",
+      "path": "requirements/tooling.feature",
+      "input": "requirements/requirements/tooling.requirements.ton",
+      "sha256": "1ce2e01a8d3d77ea02cef02ac9f680a33356a69129d7db494ce29558822f150e",
+      "source": [
+        "F-066-01",
+        "F-066-02",
+        "F-066-03",
+        "F-066-04",
+        "F-066-05",
+        "F-066-06",
+        "F-066-07",
+        "F-066-08",
+        "F-066-09",
+        "F-066-10",
+        "F-066-11",
+        "F-066-12",
+        "F-066-13",
+        "F-066-14",
+        "F-066-15",
+        "F-066-16",
+        "F-066-17",
+        "F-066-18",
+        "F-066-19",
+        "F-066-20",
+        "F-066-21",
+        "F-066-22",
+        "F-066-23",
+        "F-066-24",
+        "F-066-25",
+        "F-066-26",
+        "F-066-27",
+        "F-066-28",
+        "F-066-29",
+        "F-066-30",
+        "F-066-31",
+        "F-066-32",
+        "F-066-33",
+        "F-066-34",
+        "F-066-35",
+        "F-066-36",
+        "F-066-37",
+        "F-066-38"
+      ],
+      "generated": [
+        "F-066-01",
+        "F-066-02",
+        "F-066-03",
+        "F-066-04",
+        "F-066-05",
+        "F-066-06",
+        "F-066-07",
+        "F-066-08",
+        "F-066-09",
+        "F-066-10",
+        "F-066-11",
+        "F-066-12",
+        "F-066-13",
+        "F-066-14",
+        "F-066-15",
+        "F-066-16",
+        "F-066-17",
+        "F-066-18",
+        "F-066-19",
+        "F-066-20",
+        "F-066-21",
+        "F-066-22",
+        "F-066-23",
+        "F-066-24",
+        "F-066-25",
+        "F-066-26",
+        "F-066-27",
+        "F-066-28",
+        "F-066-29",
+        "F-066-30",
+        "F-066-31",
+        "F-066-32",
+        "F-066-33",
+        "F-066-34",
+        "F-066-35",
+        "F-066-36",
+        "F-066-37",
+        "F-066-38"
+      ],
+      "omitted": [],
+      "outputSha256": "7bfad25bd4b1d86687270c2ebbcbacffe04ea51ec3956293761755d5e0c47b00"
+    },
+    {
+      "feature": "F-067",
+      "path": "security/maintain-security.feature",
+      "input": "requirements/security/maintain-security.requirements.ton",
+      "sha256": "f335f89c1caa8e6d55af6e8e3cb0e552782a8b8618ec04ea4b5f685a19e9e10c",
+      "source": [
+        "F-067-01",
+        "F-067-02",
+        "F-067-03",
+        "F-067-04",
+        "F-067-05",
+        "F-067-06",
+        "F-067-07"
+      ],
+      "generated": [
+        "F-067-01",
+        "F-067-02",
+        "F-067-03",
+        "F-067-04",
+        "F-067-05",
+        "F-067-06",
+        "F-067-07"
+      ],
+      "omitted": [],
+      "outputSha256": "9cfa157061033b9aac98e27e9ee3b6b046d1eb1e0b278ab252850ecd92f28a99"
+    },
+    {
+      "feature": "F-068",
+      "path": "security/security-test.feature",
+      "input": "requirements/security/security-test.requirements.ton",
+      "sha256": "60ac6e97b799799008a76b08a22e939ccd072389e7b4a1c3d21422682182a1d1",
+      "source": [
+        "F-068-01",
+        "F-068-02",
+        "F-068-03",
+        "F-068-04",
+        "F-068-05",
+        "F-068-06",
+        "F-068-07"
+      ],
+      "generated": [
+        "F-068-01",
+        "F-068-02",
+        "F-068-03",
+        "F-068-04",
+        "F-068-05",
+        "F-068-06",
+        "F-068-07"
+      ],
+      "omitted": [],
+      "outputSha256": "84c7ba1daa08aff60c0c46a851dc73144a32f409094c56179071831d7e2eacd1"
+    },
+    {
+      "feature": "F-069",
+      "path": "security/threat-model.feature",
+      "input": "requirements/security/threat-model.requirements.ton",
+      "sha256": "1cbf88da1b35fc83c2ffb607e26115c9499eaaac64ab59347aad60ad86dd86e1",
+      "source": [
+        "F-069-01",
+        "F-069-02",
+        "F-069-03",
+        "F-069-04",
+        "F-069-05",
+        "F-069-06",
+        "F-069-07"
+      ],
+      "generated": [
+        "F-069-01",
+        "F-069-02",
+        "F-069-03",
+        "F-069-04",
+        "F-069-05",
+        "F-069-06",
+        "F-069-07"
+      ],
+      "omitted": [],
+      "outputSha256": "04f2c45fa6c31332c31acbca4be2ae631dd742903a3112f1681d98cc0930fa9c"
+    },
+    {
+      "feature": "F-070",
+      "path": "support/postmortem.feature",
+      "input": "requirements/support/postmortem.requirements.ton",
+      "sha256": "d834fd8cd3c391b24444f117c3053ca8c777f2aae330dd16138b49bf69fefadd",
+      "source": [
+        "F-070-01",
+        "F-070-02",
+        "F-070-03",
+        "F-070-04",
+        "F-070-05",
+        "F-070-06",
+        "F-070-07"
+      ],
+      "generated": [
+        "F-070-01",
+        "F-070-02",
+        "F-070-03",
+        "F-070-04",
+        "F-070-05",
+        "F-070-06",
+        "F-070-07"
+      ],
+      "omitted": [],
+      "outputSha256": "af58991d0e994e999f552025fb34d8ed186fc7f35bf653041b4fc63081bd6095"
+    },
+    {
+      "feature": "F-071",
+      "path": "support/respond-incident.feature",
+      "input": "requirements/support/respond-incident.requirements.ton",
+      "sha256": "7926798b9116e9c2bd10d6fc18e90d20cc9ac7acb1d93350779bc99d3fb568fe",
+      "source": [
+        "F-071-01",
+        "F-071-02",
+        "F-071-03",
+        "F-071-04",
+        "F-071-05",
+        "F-071-06",
+        "F-071-07"
+      ],
+      "generated": [
+        "F-071-01",
+        "F-071-02",
+        "F-071-03",
+        "F-071-04",
+        "F-071-05",
+        "F-071-06",
+        "F-071-07"
+      ],
+      "omitted": [],
+      "outputSha256": "b50f618dfe91f87615d8f0df6a1d060237aabf1c0e18d28349810efe4585c1af"
+    },
+    {
+      "feature": "F-072",
+      "path": "support/triage.feature",
+      "input": "requirements/support/triage.requirements.ton",
+      "sha256": "00cd6284ae42c8d07c9ace6d4ebd2b22181ae887457aeb38543bdf927a8a61e1",
+      "source": [
+        "F-072-01",
+        "F-072-02",
+        "F-072-03",
+        "F-072-04",
+        "F-072-05",
+        "F-072-06",
+        "F-072-07"
+      ],
+      "generated": [
+        "F-072-01",
+        "F-072-02",
+        "F-072-03",
+        "F-072-04",
+        "F-072-05",
+        "F-072-06",
+        "F-072-07"
+      ],
+      "omitted": [],
+      "outputSha256": "573100a82e9f38c47d9290d40e26e408429964098b86fb81db1307c207ef3a58"
+    },
+    {
+      "feature": "F-073",
+      "path": "technical-analysis/architect.feature",
+      "input": "requirements/technical-analysis/architect.requirements.ton",
+      "sha256": "d11c52f0bb824715db8365d3f1249467b9117405b5dc66d1217bd1dcdb8d5709",
+      "source": [
+        "F-073-01",
+        "F-073-02",
+        "F-073-03",
+        "F-073-04",
+        "F-073-05",
+        "F-073-06"
+      ],
+      "generated": [
+        "F-073-01",
+        "F-073-02",
+        "F-073-03",
+        "F-073-04",
+        "F-073-05",
+        "F-073-06"
+      ],
+      "omitted": [],
+      "outputSha256": "b78468b8c7db91888ac302d171696c47eb1bf2e2b6ecb65457948145288ee9cc"
+    },
+    {
+      "feature": "F-074",
+      "path": "technical-analysis/decide.feature",
+      "input": "requirements/technical-analysis/decide.requirements.ton",
+      "sha256": "ecbe6fa86bbf716d9efd24fa5d4ec9ff2e1cd0b8f66f3c0cf67ba089bcaff6b2",
+      "source": [
+        "F-074-01",
+        "F-074-02",
+        "F-074-03",
+        "F-074-04",
+        "F-074-05",
+        "F-074-06"
+      ],
+      "generated": [
+        "F-074-01",
+        "F-074-02",
+        "F-074-03",
+        "F-074-04",
+        "F-074-05",
+        "F-074-06"
+      ],
+      "omitted": [],
+      "outputSha256": "e9b93612eb0606a860319655e018cad22ff4170c74345709ace6b636a09d0b44"
+    },
+    {
+      "feature": "F-075",
+      "path": "technical-analysis/spike.feature",
+      "input": "requirements/technical-analysis/spike.requirements.ton",
+      "sha256": "810fc87ac75b3965f2888185b1ec39e8f4709c7647c8e84f34ded98736d5735f",
+      "source": [
+        "F-075-01",
+        "F-075-02",
+        "F-075-03",
+        "F-075-04",
+        "F-075-05",
+        "F-075-06"
+      ],
+      "generated": [
+        "F-075-01",
+        "F-075-02",
+        "F-075-03",
+        "F-075-04",
+        "F-075-05",
+        "F-075-06"
+      ],
+      "omitted": [],
+      "outputSha256": "197a52bfd175fc72e3035bd733c765e3065bdd7d52c4fcd43e9ff7ffbe4b22db"
+    },
+    {
+      "feature": "F-076",
+      "path": "testing/e2e-tests.feature",
+      "input": "requirements/testing/e2e-tests.requirements.ton",
+      "sha256": "e152a0e6d2d50361a40f76732722e5683c79d913193f7d2d862240340464ae2f",
+      "source": [
+        "F-076-01",
+        "F-076-02",
+        "F-076-03",
+        "F-076-04",
+        "F-076-05",
+        "F-076-06",
+        "F-076-07",
+        "F-076-08"
+      ],
+      "generated": [
+        "F-076-01",
+        "F-076-02",
+        "F-076-03",
+        "F-076-04",
+        "F-076-05",
+        "F-076-06",
+        "F-076-07",
+        "F-076-08"
+      ],
+      "omitted": [],
+      "outputSha256": "cd8d20d37cb3ba44f061c000e216a24b46e40d94266d46f7d7a845e6aa684717"
+    },
+    {
+      "feature": "F-077",
+      "path": "testing/explore.feature",
+      "input": "requirements/testing/explore.requirements.ton",
+      "sha256": "8cccc2a13a66fa5795a98ac67468fb1102606375728085b68ada59dafc77f30c",
+      "source": [
+        "F-077-01",
+        "F-077-02",
+        "F-077-03",
+        "F-077-04",
+        "F-077-05",
+        "F-077-06",
+        "F-077-07",
+        "F-077-08"
+      ],
+      "generated": [
+        "F-077-01",
+        "F-077-02",
+        "F-077-03",
+        "F-077-04",
+        "F-077-05",
+        "F-077-06",
+        "F-077-07",
+        "F-077-08"
+      ],
+      "omitted": [],
+      "outputSha256": "abb350c56bf4a38543572bfc3801a692dc48394ebd4f56d73cf53cf1d2e0ce88"
+    },
+    {
+      "feature": "F-078",
+      "path": "testing/generate-tests.feature",
+      "input": "requirements/testing/generate-tests.requirements.ton",
+      "sha256": "282790fed5e2bd99de3b68ac4e9c6823eeaad10f5bf295b600a0ab0fea087ba4",
+      "source": [
+        "F-078-01",
+        "F-078-02",
+        "F-078-03",
+        "F-078-04",
+        "F-078-05",
+        "F-078-06",
+        "F-078-07",
+        "F-078-08"
+      ],
+      "generated": [
+        "F-078-01",
+        "F-078-02",
+        "F-078-03",
+        "F-078-04",
+        "F-078-05",
+        "F-078-06",
+        "F-078-07",
+        "F-078-08"
+      ],
+      "omitted": [],
+      "outputSha256": "546a2767f7a8bf2f0ef86ac08a8c6e1ac96ab95a42c8c0deeb62c98fd808e3c3"
+    },
+    {
+      "feature": "F-079",
+      "path": "testing/performance-test.feature",
+      "input": "requirements/testing/performance-test.requirements.ton",
+      "sha256": "ba1948aab41bd1437e604ffca2e2e96bf69aaa108db2d971f3e2a8507d48fe26",
+      "source": [
+        "F-079-01",
+        "F-079-02",
+        "F-079-03",
+        "F-079-04",
+        "F-079-05",
+        "F-079-06"
+      ],
+      "generated": [
+        "F-079-01",
+        "F-079-02",
+        "F-079-03",
+        "F-079-04",
+        "F-079-05",
+        "F-079-06"
+      ],
+      "omitted": [],
+      "outputSha256": "62e064734133ded944782ba85652a2a197aeb2b20b400993990796cdb310023d"
+    },
+    {
+      "feature": "F-080",
+      "path": "testing/test-strategy.feature",
+      "input": "requirements/testing/test-strategy.requirements.ton",
+      "sha256": "bdc6db2da025dbac092f3169974008e407604a8bbab8455c58a545ac2e0df7e8",
+      "source": [
+        "F-080-01",
+        "F-080-02",
+        "F-080-03",
+        "F-080-04",
+        "F-080-05",
+        "F-080-06"
+      ],
+      "generated": [
+        "F-080-01",
+        "F-080-02",
+        "F-080-03",
+        "F-080-04",
+        "F-080-05",
+        "F-080-06"
+      ],
+      "omitted": [],
+      "outputSha256": "cf98fb10726378a9851a7a408c0a7dea09d96ce4c56f7ef306a046b60a258028"
+    },
+    {
+      "feature": "F-081",
+      "path": "ux-design/prototype.feature",
+      "input": "requirements/ux-design/prototype.requirements.ton",
+      "sha256": "93331a019776f36eb581b6d4e416b063bc68934fc7e6fee8817fbdfca96b6f36",
+      "source": [
+        "F-081-01",
+        "F-081-02",
+        "F-081-03",
+        "F-081-04",
+        "F-081-05",
+        "F-081-06",
+        "F-081-07",
+        "F-081-08",
+        "F-081-09"
+      ],
+      "generated": [
+        "F-081-01",
+        "F-081-02",
+        "F-081-03",
+        "F-081-04",
+        "F-081-05",
+        "F-081-06",
+        "F-081-07",
+        "F-081-08",
+        "F-081-09"
+      ],
+      "omitted": [],
+      "outputSha256": "cb919c755bbdb4c2ed41d2481ec219bf18b35cef2f3a68bb7a5aeb29ed79d710"
+    },
+    {
+      "feature": "F-082",
+      "path": "ux-design/review-ux.feature",
+      "input": "requirements/ux-design/review-ux.requirements.ton",
+      "sha256": "6c4cfcf51c5dc5029ad6af7591cb5f34d510b212d29ddf286233b23623bdd380",
+      "source": [
+        "F-082-01",
+        "F-082-02",
+        "F-082-03",
+        "F-082-04",
+        "F-082-05",
+        "F-082-06",
+        "F-082-07",
+        "F-082-08",
+        "F-082-09"
+      ],
+      "generated": [
+        "F-082-01",
+        "F-082-02",
+        "F-082-03",
+        "F-082-04",
+        "F-082-05",
+        "F-082-06",
+        "F-082-07",
+        "F-082-08",
+        "F-082-09"
+      ],
+      "omitted": [],
+      "outputSha256": "5185254a1566d680c63ebf1a1667f5a1ec99a1faa65ab5df41781a474a39412d"
+    }
+  ]
+}

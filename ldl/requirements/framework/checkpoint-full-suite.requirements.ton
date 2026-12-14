@@ -1,0 +1,162 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-094",
+    title = "Checkpoint full-suite policy",
+    path = "framework/checkpoint-full-suite.feature",
+    tags = ["@framework","@agent","@O-29","@G-04","@G-59","@AP-413"],
+    description = "The default is a full suite at every branch finish. A project may explicitly choose scoped\nmerge gates with full-suite checkpoints on its integration branch. A checkpoint changes when\nthe full run is owed; it does not change what full means or replace release and exposure gates."
+  },
+  scenarios = [
+    {
+      id = "F-094-01",
+      title = "Default branch finish keeps the full suite",
+      status = "Approved",
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/checkpoint-full-suite.md#F-094-01",
+      steps = [
+        "Given testing.fullSuite is absent, its mode is absent, or its mode is per-branch",
+        "When \"/aa-dev-finish-branch\" verifies the branch as it will be merged",
+        "Then full build, lint, provenance and every test tier are required"
+      ]
+    },
+    {
+      id = "F-094-02",
+      title = "Checkpoint branch finish proves the scoped merge gate",
+      status = "Approved",
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/checkpoint-full-suite.md#F-094-02",
+      steps = [
+        "Given testing.fullSuite selects checkpoint with an integration branch, perMerge gates and checkpointBefore events",
+        "When \"/aa-dev-finish-branch\" verifies a merge into that integration branch",
+        "Then it runs build, lint, smoke and the changed components' suites on the candidate as it will be merged",
+        "And it also runs the suites pinning every changed public API, schema or shared kernel",
+        "And the feature-file provenance check still passes before the merge",
+        "And the ticket or linked durable record names the scoped results, integration branch and full run owed at the next checkpoint"
+      ]
+    },
+    {
+      id = "F-094-03",
+      title = "Each configured event requires a full integration-branch checkpoint",
+      status = "Approved",
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/checkpoint-full-suite.md#F-094-03",
+      steps = [
+        "Given checkpointBefore lists release, exposure and demonstration",
+        "When any listed event is about to occur",
+        "Then full build, lint, provenance and every test tier must pass on the integration-branch candidate for that event",
+        "And changed relevant inputs invalidate earlier proof under G-59",
+        "And the event waits for the full checkpoint and its evidence"
+      ]
+    },
+    {
+      id = "F-094-04",
+      title = "A backstop bounds the time and merges between full runs",
+      status = "Approved",
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/checkpoint-full-suite.md#F-094-04",
+      steps = [
+        "Given checkpoint mode has a backstop with merges 10 and days 3",
+        "When either bound since the last successful full checkpoint is reached",
+        "Then a full integration-branch checkpoint is due before another merge",
+        "And if no successful full checkpoint is recorded, one is due before the next merge",
+        "And a failed or partial run does not reset either bound"
+      ]
+    },
+    {
+      id = "F-094-05",
+      title = "A failed checkpoint is fixed forward",
+      status = "Approved",
+      tags = ["@O-23"],
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/checkpoint-full-suite.md#F-094-05",
+      steps = [
+        "Given a full integration-branch checkpoint fails",
+        "When work continues",
+        "Then the failure and affected claims remain recorded and the event remains unproven",
+        "And the cause is fixed forward on the integration branch and the affected proof is rerun",
+        "And a flaky test gets a defect ticket and distinguishing experiment, never retry-to-green"
+      ]
+    },
+    {
+      id = "F-094-06",
+      title = "Scoped success is never called a full run",
+      status = "Approved",
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/checkpoint-full-suite.md#F-094-06",
+      steps = [
+        "Given only the scoped merge gate passed under checkpoint mode",
+        "When the evidence is reported",
+        "Then it names the candidate, what actually ran, actual results and the outstanding full checkpoint",
+        "And it never labels the partial run full or claims release or installed exposure acceptance"
+      ]
+    },
+    {
+      id = "F-094-07",
+      title = "Configuration cannot weaken the mandatory merge gate",
+      status = "Approved",
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/checkpoint-full-suite.md#F-094-07",
+      steps = [
+        "Given a checkpoint config omits build, lint, smoke or changed-components from perMerge",
+        "When it is validated against the config schema",
+        "Then validation fails and names the invalid configuration",
+        "And unknown modes, empty event lists and nonpositive backstop bounds also fail"
+      ]
+    },
+    {
+      id = "F-094-08",
+      title = "Policy survives config loading writing and scope merging",
+      status = "Approved",
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/checkpoint-full-suite.md#F-094-08",
+      steps = [
+        "Given an enterprise config selects checkpoint and a project config selects per-branch",
+        "When the CLI loads, merges and writes the config",
+        "Then the later scope replaces the entire testing.fullSuite policy",
+        "And unrelated config writes preserve every configured policy field",
+        "And an absent policy leaves the per-branch default in force"
+      ]
+    },
+    {
+      id = "F-094-09",
+      title = "Release and exposure retain their existing gates",
+      status = "Approved",
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/checkpoint-full-suite.md#F-094-09",
+      steps = [
+        "Given a project opts into checkpoint mode",
+        "When it prepares a release or exposes an installed artifact",
+        "Then existing full-suite, artifact identity, independent acceptance and authorization gates still apply",
+        "And omitting release or exposure from checkpointBefore does not waive those gates"
+      ]
+    },
+    {
+      id = "F-094-10",
+      title = "A merge outside the integration branch retains the default gate",
+      status = "Approved",
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/checkpoint-full-suite.md#F-094-10",
+      steps = [
+        "Given checkpoint mode names develop as the integration branch",
+        "When \"/aa-dev-finish-branch\" verifies a merge targeting a different branch",
+        "Then full build, lint, provenance and every test tier remain required",
+        "And a missing or malformed checkpoint policy cannot justify deferred proof"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "establish-checkpoints", from = "aa-sdlc/framework@1.0.0#decision/ADR22", relation = "establishes", to = "aa-sdlc/framework@1.0.0#policy/O-29" },
+    { id = "govern-F-094-01", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-094#scenario/F-094-01" },
+    { id = "govern-F-094-02", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-094#scenario/F-094-02" },
+    { id = "govern-F-094-03", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-094#scenario/F-094-03" },
+    { id = "govern-F-094-04", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-094#scenario/F-094-04" },
+    { id = "govern-F-094-05", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-094#scenario/F-094-05" },
+    { id = "govern-F-094-06", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-094#scenario/F-094-06" },
+    { id = "govern-F-094-07", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-094#scenario/F-094-07" },
+    { id = "govern-F-094-08", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-094#scenario/F-094-08" },
+    { id = "govern-F-094-09", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-094#scenario/F-094-09" },
+    { id = "govern-F-094-10", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-094#scenario/F-094-10" }
+  ]
+}

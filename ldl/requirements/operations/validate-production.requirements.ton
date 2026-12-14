@@ -1,0 +1,102 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-051",
+    title = "/aa-ops-validate-production confirms from evidence that the release did what it claimed",
+    path = "operations/validate-production.feature",
+    tags = ["@agent","@operations","@O-24"],
+    description = "After a release, the running artifact identity is checked against the one the release named,\nevery verification check is run read-only and recorded with its evidence, and key metrics\nare computed before and after over a stated window with every regression ticketed.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a release deployed to production with verification checks, notes, and a performance baseline"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-051-01",
+      title = "The running identity matches the release",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/validate-production.md#F-051-01",
+      steps = [
+        "When \"/aa-ops-validate-production\" runs",
+        "Then the identity of the artifact running in production is read from the platform or the deployment record",
+        "And it is compared with the identity the release named",
+        "And the result is recorded on the release ticket"
+      ]
+    },
+    {
+      id = "F-051-02",
+      title = "A mismatched identity stops the validation",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/validate-production.md#F-051-02",
+      steps = [
+        "Given the running artifact identity differs from the one the release named",
+        "When \"/aa-ops-validate-production\" compares them",
+        "Then it records the mismatch on the release ticket",
+        "And it raises an incident rather than continuing the checks"
+      ]
+    },
+    {
+      id = "F-051-03",
+      title = "Every check has a result with evidence",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/validate-production.md#F-051-03",
+      steps = [
+        "When \"/aa-ops-validate-production\" runs the verification checks",
+        "Then every check on the release has a result",
+        "And each result carries its evidence and the time it was taken",
+        "And a failed check is recorded as an incident or a rollback, never fixed in production"
+      ]
+    },
+    {
+      id = "F-051-04",
+      title = "Metrics are computed, not glanced at",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/validate-production.md#F-051-04",
+      steps = [
+        "When \"/aa-ops-validate-production\" compares metrics to the baseline",
+        "Then each key metric is computed before and after over a stated window with a tool",
+        "And the window, the query, and the numbers appear in the production metrics report in the knowledge base"
+      ]
+    },
+    {
+      id = "F-051-05",
+      title = "A regression is ticketed",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/validate-production.md#F-051-05",
+      steps = [
+        "Given a metric moved the wrong way beyond what the baseline allows",
+        "When \"/aa-ops-validate-production\" finds it",
+        "Then a ticket with the numbers and the window is linked from the release ticket",
+        "And the report says whether the regression warrants rollback"
+      ]
+    },
+    {
+      id = "F-051-06",
+      title = "Validation changes nothing",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/validate-production.md#F-051-06",
+      steps = [
+        "When \"/aa-ops-validate-production\" runs",
+        "Then no setting, data, or deployment in production is changed",
+        "And no file in the repository is changed",
+        "And the release ticket ends with the results, the report link, and what remains"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-24-F-051-01", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-051#scenario/F-051-01" },
+    { id = "O-24-F-051-02", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-051#scenario/F-051-02" },
+    { id = "O-24-F-051-03", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-051#scenario/F-051-03" },
+    { id = "O-24-F-051-04", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-051#scenario/F-051-04" },
+    { id = "O-24-F-051-05", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-051#scenario/F-051-05" },
+    { id = "O-24-F-051-06", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-051#scenario/F-051-06" }
+  ]
+}

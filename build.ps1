@@ -108,6 +108,7 @@ function Invoke-Lint {
 
 Push-Location $PSScriptRoot
 try {
+    & ./scripts/Sync-Ldl.ps1 -Check
     Clear-BuildDirectory -Path $BuildDir
 
     $problems = @()

@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/development/optimize. Do not edit: change the page, then pull it.
-# Checksum: sha256:54a9872ee1f99577b97ef9dc8b7172896d0c8970c2b5618093d0951a91269004
 @agent @development @O-19 @F-013
 Feature: /aa-dev-optimize improves performance against a measured baseline
   Reproduce the baseline, profile, change the one thing the profile says, measure again with

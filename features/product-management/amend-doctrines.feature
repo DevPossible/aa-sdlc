@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/product-management/amend-doctrines. Do not edit: change the page, then pull it.
-# Checksum: sha256:e26748c2fb51c52e697c4b8745e4888e3e85f0da4158df58f8ed6d2ee8ab4bcb
 @agent @product-management @O-28 @O-18 @F-088
 Feature: /aa-pd-amend-doctrines changes one doctrine, from evidence, with a record
   Add, change, or retire one doctrine or non-goal, from evidence, with a decision record that

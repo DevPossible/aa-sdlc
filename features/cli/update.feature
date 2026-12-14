@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/cli/update. Do not edit: change the page, then pull it.
-# Checksum: sha256:19f49ad038632a24bd6d08764868743095ac13bae6ffb4897e7dac18a3fdc085
 @cli @F-009
 Feature: aa update brings the install up to the package version
   Everything setup and init installed is updated together, so the CLI and the skills it

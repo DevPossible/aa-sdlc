@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/product-management/define-doctrines. Do not edit: change the page, then pull it.
-# Checksum: sha256:29a692c69008dd283abf3d0c1c61aea680d0171feb3016a8494d518058582ea8
 @agent @product-management @O-28 @O-18 @F-090
 Feature: /aa-pd-define-doctrines writes the product's first set of doctrines
   Write the product's first set of doctrines with the user, from a discovered proposal or from

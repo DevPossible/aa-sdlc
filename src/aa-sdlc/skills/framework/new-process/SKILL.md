@@ -39,11 +39,9 @@ otherwise stop and say so.
 6. **Write the definition** at `src/aa-sdlc/workflow/processes/<id>.yaml` with `id`, `name`,
    `summary`, `methodology` (if it traces to a methodology phase), ordered `steps`, `guidance`
    ids, and `exit`. See `conception.yaml` for the shape.
-7. **Write the feature page** at `docs/knowledge/Requirements/framework/<id>.md`, tagged
-   `@framework @T-03`: one scenario running the process end to end, one running a single step
-   from the middle of it alone, and one for the exit condition being checked. Leave the new id
-   cells empty and run `./scripts/Add-FeatureId.ps1`, which assigns the `F` ids and pulls
-   `features/`.
+7. **Draft the feature** in `ldl/requirements/framework/<id>.requirements.ton`,
+   tagged `@framework @agent @T-03`. Cover the full process, one middle step in
+   isolation and the exit check. Follow `ldl/README.md` and run `./scripts/Sync-Ldl.ps1`.
 8. **Update the design.** If this is a core process, name it in `docs/design.md` section 3.2.
    Add a decision log row.
 9. **Verify.** Run `./test.ps1 -Tier unit` and fix every problem. Run

@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/ux-design/prototype. Do not edit: change the page, then pull it.
-# Checksum: sha256:cb919c755bbdb4c2ed41d2481ec219bf18b35cef2f3a68bb7a5aeb29ed79d710
 @agent @ux-design @O-15 @F-081
 Feature: /aa-ux-prototype makes the requirement visible before it is built
   Produce a mockup for every scenario with a user interface, made from the confirmed scenarios

@@ -1,0 +1,106 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-005",
+    title = "/aa-ba-uat confirms with stakeholders that what was built is what they meant",
+    path = "business-analysis/uat.feature",
+    tags = ["@agent","@business-analysis","@T-07","@T-12"],
+    description = "Walk stakeholders through the scenarios as written against the deployed software, record\nacceptance by name and date for each scenario, and turn every gap into a ticket or a scenario\nchange, never a note that fades.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket whose scenarios are built and deployed to an environment the stakeholder can use"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-005-01",
+      title = "The scenarios are checked against the build before the walkthrough",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/uat.md#F-005-01",
+      steps = [
+        "Given the ticket records the revision and the page versions it was built against",
+        "When \"/aa-ba-uat\" starts",
+        "Then it pulls the linked feature pages and compares them with the revision and page versions the ticket records",
+        "And a scenario that changed since is noted on the ticket before the walkthrough"
+      ]
+    },
+    {
+      id = "F-005-02",
+      title = "The walkthrough covers every scenario",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/uat.md#F-005-02",
+      steps = [
+        "When \"/aa-ba-uat\" writes the walkthrough order on the ticket",
+        "Then every scenario for the ticket appears in it with the Given it needs set up",
+        "And the scenarios themselves are the test cases, not a rewrite of them"
+      ]
+    },
+    {
+      id = "F-005-03",
+      title = "The scenario is walked as written",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/uat.md#F-005-03",
+      steps = [
+        "Given the stakeholder asks to see something the scenario does not state",
+        "When \"/aa-ba-uat\" walks the scenario",
+        "Then the Given, When, Then are walked as written",
+        "And the request is recorded as a question on the ticket for the feature page, not as a demo step"
+      ]
+    },
+    {
+      id = "F-005-04",
+      title = "Acceptance is recorded by name",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/uat.md#F-005-04",
+      steps = [
+        "When \"/aa-ba-uat\" records a scenario as accepted",
+        "Then the result names who accepted it and on what date",
+        "And \"UAT passed\" on its own is not recorded as a result"
+      ]
+    },
+    {
+      id = "F-005-05",
+      title = "A scenario not met becomes a ticket for Development",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/uat.md#F-005-05",
+      steps = [
+        "Given the software does not do what a scenario says",
+        "When \"/aa-ba-uat\" records the result",
+        "Then the scenario is marked not accepted with the gap described",
+        "And a new ticket linked to this one is raised for Development"
+      ]
+    },
+    {
+      id = "F-005-06",
+      title = "A met scenario that is not what was meant is a requirement change",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/uat.md#F-005-06",
+      steps = [
+        "Given the software does what a scenario says but the stakeholder meant something else",
+        "When \"/aa-ba-uat\" records the result",
+        "Then the gap is raised as a question on the ticket and written as a Draft scenario on its feature page first",
+        "And it is not recorded as a failure of the build"
+      ]
+    },
+    {
+      id = "F-005-07",
+      title = "The results report is on the ticket and linked from the page",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/uat.md#F-005-07",
+      steps = [
+        "When \"/aa-ba-uat\" finishes",
+        "Then the UAT results report is on the anchor ticket",
+        "And the knowledge base page links to it and it links back",
+        "And any feature page it changed in the documents folder is staged and presented, not committed"
+      ]
+    }
+  ]
+}

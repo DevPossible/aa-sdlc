@@ -1,0 +1,105 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-091",
+    title = "/aa-pd-discover-doctrines proposes doctrines from what the project already shows",
+    path = "product-management/discover-doctrines.feature",
+    tags = ["@agent","@product-management","@O-28"],
+    description = "Read an existing product's code, documents, decision records, knowledge base pages, and\ntickets, and propose a mission, who it is for, candidate doctrines, and non-goals, each with\nthe evidence it was drawn from. It proposes; it writes no doctrine and assigns no id.",
+    background = [
+      "Given a project bootstrapped with \"aa init\" with a linked knowledge base",
+      "And the product has no doctrines page"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-091-01",
+      title = "Every proposal names its evidence",
+      status = "Approved",
+      tags = ["@G-58"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/discover-doctrines.md#F-091-01",
+      steps = [
+        "Given a repository with a README, decision records, and code, and a ticket project with epics",
+        "When I run \"/aa-pd-discover-doctrines\"",
+        "Then it proposes a mission, who the product is for, candidate doctrines, and non-goals",
+        "And each proposal names the file, decision record, page, or ticket it was drawn from",
+        "And each proposal is marked stated or inferred"
+      ]
+    },
+    {
+      id = "F-091-02",
+      title = "Non-goals come from what was deliberately left out",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/discover-doctrines.md#F-091-02",
+      steps = [
+        "Given a decision record that rejected an option and tickets closed as out of scope",
+        "When I run \"/aa-pd-discover-doctrines\"",
+        "Then the proposed non-goals cite that decision record and those tickets"
+      ]
+    },
+    {
+      id = "F-091-03",
+      title = "Contradictions are listed, not resolved",
+      status = "Approved",
+      tags = ["@G-16"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/discover-doctrines.md#F-091-03",
+      steps = [
+        "Given the README states an aim that the code contradicts",
+        "When I run \"/aa-pd-discover-doctrines\"",
+        "Then the proposal lists the contradiction with the evidence on both sides",
+        "And neither side is proposed as a doctrine"
+      ]
+    },
+    {
+      id = "F-091-04",
+      title = "It writes no doctrine",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/discover-doctrines.md#F-091-04",
+      steps = [
+        "When \"/aa-pd-discover-doctrines\" finishes",
+        "Then no doctrines page was created or changed",
+        "And no D-nn id was assigned",
+        "And it recommends \"/aa-pd-define-doctrines\" to adopt the proposal"
+      ]
+    },
+    {
+      id = "F-091-05",
+      title = "With an anchor ticket the proposal is written on it",
+      status = "Approved",
+      tags = ["@G-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/discover-doctrines.md#F-091-05",
+      steps = [
+        "Given a ticket for writing the product's doctrines",
+        "When I run \"/aa-pd-discover-doctrines\" with the ticket id",
+        "Then the proposal is written on the ticket"
+      ]
+    },
+    {
+      id = "F-091-06",
+      title = "A blank project has nothing to discover",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/discover-doctrines.md#F-091-06",
+      steps = [
+        "Given a blank repository and an empty ticket project",
+        "When I run \"/aa-pd-discover-doctrines\"",
+        "Then it says there was nothing to read",
+        "And it recommends \"/aa-pd-define-doctrines\", which asks"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-28-F-091-01", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-091#scenario/F-091-01" },
+    { id = "O-28-F-091-02", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-091#scenario/F-091-02" },
+    { id = "O-28-F-091-03", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-091#scenario/F-091-03" },
+    { id = "O-28-F-091-04", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-091#scenario/F-091-04" },
+    { id = "O-28-F-091-05", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-091#scenario/F-091-05" },
+    { id = "O-28-F-091-06", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-091#scenario/F-091-06" }
+  ]
+}

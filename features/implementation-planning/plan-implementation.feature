@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/implementation-planning/plan-implementation. Do not edit: change the page, then pull it.
-# Checksum: sha256:301b683f15a6f36ed933598e4ae03f9e3f1ab0d897e907cc10a329d9a63717de
 @agent @implementation-planning @O-10 @O-13 @O-20 @F-047
 Feature: /aa-ip-plan-implementation writes down how before anyone builds
   Before building a ticket, write down which files and components change, in what order, what

@@ -47,7 +47,7 @@ stop and say so.
    skill's Guidance section is written by `scripts/Sync-SkillGuidance.ps1` from these lists;
    run it rather than typing guidance text into the skill.
 5. **Add requirements** the guidance implies as rows in `docs/requirements.md` with met and
-   unmet scenarios on the matching page under `docs/knowledge/Requirements/requirements/`, if
+   unmet scenarios in the matching record under `ldl/requirements/requirements/`, if
    they do not already exist.
 6. **List it.** Add the id to `steps:` in `src/aa-sdlc/workflow/disciplines/<discipline>.yaml`
    and, if it belongs to a process, at the right position in
@@ -59,11 +59,10 @@ stop and say so.
    begins with reading the anchor ticket and pulling the feature pages it links to (G-54) when
    anchor is required and ends with updating it,
    the artifacts and their locations, and a report section. Cite guidance by id.
-8. **Write the feature page** at `docs/knowledge/Requirements/<discipline>/<id>.md`, tagged
-   with the discipline and step: the command run with an anchor, run without one if anchor is
-   optional, producing each artifact, and reporting a failure faithfully. Leave the new id
-   cells empty and run `./scripts/Add-FeatureId.ps1`, which assigns the `F` ids and pulls
-   `features/`; never write the feature file by hand (G-18).
+8. **Draft the feature** in `ldl/requirements/<discipline>/<id>.requirements.ton`
+   following `ldl/README.md`. Tag the discipline, step and executor. Cover the command
+   with an anchor, without one if optional, each artifact and a reported failure.
+   Run `./scripts/Sync-Ldl.ps1` to publish the review page and approved scenarios.
 9. **Update the design** if the step traces to the methodology: add a row to the step map in
    `docs/design.md` section 4. Update the command count for the discipline in
    `docs/plan-discipline-review.md`.

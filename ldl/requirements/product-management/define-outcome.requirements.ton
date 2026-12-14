@@ -1,0 +1,123 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-052",
+    title = "/aa-pd-define-outcome writes down what an initiative is for and how we will know",
+    path = "product-management/define-outcome.feature",
+    tags = ["@agent","@product-management","@O-15","@O-18"],
+    description = "Write the outcome of an initiative as a change in a measure, with the metric, its current\nvalue, and the target, who benefits, and what is out of scope, on the anchor epic, so every\nlater step can answer \"does this serve the outcome\".",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an idea or problem statement for a new initiative"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-052-01",
+      title = "The outcome is a change in a measure, not a list of features",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/define-outcome.md#F-052-01",
+      steps = [
+        "When \"/aa-pd-define-outcome\" writes the epic",
+        "Then the outcome is stated as a change in a measure",
+        "And the epic names who benefits and what they can do afterwards that they cannot do now",
+        "And a statement that could be satisfied by shipping something nobody uses is rewritten"
+      ]
+    },
+    {
+      id = "F-052-02",
+      title = "The metric has a baseline and a target",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/define-outcome.md#F-052-02",
+      steps = [
+        "When \"/aa-pd-define-outcome\" writes the epic",
+        "Then the epic names the success metric, its current value, and the target",
+        "And a current value that was estimated rather than measured is labelled as an estimate"
+      ]
+    },
+    {
+      id = "F-052-03",
+      title = "A screenshot that arrives first is evidence, not the requirement",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/define-outcome.md#F-052-03",
+      steps = [
+        "Given the request arrived as a screenshot with no written goal",
+        "When \"/aa-pd-define-outcome\" starts",
+        "Then it writes the goal the screenshot implies",
+        "And what the screenshot does not show is recorded as questions on the epic",
+        "And no mock-up is produced"
+      ]
+    },
+    {
+      id = "F-052-04",
+      title = "Scope is drawn in the same place",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/define-outcome.md#F-052-04",
+      steps = [
+        "When \"/aa-pd-define-outcome\" writes the epic",
+        "Then the epic says what is out of scope",
+        "And the assumptions the outcome rests on are listed on it"
+      ]
+    },
+    {
+      id = "F-052-05",
+      title = "A duplicate or conflicting outcome is named before a new one is written",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/define-outcome.md#F-052-05",
+      steps = [
+        "Given an existing outcome on the roadmap covers the same measure",
+        "When \"/aa-pd-define-outcome\" reads the roadmap",
+        "Then it names the existing outcome and the conflict on the epic",
+        "And it does not write a second outcome for the same measure without saying so"
+      ]
+    },
+    {
+      id = "F-052-06",
+      title = "A significant product decision becomes a decision record",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/define-outcome.md#F-052-06",
+      steps = [
+        "Given choosing this outcome rejected an alternative",
+        "When \"/aa-pd-define-outcome\" records the outcome",
+        "Then a decision record is written, numbered next in the repository's sequence, and linked from the epic",
+        "And the record is staged and presented, not committed"
+      ]
+    },
+    {
+      id = "F-052-07",
+      title = "No ticket system in scope",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/define-outcome.md#F-052-07",
+      steps = [
+        "Given no ticket system is in scope",
+        "When \"/aa-pd-define-outcome\" runs",
+        "Then the epic is produced locally",
+        "And the report says so"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-15-F-052-01", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-052#scenario/F-052-01" },
+    { id = "O-18-F-052-01", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-052#scenario/F-052-01" },
+    { id = "O-15-F-052-02", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-052#scenario/F-052-02" },
+    { id = "O-18-F-052-02", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-052#scenario/F-052-02" },
+    { id = "O-15-F-052-03", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-052#scenario/F-052-03" },
+    { id = "O-18-F-052-03", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-052#scenario/F-052-03" },
+    { id = "O-15-F-052-04", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-052#scenario/F-052-04" },
+    { id = "O-18-F-052-04", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-052#scenario/F-052-04" },
+    { id = "O-15-F-052-05", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-052#scenario/F-052-05" },
+    { id = "O-18-F-052-05", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-052#scenario/F-052-05" },
+    { id = "O-15-F-052-06", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-052#scenario/F-052-06" },
+    { id = "O-18-F-052-06", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-052#scenario/F-052-06" },
+    { id = "O-15-F-052-07", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-052#scenario/F-052-07" },
+    { id = "O-18-F-052-07", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-052#scenario/F-052-07" }
+  ]
+}

@@ -1,113 +1,223 @@
-# F-074 /aa-ta-decide records one significant decision as a decision record
+<!-- Generated from ldl/requirements/technical-analysis/decide.requirements.ton by scripts/Sync-Ldl.ps1 -->
 
-| Feature | F-074 |
-| --- | --- |
-| Name | /aa-ta-decide records one significant decision as a decision record |
-| Tags | @agent @technical-analysis @O-04 @O-18 @O-20 |
-| File | decide |
+# /aa-ta-decide records one significant decision as a decision record · F-074
 
-Capture one technical decision, made in an architecture session or in the middle of a
-change, as a one-screen record with context, options, decision, and consequences, numbered
-next in the repository sequence, dated, immutable once accepted, and linked from its ticket.
+**Source**  `ldl-requirements-draft/1` · LDL 1.0 · SHA-256 `ecbe6fa86bbf716d9efd24fa5d4ec9ff2e1cd0b8f66f3c0cf67ba089bcaff6b2`
 
-## Background
+## Feature
 
-| Step | Text |
-| --- | --- |
-| Given | a project bootstrapped with "aa init" |
-| And | a ticket on which a technical decision has arisen |
+<a id="ldl:F-074:feature:F-074"></a>
 
-## F-074-01 The record has every part and one screen
+### F-074
 
-| Scenario | F-074-01 |
-| --- | --- |
-| Name | The record has every part and one screen |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Output path**  technical-analysis/decide.feature
 
-| Step | Text |
-| --- | --- |
-| When | "/aa-ta-decide" writes the record |
-| Then | the record states the context, the options considered, the decision, and the consequences |
-| And | it is numbered next in the repository sequence and dated |
-| And | it fits on one screen |
+**Tags**  @agent · @technical-analysis · @O-04 · @O-18 · @O-20
 
-## F-074-02 The losing options are recorded with the winner
+**Description**  Capture one technical decision, made in an architecture session or in the middle of a<br>change, as a one-screen record with context, options, decision, and consequences, numbered<br>next in the repository sequence, dated, immutable once accepted, and linked from its ticket.
 
-| Scenario | F-074-02 |
-| --- | --- |
-| Name | The losing options are recorded with the winner |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Background**
 
-| Step | Text |
-| --- | --- |
-| Given | three options were seriously considered |
-| When | "/aa-ta-decide" writes the record |
-| Then | all three options appear with what each costs and gives |
-| And | the chosen option is the simplest that meets the scenarios that exist |
+- Given a project bootstrapped with "aa init"
+- And a ticket on which a technical decision has arisen
 
-## F-074-03 An existing record that answers the question is cited, not duplicated
+## Scenarios
 
-| Scenario | F-074-03 |
-| --- | --- |
-| Name | An existing record that answers the question is cited, not duplicated |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-074:scenario:F-074-01"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | an accepted decision record already answers the question |
-| When | "/aa-ta-decide" reads the records in the same area |
-| Then | it cites that record on the ticket |
-| And | no new record is written |
+### F-074-01 · The record has every part and one screen
 
-## F-074-04 A reversal supersedes and never edits
+**Status**  Approved
 
-| Scenario | F-074-04 |
-| --- | --- |
-| Name | A reversal supersedes and never edits |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | an accepted decision record is being reversed |
-| When | "/aa-ta-decide" records the reversal |
-| Then | a new record names the record it supersedes and links back to it |
-| And | the superseded record is unchanged |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-01
 
-## F-074-05 The record and the ticket link both ways
+- When "/aa-ta-decide" writes the record
+- Then the record states the context, the options considered, the decision, and the consequences
+- And it is numbered next in the repository sequence and dated
+- And it fits on one screen
 
-| Scenario | F-074-05 |
-| --- | --- |
-| Name | The record and the ticket link both ways |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-074:scenario:F-074-02"></a>
 
-| Step | Text |
-| --- | --- |
-| When | "/aa-ta-decide" finishes |
-| Then | the record links to the ticket and the ticket links to the record |
-| And | anything the decision left open is a question on the ticket |
+### F-074-02 · The losing options are recorded with the winner
 
-## F-074-06 A record in the repository is staged, committed only with authorization
+**Status**  Approved
 
-| Scenario | F-074-06 |
-| --- | --- |
-| Name | A record in the repository is staged, committed only with authorization |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | the project config keeps decision records in the documents folder |
-| When | "/aa-ta-decide" finishes |
-| Then | the new record is staged with a Conventional Commit message naming the ticket |
-| And | no commit is made without explicit authorization covering the task |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-02
+
+- Given three options were seriously considered
+- When "/aa-ta-decide" writes the record
+- Then all three options appear with what each costs and gives
+- And the chosen option is the simplest that meets the scenarios that exist
+
+<a id="ldl:F-074:scenario:F-074-03"></a>
+
+### F-074-03 · An existing record that answers the question is cited, not duplicated
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-03
+
+- Given an accepted decision record already answers the question
+- When "/aa-ta-decide" reads the records in the same area
+- Then it cites that record on the ticket
+- And no new record is written
+
+<a id="ldl:F-074:scenario:F-074-04"></a>
+
+### F-074-04 · A reversal supersedes and never edits
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-04
+
+- Given an accepted decision record is being reversed
+- When "/aa-ta-decide" records the reversal
+- Then a new record names the record it supersedes and links back to it
+- And the superseded record is unchanged
+
+<a id="ldl:F-074:scenario:F-074-05"></a>
+
+### F-074-05 · The record and the ticket link both ways
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-05
+
+- When "/aa-ta-decide" finishes
+- Then the record links to the ticket and the ticket links to the record
+- And anything the decision left open is a question on the ticket
+
+<a id="ldl:F-074:scenario:F-074-06"></a>
+
+### F-074-06 · A record in the repository is staged, committed only with authorization
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-06
+
+- Given the project config keeps decision records in the documents folder
+- When "/aa-ta-decide" finishes
+- Then the new record is staged with a Conventional Commit message naming the ticket
+- And no commit is made without explicit authorization covering the task
+
+## Relationships
+
+<a id="ldl:F-074:relationship:O-04-F-074-01"></a>
+
+### O-04-F-074-01
+
+aa-sdlc/framework@1.0.0#policy/O-04 → governs → [F-074#scenario/F-074-01](#ldl:F-074:scenario:F-074-01)
+
+<a id="ldl:F-074:relationship:O-18-F-074-01"></a>
+
+### O-18-F-074-01
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-074#scenario/F-074-01](#ldl:F-074:scenario:F-074-01)
+
+<a id="ldl:F-074:relationship:O-20-F-074-01"></a>
+
+### O-20-F-074-01
+
+aa-sdlc/framework@1.0.0#policy/O-20 → governs → [F-074#scenario/F-074-01](#ldl:F-074:scenario:F-074-01)
+
+<a id="ldl:F-074:relationship:O-04-F-074-02"></a>
+
+### O-04-F-074-02
+
+aa-sdlc/framework@1.0.0#policy/O-04 → governs → [F-074#scenario/F-074-02](#ldl:F-074:scenario:F-074-02)
+
+<a id="ldl:F-074:relationship:O-18-F-074-02"></a>
+
+### O-18-F-074-02
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-074#scenario/F-074-02](#ldl:F-074:scenario:F-074-02)
+
+<a id="ldl:F-074:relationship:O-20-F-074-02"></a>
+
+### O-20-F-074-02
+
+aa-sdlc/framework@1.0.0#policy/O-20 → governs → [F-074#scenario/F-074-02](#ldl:F-074:scenario:F-074-02)
+
+<a id="ldl:F-074:relationship:O-04-F-074-03"></a>
+
+### O-04-F-074-03
+
+aa-sdlc/framework@1.0.0#policy/O-04 → governs → [F-074#scenario/F-074-03](#ldl:F-074:scenario:F-074-03)
+
+<a id="ldl:F-074:relationship:O-18-F-074-03"></a>
+
+### O-18-F-074-03
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-074#scenario/F-074-03](#ldl:F-074:scenario:F-074-03)
+
+<a id="ldl:F-074:relationship:O-20-F-074-03"></a>
+
+### O-20-F-074-03
+
+aa-sdlc/framework@1.0.0#policy/O-20 → governs → [F-074#scenario/F-074-03](#ldl:F-074:scenario:F-074-03)
+
+<a id="ldl:F-074:relationship:O-04-F-074-04"></a>
+
+### O-04-F-074-04
+
+aa-sdlc/framework@1.0.0#policy/O-04 → governs → [F-074#scenario/F-074-04](#ldl:F-074:scenario:F-074-04)
+
+<a id="ldl:F-074:relationship:O-18-F-074-04"></a>
+
+### O-18-F-074-04
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-074#scenario/F-074-04](#ldl:F-074:scenario:F-074-04)
+
+<a id="ldl:F-074:relationship:O-20-F-074-04"></a>
+
+### O-20-F-074-04
+
+aa-sdlc/framework@1.0.0#policy/O-20 → governs → [F-074#scenario/F-074-04](#ldl:F-074:scenario:F-074-04)
+
+<a id="ldl:F-074:relationship:O-04-F-074-05"></a>
+
+### O-04-F-074-05
+
+aa-sdlc/framework@1.0.0#policy/O-04 → governs → [F-074#scenario/F-074-05](#ldl:F-074:scenario:F-074-05)
+
+<a id="ldl:F-074:relationship:O-18-F-074-05"></a>
+
+### O-18-F-074-05
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-074#scenario/F-074-05](#ldl:F-074:scenario:F-074-05)
+
+<a id="ldl:F-074:relationship:O-20-F-074-05"></a>
+
+### O-20-F-074-05
+
+aa-sdlc/framework@1.0.0#policy/O-20 → governs → [F-074#scenario/F-074-05](#ldl:F-074:scenario:F-074-05)
+
+<a id="ldl:F-074:relationship:O-04-F-074-06"></a>
+
+### O-04-F-074-06
+
+aa-sdlc/framework@1.0.0#policy/O-04 → governs → [F-074#scenario/F-074-06](#ldl:F-074:scenario:F-074-06)
+
+<a id="ldl:F-074:relationship:O-18-F-074-06"></a>
+
+### O-18-F-074-06
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-074#scenario/F-074-06](#ldl:F-074:scenario:F-074-06)
+
+<a id="ldl:F-074:relationship:O-20-F-074-06"></a>
+
+### O-20-F-074-06
+
+aa-sdlc/framework@1.0.0#policy/O-20 → governs → [F-074#scenario/F-074-06](#ldl:F-074:scenario:F-074-06)

@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/product-management/discover-doctrines. Do not edit: change the page, then pull it.
-# Checksum: sha256:3034174925ee15b3ac8f1776418dbc452802987608ddb6346666118927a6ba26
 @agent @product-management @O-28 @F-091
 Feature: /aa-pd-discover-doctrines proposes doctrines from what the project already shows
   Read an existing product's code, documents, decision records, knowledge base pages, and

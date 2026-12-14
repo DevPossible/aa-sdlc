@@ -1,0 +1,114 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-074",
+    title = "/aa-ta-decide records one significant decision as a decision record",
+    path = "technical-analysis/decide.feature",
+    tags = ["@agent","@technical-analysis","@O-04","@O-18","@O-20"],
+    description = "Capture one technical decision, made in an architecture session or in the middle of a\nchange, as a one-screen record with context, options, decision, and consequences, numbered\nnext in the repository sequence, dated, immutable once accepted, and linked from its ticket.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket on which a technical decision has arisen"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-074-01",
+      title = "The record has every part and one screen",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-01",
+      steps = [
+        "When \"/aa-ta-decide\" writes the record",
+        "Then the record states the context, the options considered, the decision, and the consequences",
+        "And it is numbered next in the repository sequence and dated",
+        "And it fits on one screen"
+      ]
+    },
+    {
+      id = "F-074-02",
+      title = "The losing options are recorded with the winner",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-02",
+      steps = [
+        "Given three options were seriously considered",
+        "When \"/aa-ta-decide\" writes the record",
+        "Then all three options appear with what each costs and gives",
+        "And the chosen option is the simplest that meets the scenarios that exist"
+      ]
+    },
+    {
+      id = "F-074-03",
+      title = "An existing record that answers the question is cited, not duplicated",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-03",
+      steps = [
+        "Given an accepted decision record already answers the question",
+        "When \"/aa-ta-decide\" reads the records in the same area",
+        "Then it cites that record on the ticket",
+        "And no new record is written"
+      ]
+    },
+    {
+      id = "F-074-04",
+      title = "A reversal supersedes and never edits",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-04",
+      steps = [
+        "Given an accepted decision record is being reversed",
+        "When \"/aa-ta-decide\" records the reversal",
+        "Then a new record names the record it supersedes and links back to it",
+        "And the superseded record is unchanged"
+      ]
+    },
+    {
+      id = "F-074-05",
+      title = "The record and the ticket link both ways",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-05",
+      steps = [
+        "When \"/aa-ta-decide\" finishes",
+        "Then the record links to the ticket and the ticket links to the record",
+        "And anything the decision left open is a question on the ticket"
+      ]
+    },
+    {
+      id = "F-074-06",
+      title = "A record in the repository is staged, committed only with authorization",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/decide.md#F-074-06",
+      steps = [
+        "Given the project config keeps decision records in the documents folder",
+        "When \"/aa-ta-decide\" finishes",
+        "Then the new record is staged with a Conventional Commit message naming the ticket",
+        "And no commit is made without explicit authorization covering the task"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-04-F-074-01", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-074#scenario/F-074-01" },
+    { id = "O-18-F-074-01", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-074#scenario/F-074-01" },
+    { id = "O-20-F-074-01", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-074#scenario/F-074-01" },
+    { id = "O-04-F-074-02", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-074#scenario/F-074-02" },
+    { id = "O-18-F-074-02", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-074#scenario/F-074-02" },
+    { id = "O-20-F-074-02", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-074#scenario/F-074-02" },
+    { id = "O-04-F-074-03", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-074#scenario/F-074-03" },
+    { id = "O-18-F-074-03", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-074#scenario/F-074-03" },
+    { id = "O-20-F-074-03", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-074#scenario/F-074-03" },
+    { id = "O-04-F-074-04", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-074#scenario/F-074-04" },
+    { id = "O-18-F-074-04", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-074#scenario/F-074-04" },
+    { id = "O-20-F-074-04", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-074#scenario/F-074-04" },
+    { id = "O-04-F-074-05", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-074#scenario/F-074-05" },
+    { id = "O-18-F-074-05", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-074#scenario/F-074-05" },
+    { id = "O-20-F-074-05", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-074#scenario/F-074-05" },
+    { id = "O-04-F-074-06", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-074#scenario/F-074-06" },
+    { id = "O-18-F-074-06", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-074#scenario/F-074-06" },
+    { id = "O-20-F-074-06", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-074#scenario/F-074-06" }
+  ]
+}

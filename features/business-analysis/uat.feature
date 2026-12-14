@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/business-analysis/uat. Do not edit: change the page, then pull it.
-# Checksum: sha256:8105441d39a4baf89d7d1646189a93f367c4e765bf9fdcec45feafdc6c590a86
 @agent @business-analysis @T-07 @T-12 @F-005
 Feature: /aa-ba-uat confirms with stakeholders that what was built is what they meant
   Walk stakeholders through the scenarios as written against the deployed software, record

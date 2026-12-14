@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/new-process. Do not edit: change the page, then pull it.
-# Checksum: sha256:38b3946b6a23043ed54abe6f46dcae44a55ad0effd6032738b981a80336791e2
 @framework @agent @fw @T-03 @F-031
 Feature: /aa-internal-new-process adds a described, never enforced, process
   A process is an ordering of steps toward a goal. Every step in it still runs alone.

@@ -1,0 +1,616 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-066",
+    title = "Tooling requirements",
+    path = "requirements/tooling.feature",
+    tags = ["@requirements","@health","@tooling","@T-01"],
+    description = "What the project must supply. The framework names the category and the project, or a\ntech-stack plugin, supplies the tool. /aa-fw-health detects presence; it never recommends a brand.",
+    background = [
+      "Given I am in a repository initialised with \"aa init\""
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-066-01",
+      title = "Every language has a formatter",
+      status = "Approved",
+      tags = ["@R-09","@required"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-01",
+      steps = [
+        "Given for each language detected in the project a formatter configuration or format script exists",
+        "And each one runs on a list of files",
+        "When \"/aa-fw-health\" probes R-09",
+        "Then R-09 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-02",
+      title = "A language has no formatter",
+      status = "Approved",
+      tags = ["@R-09","@required"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-02",
+      steps = [
+        "Given a language detected in the project has no formatter configuration or format script",
+        "When \"/aa-fw-health\" probes R-09",
+        "Then R-09 is reported as unmet",
+        "And the report names the language",
+        "And the report names guidance G-01 as depending on it",
+        "And the remedy is for the user or a tech-stack plugin to supply one"
+      ]
+    },
+    {
+      id = "F-066-03",
+      title = "A root initialize script exists",
+      status = "Approved",
+      tags = ["@R-19","@required","@O-06"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-03",
+      steps = [
+        "Given an \"initialize\" script exists at the repository root",
+        "And it completes on a fresh clone",
+        "When \"/aa-fw-health\" probes R-19",
+        "Then R-19 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-04",
+      title = "No root initialize script exists",
+      status = "Approved",
+      tags = ["@R-19","@required","@O-06"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-04",
+      steps = [
+        "Given no \"initialize\" script exists at the repository root",
+        "When \"/aa-fw-health\" probes R-19",
+        "Then R-19 is reported as unmet",
+        "And the remedy is for \"aa init\" to create a stub that names what it must do"
+      ]
+    },
+    {
+      id = "F-066-05",
+      title = "A root build script exists",
+      status = "Approved",
+      tags = ["@R-10","@required","@O-06"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-05",
+      steps = [
+        "Given a \"build\" script exists at the repository root",
+        "And it completes",
+        "When \"/aa-fw-health\" probes R-10",
+        "Then R-10 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-06",
+      title = "No root build script exists",
+      status = "Approved",
+      tags = ["@R-10","@required","@O-06"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-06",
+      steps = [
+        "Given no \"build\" script exists at the repository root",
+        "When \"/aa-fw-health\" probes R-10",
+        "Then R-10 is reported as unmet",
+        "And the report names guidance G-04 as depending on it",
+        "And the remedy is for \"aa init\" to create a stub"
+      ]
+    },
+    {
+      id = "F-066-07",
+      title = "A root test script exists and filters by tier",
+      status = "Approved",
+      tags = ["@R-11","@required","@O-06","@O-07"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-07",
+      steps = [
+        "Given a \"test\" script exists at the repository root",
+        "And it runs, even if it runs zero tests",
+        "And it accepts a tier parameter for unit, integration, and end-to-end",
+        "When \"/aa-fw-health\" probes R-11",
+        "Then R-11 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-08",
+      title = "No root test script exists",
+      status = "Approved",
+      tags = ["@R-11","@required","@O-06"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-08",
+      steps = [
+        "Given no \"test\" script exists at the repository root",
+        "When \"/aa-fw-health\" probes R-11",
+        "Then R-11 is reported as unmet",
+        "And the report names every Testing step as depending on it",
+        "And the remedy is for \"aa init\" to create a stub"
+      ]
+    },
+    {
+      id = "F-066-09",
+      title = "The root test script cannot select a tier",
+      status = "Approved",
+      tags = ["@R-11","@required","@O-07"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-09",
+      steps = [
+        "Given a \"test\" script exists at the repository root",
+        "And it has no way to run one tier alone",
+        "When \"/aa-fw-health\" probes R-11",
+        "Then R-11 is reported as unmet",
+        "And the report says the script must accept a tier parameter"
+      ]
+    },
+    {
+      id = "F-066-10",
+      title = "A root pack script exists",
+      status = "Approved",
+      tags = ["@R-20","@required","@O-06"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-10",
+      steps = [
+        "Given a \"pack\" script exists at the repository root",
+        "And it completes after \"build\" and \"test\"",
+        "When \"/aa-fw-health\" probes R-20",
+        "Then R-20 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-11",
+      title = "No root pack script exists",
+      status = "Approved",
+      tags = ["@R-20","@required","@O-06"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-11",
+      steps = [
+        "Given no \"pack\" script exists at the repository root",
+        "When \"/aa-fw-health\" probes R-20",
+        "Then R-20 is reported as unmet",
+        "And the report names the release step as depending on it"
+      ]
+    },
+    {
+      id = "F-066-12",
+      title = "All three test tiers have a home",
+      status = "Approved",
+      tags = ["@R-21","@required","@O-07"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-12",
+      steps = [
+        "Given unit tests exist with each project",
+        "And the tests folder has a home for integration tests and for end-to-end tests",
+        "And the \"test\" script can run each tier alone",
+        "When \"/aa-fw-health\" probes R-21",
+        "Then R-21 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-13",
+      title = "A test tier is absent",
+      status = "Approved",
+      tags = ["@R-21","@required","@O-07"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-13",
+      steps = [
+        "Given a tier has no home in the repository",
+        "When \"/aa-fw-health\" probes R-21",
+        "Then R-21 is reported as unmet",
+        "And the report names the missing tier",
+        "And the report says a tier may be nearly empty but may not be absent",
+        "And the remedy is for \"aa init\" to create its home"
+      ]
+    },
+    {
+      id = "F-066-14",
+      title = "Every pipeline step calls a script in the repository",
+      status = "Approved",
+      tags = ["@R-24","@required","@O-11"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-14",
+      steps = [
+        "Given a pipeline configuration exists in the repository",
+        "And every stage in it calls a root script or a command committed to the repository",
+        "And no stage contains logic of its own beyond the call",
+        "And each called script runs on a clean clone",
+        "When \"/aa-fw-health\" probes R-24",
+        "Then R-24 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-15",
+      title = "A pipeline step holds logic of its own",
+      status = "Approved",
+      tags = ["@R-24","@required","@O-11"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-15",
+      steps = [
+        "Given a stage in the pipeline configuration contains logic that exists nowhere else in the repository",
+        "When \"/aa-fw-health\" probes R-24",
+        "Then R-24 is reported as unmet",
+        "And the report names the stage",
+        "And the report says a failure in that stage can only be debugged by pushing and waiting",
+        "And the remedy is for the user to move the logic into a script and call it from the stage"
+      ]
+    },
+    {
+      id = "F-066-16",
+      title = "A pipeline step calls a script that does not run locally",
+      status = "Approved",
+      tags = ["@R-24","@required","@O-11"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-16",
+      steps = [
+        "Given a stage calls a script that depends on a tool or state present only on the pipeline runner",
+        "When \"/aa-fw-health\" probes R-24",
+        "Then R-24 is reported as unmet",
+        "And the report names the script and what it depends on",
+        "And the remedy is for the user to supply a local equivalent or record the step as pipeline-only with a local stand-in"
+      ]
+    },
+    {
+      id = "F-066-17",
+      title = "Every language has a static analyser with a committed rule set",
+      status = "Approved",
+      tags = ["@R-12","@required","@O-21"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-17",
+      steps = [
+        "Given for each language detected in the project a static analyser is configured and runs",
+        "And its rule set is committed to the repository",
+        "When \"/aa-fw-health\" probes R-12",
+        "Then R-12 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-18",
+      title = "A language has no static analyser",
+      status = "Approved",
+      tags = ["@R-12","@required","@O-21"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-18",
+      steps = [
+        "Given a language detected in the project has no static analyser configured",
+        "When \"/aa-fw-health\" probes R-12",
+        "Then R-12 is reported as unmet",
+        "And the report names the language",
+        "And the remedy is \"/aa-dev-setup-environment\", which helps choose the analyser and its rule set"
+      ]
+    },
+    {
+      id = "F-066-19",
+      title = "An analyser runs with no committed rule set",
+      status = "Approved",
+      tags = ["@R-12","@required","@O-21"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-19",
+      steps = [
+        "Given a language has a static analyser that runs only with its built-in defaults",
+        "When \"/aa-fw-health\" probes R-12",
+        "Then R-12 is reported as unmet",
+        "And the report says the project's conventions are not written down as a rule set"
+      ]
+    },
+    {
+      id = "F-066-20",
+      title = "The root build runs the formatter check and the linters",
+      status = "Approved",
+      tags = ["@R-35","@recommended","@O-21"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-20",
+      steps = [
+        "Given the \"build\" script accepts a lint switch or a \"lint\" script exists at the root",
+        "And it runs the formatter in check mode and each configured linter",
+        "And it exits non-zero on a seeded violation",
+        "And the pipeline's lint stage calls it",
+        "When \"/aa-fw-health\" probes R-35",
+        "Then R-35 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-21",
+      title = "There is no root way to lint",
+      status = "Approved",
+      tags = ["@R-35","@recommended","@O-21"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-21",
+      steps = [
+        "Given neither a lint switch on \"build\" nor a root \"lint\" script exists",
+        "When \"/aa-fw-health\" probes R-35",
+        "Then R-35 is reported as unmet",
+        "And the report says conventions are not being enforced by a tool",
+        "And the remedy is for \"aa init\" to add a lint stub to \"build\""
+      ]
+    },
+    {
+      id = "F-066-22",
+      title = "A language has no known static analyser",
+      status = "Approved",
+      tags = ["@R-35","@recommended","@O-21"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-22",
+      steps = [
+        "Given a language in the project has no static analyser configured",
+        "And the development environment configuration records that none is known for it",
+        "When \"/aa-fw-health\" probes R-12 and R-35",
+        "Then R-12 is reported as not applicable for that language, citing the development environment configuration",
+        "And R-35 is reported as met for the languages that do have one",
+        "And nothing blocks"
+      ]
+    },
+    {
+      id = "F-066-23",
+      title = "Each ecosystem has a package manager and a consistent lock file",
+      status = "Approved",
+      tags = ["@R-36","@required","@O-22"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-23",
+      steps = [
+        "Given for each ecosystem detected in the project the package manager is available from the shell",
+        "And the lock file is committed",
+        "And the manager's consistency check passes against the manifest",
+        "When \"/aa-fw-health\" probes R-36",
+        "Then R-36 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-24",
+      title = "The lock file disagrees with the manifest",
+      status = "Approved",
+      tags = ["@R-36","@required","@O-22"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-24",
+      steps = [
+        "Given a manifest names a version the committed lock file does not resolve to",
+        "When \"/aa-fw-health\" probes R-36",
+        "Then R-36 is reported as unmet",
+        "And the report names the ecosystem and says the manifest was likely edited by hand",
+        "And the remedy is for the user to run the package manager to restore consistency, never to edit the lock file"
+      ]
+    },
+    {
+      id = "F-066-25",
+      title = "The lock file is not committed",
+      status = "Approved",
+      tags = ["@R-36","@required","@O-22"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-25",
+      steps = [
+        "Given an ecosystem's lock file is absent from the repository or ignored",
+        "When \"/aa-fw-health\" probes R-36",
+        "Then R-36 is reported as unmet",
+        "And the report says a clean install cannot reproduce the tested dependency tree",
+        "And the remedy is for the user to generate the lock file with the tool and commit it"
+      ]
+    },
+    {
+      id = "F-066-26",
+      title = "No package manager is available",
+      status = "Approved",
+      tags = ["@R-36","@required","@O-22"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-26",
+      steps = [
+        "Given an ecosystem is detected and its package manager is not available from the shell",
+        "When \"/aa-fw-health\" probes R-36",
+        "Then R-36 is reported as unmet",
+        "And the report names the ecosystem",
+        "And the remedy is for the user or a tech-stack plugin to supply the manager"
+      ]
+    },
+    {
+      id = "F-066-27",
+      title = "Every tier is deterministic and any test runs alone",
+      status = "Approved",
+      tags = ["@R-37","@required","@O-23"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-27",
+      steps = [
+        "Given each test tier gives the same result when run twice, shuffled where the runner allows",
+        "And the \"test\" script accepts a filter that runs a single test",
+        "And no retry-on-failure setting exists in the test configuration",
+        "And every quarantined test names a ticket",
+        "When \"/aa-fw-health\" probes R-37",
+        "Then R-37 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-28",
+      title = "A test gives different results on two runs",
+      status = "Approved",
+      tags = ["@R-37","@required","@O-23"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-28",
+      steps = [
+        "Given a test passes on one run of its tier and fails on the next with no change in between",
+        "When \"/aa-fw-health\" probes R-37",
+        "Then R-37 is reported as unmet",
+        "And the report names the test",
+        "And the remedy is to fix the test or quarantine it with a ticket, never to add a retry"
+      ]
+    },
+    {
+      id = "F-066-29",
+      title = "A retry-on-failure setting exists",
+      status = "Approved",
+      tags = ["@R-37","@required","@O-23"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-29",
+      steps = [
+        "Given the test configuration retries failing tests",
+        "When \"/aa-fw-health\" probes R-37",
+        "Then R-37 is reported as unmet",
+        "And the report names the setting and says it hides defects (G-06)"
+      ]
+    },
+    {
+      id = "F-066-30",
+      title = "A quarantined test has no ticket",
+      status = "Approved",
+      tags = ["@R-37","@required","@O-23"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-30",
+      steps = [
+        "Given a test is skipped or quarantined with no ticket reference",
+        "When \"/aa-fw-health\" probes R-37",
+        "Then R-37 is reported as unmet",
+        "And the report names the test",
+        "And the remedy is to raise the ticket and reference it, or to fix and unquarantine the test"
+      ]
+    },
+    {
+      id = "F-066-31",
+      title = "One build per commit, promoted through every environment",
+      status = "Approved",
+      tags = ["@R-38","@required","@O-24"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-31",
+      steps = [
+        "Given the pipeline has one build or pack stage per commit that emits an immutable identity",
+        "And every deploy stage consumes that identity rather than building",
+        "And recent deployment records for one release name the same identity in every environment",
+        "And no artifact is referenced by a mutable label",
+        "When \"/aa-fw-health\" probes R-38",
+        "Then R-38 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-32",
+      title = "A deploy stage rebuilds",
+      status = "Approved",
+      tags = ["@R-38","@required","@O-24"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-32",
+      steps = [
+        "Given a deploy stage for a later environment runs a build rather than consuming the identity",
+        "When \"/aa-fw-health\" probes R-38",
+        "Then R-38 is reported as unmet",
+        "And the report names the stage and says what reaches that environment was never tested",
+        "And the remedy is for \"/aa-ops-setup-pipeline\" to restructure the pipeline to build once and promote"
+      ]
+    },
+    {
+      id = "F-066-33",
+      title = "Environments of one release ran different identities",
+      status = "Approved",
+      tags = ["@R-38","@required","@O-24"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-33",
+      steps = [
+        "Given deployment records for one release name different identities in two environments",
+        "When \"/aa-fw-health\" probes R-38",
+        "Then R-38 is reported as unmet",
+        "And the report lists the release and the identities"
+      ]
+    },
+    {
+      id = "F-066-34",
+      title = "An artifact is referenced by a mutable label",
+      status = "Approved",
+      tags = ["@R-38","@required","@O-24"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-34",
+      steps = [
+        "Given a deploy stage references an artifact by a label that can move, such as \"latest\"",
+        "When \"/aa-fw-health\" probes R-38",
+        "Then R-38 is reported as unmet",
+        "And the report names the stage and the label",
+        "And the remedy is to reference the artifact by its digest or never-reused version"
+      ]
+    },
+    {
+      id = "F-066-35",
+      title = "Feature files can be executed",
+      status = "Approved",
+      tags = ["@R-17","@recommended","@T-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-35",
+      steps = [
+        "Given a tool that can execute the project's feature files exists and runs",
+        "When \"/aa-fw-health\" probes R-17",
+        "Then R-17 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-36",
+      title = "Feature files cannot be executed",
+      status = "Approved",
+      tags = ["@R-17","@recommended","@T-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-36",
+      steps = [
+        "Given no tool that can execute feature files exists in the project",
+        "When \"/aa-fw-health\" probes R-17",
+        "Then R-17 is reported as unmet",
+        "And the report says feature files remain the source of truth but are not yet executable tests",
+        "And the remedy is for the user or a tech-stack plugin to supply one"
+      ]
+    },
+    {
+      id = "F-066-37",
+      title = "The feature-file check runs before a commit and in the pipeline",
+      status = "Approved",
+      tags = ["@R-47","@recommended","@T-12","@O-11"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-37",
+      steps = [
+        "Given the repository's pre-commit hook runs the feature-file check",
+        "And the root build script runs it with its lint switch",
+        "When \"/aa-fw-health\" probes R-47",
+        "Then R-47 is reported as met"
+      ]
+    },
+    {
+      id = "F-066-38",
+      title = "The feature-file check does not run",
+      status = "Approved",
+      tags = ["@R-47","@recommended","@T-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/tooling.md#F-066-38",
+      steps = [
+        "Given no pre-commit hook or build step runs the feature-file check",
+        "When \"/aa-fw-health\" probes R-47",
+        "Then R-47 is reported as unmet",
+        "And the remedy is \"aa init\", which writes the hook, and \"/aa-dev-setup-environment\", which adds the check to the build script"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-06-F-066-03", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-066#scenario/F-066-03" },
+    { id = "O-06-F-066-04", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-066#scenario/F-066-04" },
+    { id = "O-06-F-066-05", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-066#scenario/F-066-05" },
+    { id = "O-06-F-066-06", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-066#scenario/F-066-06" },
+    { id = "O-06-F-066-07", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-066#scenario/F-066-07" },
+    { id = "O-07-F-066-07", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-066#scenario/F-066-07" },
+    { id = "O-06-F-066-08", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-066#scenario/F-066-08" },
+    { id = "O-07-F-066-09", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-066#scenario/F-066-09" },
+    { id = "O-06-F-066-10", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-066#scenario/F-066-10" },
+    { id = "O-06-F-066-11", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-066#scenario/F-066-11" },
+    { id = "O-07-F-066-12", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-066#scenario/F-066-12" },
+    { id = "O-07-F-066-13", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-066#scenario/F-066-13" },
+    { id = "O-11-F-066-14", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-066#scenario/F-066-14" },
+    { id = "O-11-F-066-15", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-066#scenario/F-066-15" },
+    { id = "O-11-F-066-16", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-066#scenario/F-066-16" },
+    { id = "O-21-F-066-17", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-066#scenario/F-066-17" },
+    { id = "O-21-F-066-18", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-066#scenario/F-066-18" },
+    { id = "O-21-F-066-19", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-066#scenario/F-066-19" },
+    { id = "O-21-F-066-20", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-066#scenario/F-066-20" },
+    { id = "O-21-F-066-21", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-066#scenario/F-066-21" },
+    { id = "O-21-F-066-22", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-066#scenario/F-066-22" },
+    { id = "O-22-F-066-23", from = "aa-sdlc/framework@1.0.0#policy/O-22", relation = "governs", to = "F-066#scenario/F-066-23" },
+    { id = "O-22-F-066-24", from = "aa-sdlc/framework@1.0.0#policy/O-22", relation = "governs", to = "F-066#scenario/F-066-24" },
+    { id = "O-22-F-066-25", from = "aa-sdlc/framework@1.0.0#policy/O-22", relation = "governs", to = "F-066#scenario/F-066-25" },
+    { id = "O-22-F-066-26", from = "aa-sdlc/framework@1.0.0#policy/O-22", relation = "governs", to = "F-066#scenario/F-066-26" },
+    { id = "O-23-F-066-27", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-066#scenario/F-066-27" },
+    { id = "O-23-F-066-28", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-066#scenario/F-066-28" },
+    { id = "O-23-F-066-29", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-066#scenario/F-066-29" },
+    { id = "O-23-F-066-30", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-066#scenario/F-066-30" },
+    { id = "O-24-F-066-31", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-066#scenario/F-066-31" },
+    { id = "O-24-F-066-32", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-066#scenario/F-066-32" },
+    { id = "O-24-F-066-33", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-066#scenario/F-066-33" },
+    { id = "O-24-F-066-34", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-066#scenario/F-066-34" },
+    { id = "O-11-F-066-37", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-066#scenario/F-066-37" }
+  ]
+}

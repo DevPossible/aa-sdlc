@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/testing/generate-tests. Do not edit: change the page, then pull it.
-# Checksum: sha256:546a2767f7a8bf2f0ef86ac08a8c6e1ac96ab95a42c8c0deeb62c98fd808e3c3
 @agent @testing @O-08 @O-23 @F-078
 Feature: /aa-qa-generate-tests tests what the requirement did not say
   Start from the scenarios and the tests Development wrote, then apply boundaries, state

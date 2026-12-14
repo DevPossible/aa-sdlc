@@ -1,0 +1,231 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-045",
+    title = "/aa-fw-whatsnext names the one thing to do next",
+    path = "framework/whatsnext.feature",
+    tags = ["@agent","@framework","@T-03","@T-04","@T-10"],
+    description = "The step reviews the working folder, and the ticket system and knowledge base it links to, in a\nfixed order of layers: foundation, work in flight, recent changes held to the opinions, the\nknowledge base in step with those changes, then the next ticket. It stops at the first major\ngap and recommends one thing, usually a command with its arguments. It changes nothing and\nnever blocks; a layer it cannot reach is reported as not checked, never as passed."
+  },
+  scenarios = [
+    {
+      id = "F-045-01",
+      title = "An empty folder needs a project first",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-01",
+      steps = [
+        "Given an empty folder",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends \"aa init\", then \"/aa-fw-init\" to link the ticket project and the knowledge base",
+        "And it lists every later layer as not reached"
+      ]
+    },
+    {
+      id = "F-045-02",
+      title = "A foundation gap comes from the health report",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-02",
+      steps = [
+        "Given a repository whose health report shows a required requirement unmet",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends \"/aa-fw-init\" naming that requirement",
+        "And it does not probe the requirements a second time"
+      ]
+    },
+    {
+      id = "F-045-03",
+      title = "Unfinished work comes before new work",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-03",
+      steps = [
+        "Given a repository with active bounded implementation and uncommitted changes on its ticket branch",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends continuing \"/aa-dev-implement\" with that ticket id",
+        "And it does not recommend a new ticket"
+      ]
+    },
+    {
+      id = "F-045-04",
+      title = "Recent code without tests",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-04",
+      steps = [
+        "Given the foundation passes and no work is in flight",
+        "And a recent commit on the default branch changed behavior without mapped proof at justified tiers",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends \"/aa-qa-generate-tests\" with the commit's ticket id",
+        "And the evidence names the commit and the files it changed",
+        "And it cites O-08"
+      ]
+    },
+    {
+      id = "F-045-14",
+      title = "A recently changed scenario that no test names",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-14",
+      steps = [
+        "Given the foundation passes and no work is in flight",
+        "And a recent commit added or changed a scenario whose id no test names",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends \"/aa-qa-generate-tests\" with that scenario id and the commit's ticket id",
+        "And it cites R-40"
+      ]
+    },
+    {
+      id = "F-045-05",
+      title = "A failing build outranks everything after it",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-05",
+      steps = [
+        "Given the foundation passes and no work is in flight",
+        "And the root test script fails on the default branch",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends \"/aa-dev-fix-bug\" naming the failing test",
+        "And it quotes the test output"
+      ]
+    },
+    {
+      id = "F-045-06",
+      title = "A significant decision without a record",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-06",
+      steps = [
+        "Given the foundation passes and no work is in flight",
+        "And a recent commit added a dependency with no decision record",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends \"/aa-ta-decide\"",
+        "And it cites O-18"
+      ]
+    },
+    {
+      id = "F-045-07",
+      title = "The knowledge base is out of step with recent changes",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-07",
+      steps = [
+        "Given the code layers pass",
+        "And a knowledge base page linked to a recent ticket describes behaviour that ticket changed",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends \"/aa-doc-maintain-docs\" naming the page"
+      ]
+    },
+    {
+      id = "F-045-08",
+      title = "Everything is in order, so the next ticket",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-08",
+      steps = [
+        "Given every layer before the backlog passes",
+        "And the highest-priority ticket in the current iteration is refined but has no confirmed plan",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends \"/aa-ip-plan-implementation\" with that ticket id"
+      ]
+    },
+    {
+      id = "F-045-09",
+      title = "The next ticket's state chooses the command",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-09",
+      steps = [
+        "Given every layer before the backlog passes",
+        "And the highest-priority ticket in the current iteration is <state>",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends \"<command>\" with that ticket id"
+      ],
+      examples = [{ columns = ["state","command"], rows = [["New","/aa-rf-refine-ticket"],["Refined","/aa-ip-plan-implementation"],["Planned","/aa-dev-implement"],["In progress","/aa-dev-implement"],["In review, awaiting review","/aa-dev-review"],["In review, reviewed but unmerged","/aa-dev-finish-branch"],["In review, with its change merged","/aa-ba-uat"],["Accepted","/aa-rel-prepare-release"]] }]
+    },
+    {
+      id = "F-045-10",
+      title = "No iteration and no backlog",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-10",
+      steps = [
+        "Given every layer before the backlog passes",
+        "And there is no current iteration",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends \"/aa-pm-plan-iteration\""
+      ]
+    },
+    {
+      id = "F-045-11",
+      title = "A system out of reach is not a pass",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-11",
+      steps = [
+        "Given the knowledge base cannot be reached",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it reports the knowledge layer as not checked, with the reason",
+        "And it continues with the layers it can check",
+        "And it never lists the knowledge layer as passed"
+      ]
+    },
+    {
+      id = "F-045-12",
+      title = "Only the first major gap is reported",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-12",
+      steps = [
+        "Given the foundation passes",
+        "And there is work in flight and a recent commit without tests",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it reports only the work in flight",
+        "And it lists the recent-changes layer as not reached"
+      ]
+    },
+    {
+      id = "F-045-15",
+      title = "The remaining planned work closes every report",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-15",
+      steps = [
+        "Given a current iteration with open tickets in several states",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then after the recommendation it reports how many tickets remain open in the iteration, counted by state",
+        "And it reports this whichever layer stopped the review"
+      ]
+    },
+    {
+      id = "F-045-13",
+      title = "It changes nothing",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-13",
+      steps = [
+        "When I run \"/aa-fw-whatsnext\" in any folder",
+        "Then no file, ticket, page, commit, or install is created or changed"
+      ]
+    },
+    {
+      id = "F-045-16",
+      title = "A product with no doctrines is a foundation gap",
+      status = "Approved",
+      tags = ["@O-28","@R-48"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/whatsnext.md#F-045-16",
+      steps = [
+        "Given a repository whose health report shows R-48 unmet and no earlier foundation gap",
+        "When I run \"/aa-fw-whatsnext\"",
+        "Then it recommends \"/aa-fw-init\" to draft the product's doctrines",
+        "And it reports no later layer"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-28-F-045-16", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-045#scenario/F-045-16" }
+  ]
+}

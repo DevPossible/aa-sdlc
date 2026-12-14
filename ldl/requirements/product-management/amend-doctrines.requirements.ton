@@ -1,0 +1,99 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-088",
+    title = "/aa-pd-amend-doctrines changes one doctrine, from evidence, with a record",
+    path = "product-management/amend-doctrines.feature",
+    tags = ["@agent","@product-management","@O-28","@O-18"],
+    description = "Add, change, or retire one doctrine or non-goal, from evidence, with a decision record that\nstates it before and after and what it invalidates. Ids are permanent: a new doctrine takes\nthe next free id, a changed one keeps its id, and a retired one is marked and kept.",
+    background = [
+      "Given a project bootstrapped with \"aa init\" with a linked knowledge base",
+      "And the product's doctrines page holds doctrines D-01 to D-04"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-088-01",
+      title = "A new doctrine takes the next free id",
+      status = "Approved",
+      tags = ["@G-58"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/amend-doctrines.md#F-088-01",
+      steps = [
+        "When \"/aa-pd-amend-doctrines\" adds a doctrine and I confirm it",
+        "Then the new doctrine is D-05",
+        "And a decision record states the evidence, the options considered, and the consequences",
+        "And the page links the record beside the doctrine"
+      ]
+    },
+    {
+      id = "F-088-02",
+      title = "A retired doctrine keeps its id",
+      status = "Approved",
+      tags = ["@G-58"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/amend-doctrines.md#F-088-02",
+      steps = [
+        "When \"/aa-pd-amend-doctrines\" retires D-02 and I confirm it",
+        "Then D-02 is marked retired and still on the page",
+        "And no later doctrine is renumbered",
+        "And the decision record that retired it is linked"
+      ]
+    },
+    {
+      id = "F-088-03",
+      title = "What the amendment invalidates is raised, not changed",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/amend-doctrines.md#F-088-03",
+      steps = [
+        "Given open tickets and approved scenarios cite D-03",
+        "When \"/aa-pd-amend-doctrines\" changes D-03 and I confirm it",
+        "Then the decision record lists each item that cited D-03 and whether it still holds",
+        "And each item that no longer holds gets a question on its ticket",
+        "And none of those items is changed by this step"
+      ]
+    },
+    {
+      id = "F-088-04",
+      title = "Convenience is not evidence",
+      status = "Approved",
+      tags = ["@G-57"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/amend-doctrines.md#F-088-04",
+      steps = [
+        "Given the only reason given for changing D-01 is that a requirement in hand conflicts with it",
+        "When I run \"/aa-pd-amend-doctrines\"",
+        "Then it says the change has no evidence beyond the requirement",
+        "And it recommends changing the requirement instead",
+        "And it changes no doctrine unless I still confirm the amendment"
+      ]
+    },
+    {
+      id = "F-088-05",
+      title = "Nothing is written before I confirm",
+      status = "Approved",
+      tags = ["@T-06"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/amend-doctrines.md#F-088-05",
+      steps = [
+        "When \"/aa-pd-amend-doctrines\" proposes an amendment and I decline it",
+        "Then the doctrines page is unchanged",
+        "And no decision record is written"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-28-F-088-01", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-088#scenario/F-088-01" },
+    { id = "O-18-F-088-01", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-088#scenario/F-088-01" },
+    { id = "O-28-F-088-02", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-088#scenario/F-088-02" },
+    { id = "O-18-F-088-02", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-088#scenario/F-088-02" },
+    { id = "O-28-F-088-03", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-088#scenario/F-088-03" },
+    { id = "O-18-F-088-03", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-088#scenario/F-088-03" },
+    { id = "O-28-F-088-04", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-088#scenario/F-088-04" },
+    { id = "O-18-F-088-04", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-088#scenario/F-088-04" },
+    { id = "O-28-F-088-05", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-088#scenario/F-088-05" },
+    { id = "O-18-F-088-05", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-088#scenario/F-088-05" }
+  ]
+}

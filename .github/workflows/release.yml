@@ -74,6 +74,8 @@ jobs:
       - name: PowerShell modules
         shell: pwsh
         run: Install-Module Pester, powershell-yaml, PSScriptAnalyzer -Scope CurrentUser -Force -SkipPublisherCheck
+      - name: Install LDL
+        run: npm ci --prefix .config --ignore-scripts --no-audit --no-fund
       - name: Build
         shell: pwsh
         run: ./build.ps1 -Lint
@@ -107,6 +109,8 @@ jobs:
       - name: PowerShell modules
         shell: pwsh
         run: Install-Module Pester, powershell-yaml, PSScriptAnalyzer -Scope CurrentUser -Force -SkipPublisherCheck
+      - name: Install LDL
+        run: npm ci --prefix .config --ignore-scripts --no-audit --no-fund
       - name: Sign in to Azure for code signing
         uses: azure/login@v2
         with:

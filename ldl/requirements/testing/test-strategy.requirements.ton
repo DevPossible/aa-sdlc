@@ -1,0 +1,103 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-080",
+    title = "/aa-qa-test-strategy decides what is tested where, and what is not",
+    path = "testing/test-strategy.feature",
+    tags = ["@agent","@testing","@O-23"],
+    description = "For an epic or release, assign every scenario a tier and an approach, rank the risks the\nrequirement does and does not mention, decide the environments and data each tier needs,\nand list what will not be tested with the reason, in a strategy the knowledge base holds.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an epic with feature files in scope, an architecture, and a risk view"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-080-01",
+      title = "The strategy starts from what Development already proves",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/test-strategy.md#F-080-01",
+      steps = [
+        "When \"/aa-qa-test-strategy\" starts",
+        "Then it lists, for every scenario in scope, the tests that already exist and their tier",
+        "And the strategy assigns work from where those tests stop"
+      ]
+    },
+    {
+      id = "F-080-02",
+      title = "Every scenario gets the lowest tier that can observe it",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/test-strategy.md#F-080-02",
+      steps = [
+        "When \"/aa-qa-test-strategy\" assigns tiers",
+        "Then every scenario in scope has a tier and an approach",
+        "And a scenario a unit or integration test can observe is not assigned to the end-to-end tier",
+        "And the end-to-end tier holds only what no lower tier can see"
+      ]
+    },
+    {
+      id = "F-080-03",
+      title = "Risks the requirement does not mention are named and ranked",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/test-strategy.md#F-080-03",
+      steps = [
+        "Given the scenarios say nothing about concurrency, data volume, partial failure, or permissions",
+        "When \"/aa-qa-test-strategy\" ranks the risks",
+        "Then each of those appears as a risk with a rank",
+        "And the highest-ranked risks name the most tests"
+      ]
+    },
+    {
+      id = "F-080-04",
+      title = "The end-to-end tier is planned against containers",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/test-strategy.md#F-080-04",
+      steps = [
+        "When \"/aa-qa-test-strategy\" decides the environments",
+        "Then the end-to-end tier is planned against the system and its dependencies in containers from the repository's definitions",
+        "And any dependency that cannot be containerised is named with the tests that will depend on it",
+        "And no tier relies on a shared environment being in a known state"
+      ]
+    },
+    {
+      id = "F-080-05",
+      title = "Exclusions carry a reason and open questions go on the ticket",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/test-strategy.md#F-080-05",
+      steps = [
+        "Given a scenario the strategy will not test",
+        "When \"/aa-qa-test-strategy\" writes the strategy",
+        "Then the scenario is listed as out of scope with the reason",
+        "And every assumption the strategy rests on is stated",
+        "And every question the scenarios do not answer is on the ticket"
+      ]
+    },
+    {
+      id = "F-080-06",
+      title = "The strategy lives in the knowledge base, linked both ways",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/test-strategy.md#F-080-06",
+      steps = [
+        "When \"/aa-qa-test-strategy\" finishes",
+        "Then the strategy is a page in the knowledge base linked from the epic",
+        "And the page links back to the epic",
+        "And the ticket records where the strategy is and what remains"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-23-F-080-01", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-080#scenario/F-080-01" },
+    { id = "O-23-F-080-02", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-080#scenario/F-080-02" },
+    { id = "O-23-F-080-03", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-080#scenario/F-080-03" },
+    { id = "O-23-F-080-04", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-080#scenario/F-080-04" },
+    { id = "O-23-F-080-05", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-080#scenario/F-080-05" },
+    { id = "O-23-F-080-06", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-080#scenario/F-080-06" }
+  ]
+}

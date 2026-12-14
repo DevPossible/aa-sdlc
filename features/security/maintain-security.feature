@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/security/maintain-security. Do not edit: change the page, then pull it.
-# Checksum: sha256:9cfa157061033b9aac98e27e9ee3b6b046d1eb1e0b278ab252850ecd92f28a99
 @agent @security @O-16 @O-22 @F-067
 Feature: /aa-sec-maintain-security keeps the released system safe and its evidence current
   Recurring maintenance anchored on a ticket: patch dependencies through the package manager

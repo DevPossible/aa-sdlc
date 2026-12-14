@@ -1,0 +1,87 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-084",
+    title = "The knowledge base has one structure",
+    path = "framework/knowledge-base-structure.feature",
+    tags = ["@framework","@agent","@O-27","@T-12","@T-14"],
+    description = "Every project's knowledge base has six top-level sections under the project's own root:\nOverview, Requirements, Architecture, Operations, Releases, and Guides. The feature pages under\nRequirements are the source of truth for requirements, and the repository's feature files are\npulled from them; decision records stay in the repository and the other pages explain and\nindex. Superseded pages are marked and linked, never deleted.",
+    background = [
+      "Given a project bootstrapped with \"aa init\" with a linked knowledge base"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-084-01",
+      title = "A requirement page lives under Requirements and names its feature",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/knowledge-base-structure.md#F-084-01",
+      steps = [
+        "When \"/aa-ba-refine-requirements\" writes the page for a feature",
+        "Then the page is under the Requirements section of the project's own root",
+        "And its title names the feature and its feature id",
+        "And the feature file pulled from it names the page and its version in its provenance header"
+      ]
+    },
+    {
+      id = "F-084-02",
+      title = "A decision is indexed, not copied",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/knowledge-base-structure.md#F-084-02",
+      steps = [
+        "When \"/aa-ta-decide\" records a decision",
+        "Then the decision record is written in the repository",
+        "And the Architecture section's index of decision records links to it"
+      ]
+    },
+    {
+      id = "F-084-03",
+      title = "A superseded page is kept and linked",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/knowledge-base-structure.md#F-084-03",
+      steps = [
+        "Given a Guides page that a change has made wrong",
+        "When \"/aa-doc-maintain-docs\" replaces it with a new page",
+        "Then the old page is marked superseded and links to the new one",
+        "And the old page is not deleted"
+      ]
+    },
+    {
+      id = "F-084-04",
+      title = "A missing section is offered, not assumed",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/knowledge-base-structure.md#F-084-04",
+      steps = [
+        "Given the knowledge base has no Releases section",
+        "When \"/aa-fw-init\" runs",
+        "Then it offers to create the Releases section, and creates it only with the user's consent"
+      ]
+    },
+    {
+      id = "F-084-05",
+      title = "In a shared space, the sections are under the project's own root",
+      status = "Approved",
+      tags = ["@T-14","@G-55"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/knowledge-base-structure.md#F-084-05",
+      steps = [
+        "Given a knowledge base space shared with other projects",
+        "When \"/aa-fw-init\" creates the sections with the user's consent",
+        "Then they are created under the project's own root page",
+        "And no other project's page and nothing in the space's structure is changed"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-27-F-084-01", from = "aa-sdlc/framework@1.0.0#policy/O-27", relation = "governs", to = "F-084#scenario/F-084-01" },
+    { id = "O-27-F-084-02", from = "aa-sdlc/framework@1.0.0#policy/O-27", relation = "governs", to = "F-084#scenario/F-084-02" },
+    { id = "O-27-F-084-03", from = "aa-sdlc/framework@1.0.0#policy/O-27", relation = "governs", to = "F-084#scenario/F-084-03" },
+    { id = "O-27-F-084-04", from = "aa-sdlc/framework@1.0.0#policy/O-27", relation = "governs", to = "F-084#scenario/F-084-04" },
+    { id = "O-27-F-084-05", from = "aa-sdlc/framework@1.0.0#policy/O-27", relation = "governs", to = "F-084#scenario/F-084-05" }
+  ]
+}

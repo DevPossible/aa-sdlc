@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/development/implement. Do not edit: change the page, then pull it.
-# Checksum: sha256:ab401d315336e2f94622ed93955c664b69f4a11d3ea35555cd8c2edb53682ea6
 @agent @development @O-08 @O-13 @O-17 @O-19 @F-012
 Feature: /aa-dev-implement builds a ticket with the tests that prove it
   Build what the anchor ticket asks for, following the confirmed plan, on a branch that

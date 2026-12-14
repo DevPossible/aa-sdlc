@@ -1,0 +1,78 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-029",
+    title = "/aa-internal-new-discipline adds a discipline that can be reviewed on day one",
+    path = "framework/new-discipline.feature",
+    tags = ["@framework","@agent","@fw","@T-13"],
+    description = "A discipline with no steps, no code, or no boundaries cannot be reviewed or installed. The\ncommand creates all of it together.",
+    background = [
+      "Given I am in the aa-sdlc repository"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-029-01",
+      title = "Add a discipline with one step",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/new-discipline.md#F-029-01",
+      steps = [
+        "When I run \"/aa-internal-new-discipline\" with a name, a code, an SDLC position, bounded responsibilities, and one step",
+        "Then workflow/disciplines/<id>.yaml exists with purpose, owns, does_not_own, hands_off_to, steps, and tenets",
+        "And the step exists with its command, skill scaffold, and scenarios",
+        "And a skills subfolder for the discipline exists with a README"
+      ]
+    },
+    {
+      id = "F-029-02",
+      title = "The code must be unused",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/new-discipline.md#F-029-02",
+      steps = [
+        "Given the proposed code is already used by another discipline",
+        "When I run \"/aa-internal-new-discipline\"",
+        "Then it refuses the code and lists the codes in use"
+      ]
+    },
+    {
+      id = "F-029-03",
+      title = "Neighbouring boundaries are updated",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/new-discipline.md#F-029-03",
+      steps = [
+        "Given the new discipline takes ownership of work another discipline listed under owns",
+        "When I run \"/aa-internal-new-discipline\"",
+        "Then the other discipline's owns, does_not_own, or hands_off_to is updated in the same change"
+      ]
+    },
+    {
+      id = "F-029-04",
+      title = "A role from one organisation's chart is redirected",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/new-discipline.md#F-029-04",
+      steps = [
+        "Given the proposal describes a role that exists only in large organisations",
+        "When I run \"/aa-internal-new-discipline\"",
+        "Then it explains that a discipline is a kind of work, not a headcount",
+        "And it redirects to \"/aa-fw-extend\" for a process pack"
+      ]
+    },
+    {
+      id = "F-029-05",
+      title = "Documents and review are updated",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/new-discipline.md#F-029-05",
+      steps = [
+        "When \"/aa-internal-new-discipline\" finishes",
+        "Then the design's disciplines table, the vocabulary's discipline list, and the review plan include it",
+        "And the discipline review regenerates and the unit tier passes"
+      ]
+    }
+  ]
+}

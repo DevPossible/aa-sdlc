@@ -1,0 +1,140 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-010",
+    title = "/aa-dev-finish-branch takes a branch from green to merged",
+    path = "development/finish-branch.feature",
+    tags = ["@agent","@development","@O-14","@O-17","@O-21","@O-29"],
+    description = "Format changed files, bring the branch up to date, run the configured verification gate, open or update the\nmerge request linked to the ticket, and transition the ticket. The user's commits stay the\nuser's; gates are never bypassed.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a branch for a ticket whose tests pass"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-010-01",
+      title = "The whole suite runs, not just the tier worked in",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/finish-branch.md#F-010-01",
+      steps = [
+        "Given testing.fullSuite.mode is absent or per-branch",
+        "When \"/aa-dev-finish-branch\" runs",
+        "Then the branch is brought up to date with the target branch",
+        "And the root build with the lint switch and every test tier are run",
+        "And their output is quoted in the report"
+      ]
+    },
+    {
+      id = "F-010-02",
+      title = "Only changed files are formatted",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/finish-branch.md#F-010-02",
+      steps = [
+        "When \"/aa-dev-finish-branch\" formats",
+        "Then the files the branch changed are formatted",
+        "And no other file is touched"
+      ]
+    },
+    {
+      id = "F-010-03",
+      title = "Uncommitted changes wait for the user",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/finish-branch.md#F-010-03",
+      steps = [
+        "Given the working tree has uncommitted changes",
+        "And no commit authorization covers the task",
+        "When \"/aa-dev-finish-branch\" runs",
+        "Then the changes are staged and presented with a message",
+        "And the report says the branch waits on the user's commit",
+        "And no commit is made"
+      ]
+    },
+    {
+      id = "F-010-04",
+      title = "A non-conforming commit is named, not rewritten",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/finish-branch.md#F-010-04",
+      steps = [
+        "Given a commit on the branch has no type or no ticket footer",
+        "When \"/aa-dev-finish-branch\" checks the history",
+        "Then it names the commit and says how to reword or split it",
+        "And it does not rewrite history unasked"
+      ]
+    },
+    {
+      id = "F-010-05",
+      title = "The merge request links both ways",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/finish-branch.md#F-010-05",
+      steps = [
+        "When \"/aa-dev-finish-branch\" opens the merge request",
+        "Then its title and description reference the ticket and summarise the change and its tests",
+        "And the ticket links to the request and the request to the ticket"
+      ]
+    },
+    {
+      id = "F-010-06",
+      title = "Gates are respected",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/finish-branch.md#F-010-06",
+      steps = [
+        "Given a hook or protected-branch rule blocks the merge",
+        "When \"/aa-dev-finish-branch\" reaches it",
+        "Then it does not use a bypass flag",
+        "And it fixes the cause or tells the user, and stops at the open request"
+      ]
+    },
+    {
+      id = "F-010-07",
+      title = "A feature file not pulled from its page blocks the merge",
+      status = "Approved",
+      tags = ["@G-56","@R-46"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/finish-branch.md#F-010-07",
+      steps = [
+        "Given the branch has a feature file with no provenance header, a checksum that does not match, or no page that generates it",
+        "When \"/aa-dev-finish-branch\" runs the feature-file check",
+        "Then it quotes the check's output and reports the feature file as blocking the merge",
+        "And it says to change the page and pull it, never to edit the file"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-14-F-010-01", from = "aa-sdlc/framework@1.0.0#policy/O-14", relation = "governs", to = "F-010#scenario/F-010-01" },
+    { id = "O-17-F-010-01", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-010#scenario/F-010-01" },
+    { id = "O-21-F-010-01", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-010#scenario/F-010-01" },
+    { id = "O-29-F-010-01", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-010#scenario/F-010-01" },
+    { id = "O-14-F-010-02", from = "aa-sdlc/framework@1.0.0#policy/O-14", relation = "governs", to = "F-010#scenario/F-010-02" },
+    { id = "O-17-F-010-02", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-010#scenario/F-010-02" },
+    { id = "O-21-F-010-02", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-010#scenario/F-010-02" },
+    { id = "O-29-F-010-02", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-010#scenario/F-010-02" },
+    { id = "O-14-F-010-03", from = "aa-sdlc/framework@1.0.0#policy/O-14", relation = "governs", to = "F-010#scenario/F-010-03" },
+    { id = "O-17-F-010-03", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-010#scenario/F-010-03" },
+    { id = "O-21-F-010-03", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-010#scenario/F-010-03" },
+    { id = "O-29-F-010-03", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-010#scenario/F-010-03" },
+    { id = "O-14-F-010-04", from = "aa-sdlc/framework@1.0.0#policy/O-14", relation = "governs", to = "F-010#scenario/F-010-04" },
+    { id = "O-17-F-010-04", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-010#scenario/F-010-04" },
+    { id = "O-21-F-010-04", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-010#scenario/F-010-04" },
+    { id = "O-29-F-010-04", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-010#scenario/F-010-04" },
+    { id = "O-14-F-010-05", from = "aa-sdlc/framework@1.0.0#policy/O-14", relation = "governs", to = "F-010#scenario/F-010-05" },
+    { id = "O-17-F-010-05", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-010#scenario/F-010-05" },
+    { id = "O-21-F-010-05", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-010#scenario/F-010-05" },
+    { id = "O-29-F-010-05", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-010#scenario/F-010-05" },
+    { id = "O-14-F-010-06", from = "aa-sdlc/framework@1.0.0#policy/O-14", relation = "governs", to = "F-010#scenario/F-010-06" },
+    { id = "O-17-F-010-06", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-010#scenario/F-010-06" },
+    { id = "O-21-F-010-06", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-010#scenario/F-010-06" },
+    { id = "O-29-F-010-06", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-010#scenario/F-010-06" },
+    { id = "O-14-F-010-07", from = "aa-sdlc/framework@1.0.0#policy/O-14", relation = "governs", to = "F-010#scenario/F-010-07" },
+    { id = "O-17-F-010-07", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-010#scenario/F-010-07" },
+    { id = "O-21-F-010-07", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-010#scenario/F-010-07" },
+    { id = "O-29-F-010-07", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-010#scenario/F-010-07" }
+  ]
+}

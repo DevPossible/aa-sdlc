@@ -1,80 +1,83 @@
-# F-033 /aa-internal-new-tenet adds a tenet and makes existing content agree with it
+<!-- Generated from ldl/requirements/framework/new-tenet.requirements.ton by scripts/Sync-Ldl.ps1 -->
 
-| Feature | F-033 |
-| --- | --- |
-| Name | /aa-internal-new-tenet adds a tenet and makes existing content agree with it |
-| Tags | @framework @agent @fw |
-| File | new-tenet |
+# /aa-internal-new-tenet adds a tenet and makes existing content agree with it · F-033
 
-Tenets are few and govern everything. Adding one means showing it in action and checking
-that nothing already written contradicts it.
+**Source**  `ldl-requirements-draft/1` · LDL 1.0 · SHA-256 `8adacf9bd8fb9ca7c03f6928af9ab99324d5a747352f5000d71ef72f771fd241`
 
-## Background
+## Feature
 
-| Step | Text |
-| --- | --- |
-| Given | I am in the aa-sdlc repository |
+<a id="ldl:F-033:feature:F-033"></a>
 
-## F-033-01 Add a well-formed tenet
+### F-033
 
-| Scenario | F-033-01 |
-| --- | --- |
-| Name | Add a well-formed tenet |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Output path**  framework/new-tenet.feature
 
-| Step | Text |
-| --- | --- |
-| When | I run "/aa-internal-new-tenet" with a principle and its reasoning |
-| Then | docs/tenets.md gains an entry with the next T-nn id |
-| And | the grouping sentence and every tenet range in the docs are updated |
-| And | a feature page under docs/knowledge/Requirements/framework/ shows the principle applied in at least three situations |
-| And | its feature file is pulled from it into features/, not written by hand |
+**Tags**  @framework · @agent · @fw
 
-## F-033-02 Redirect what is not a tenet
+**Description**  Tenets are few and govern everything. Adding one means showing it in action and checking<br>that nothing already written contradicts it.
 
-| Scenario | F-033-02 |
-| --- | --- |
-| Name | Redirect what is not a tenet |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Background**
 
-| Step | Text |
-| --- | --- |
-| Given | the statement is about how to perform a step, or chooses between alternatives |
-| When | I run "/aa-internal-new-tenet" |
-| Then | it says whether the statement is guidance or an opinion |
-| And | it redirects to the right place instead of adding a tenet |
+- Given I am in the aa-sdlc repository
 
-## F-033-03 Existing content is checked for conflicts
+## Scenarios
 
-| Scenario | F-033-03 |
-| --- | --- |
-| Name | Existing content is checked for conflicts |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-033:scenario:F-033-01"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | an existing opinion or guidance item contradicts the new tenet |
-| When | I run "/aa-internal-new-tenet" |
-| Then | the contradiction is named |
-| And | it is resolved in the same change, or the tenet is not added |
+### F-033-01 · Add a well-formed tenet
 
-## F-033-04 Governed disciplines and steps cite it
+**Status**  Approved
 
-| Scenario | F-033-04 |
-| --- | --- |
-| Name | Governed disciplines and steps cite it |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| When | "/aa-internal-new-tenet" finishes |
-| Then | every discipline or step the tenet governs lists it under tenets |
-| And | the unit tier passes and the discipline review regenerates |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/new-tenet.md#F-033-01
+
+- When I run "/aa-internal-new-tenet" with a principle and its reasoning
+- Then docs/tenets.md gains an entry with the next T-nn id
+- And the grouping sentence and every tenet range in the docs are updated
+- And a feature page under docs/knowledge/Requirements/framework/ shows the principle applied in at least three situations
+- And its feature file is pulled from it into features/, not written by hand
+
+<a id="ldl:F-033:scenario:F-033-02"></a>
+
+### F-033-02 · Redirect what is not a tenet
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/new-tenet.md#F-033-02
+
+- Given the statement is about how to perform a step, or chooses between alternatives
+- When I run "/aa-internal-new-tenet"
+- Then it says whether the statement is guidance or an opinion
+- And it redirects to the right place instead of adding a tenet
+
+<a id="ldl:F-033:scenario:F-033-03"></a>
+
+### F-033-03 · Existing content is checked for conflicts
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/new-tenet.md#F-033-03
+
+- Given an existing opinion or guidance item contradicts the new tenet
+- When I run "/aa-internal-new-tenet"
+- Then the contradiction is named
+- And it is resolved in the same change, or the tenet is not added
+
+<a id="ldl:F-033:scenario:F-033-04"></a>
+
+### F-033-04 · Governed disciplines and steps cite it
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/new-tenet.md#F-033-04
+
+- When "/aa-internal-new-tenet" finishes
+- Then every discipline or step the tenet governs lists it under tenets
+- And the unit tier passes and the discipline review regenerates

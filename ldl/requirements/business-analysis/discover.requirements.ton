@@ -1,0 +1,143 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-003",
+    title = "/aa-ba-discover captures what stakeholders need as draft scenarios",
+    path = "business-analysis/discover.feature",
+    tags = ["@agent","@business-analysis","@O-01","@O-15"],
+    description = "Capture stakeholder input as Draft scenarios on feature pages in the knowledge base from the\nfirst pass, tagged with the epic, with a question log on the epic for everything not yet\nanswered. No feature file is written; the repository gets a scenario by pulling its page once\nthe scenario is Approved.\nA screenshot or mock-up that arrives as the request is treated as evidence, not as the\nrequirement.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an anchor epic with an outcome and a transcript of a stakeholder conversation"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-003-01",
+      title = "Needs are written as Gherkin from the first pass",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/discover.md#F-003-01",
+      steps = [
+        "When \"/aa-ba-discover\" captures the stated needs",
+        "Then each need is a Draft scenario on a feature page under the project's Requirements section",
+        "And each scenario is tagged with the epic",
+        "And the feature description states the business objectives and the scope boundaries",
+        "And no feature file is written"
+      ]
+    },
+    {
+      id = "F-003-02",
+      title = "A screenshot is a witness, not a specification",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/discover.md#F-003-02",
+      steps = [
+        "Given the request arrived as a screenshot",
+        "When \"/aa-ba-discover\" starts",
+        "Then it writes the goals and scenarios the screenshot implies",
+        "And what the screenshot does not show is logged as questions on the epic",
+        "And the screenshot is not recorded as the requirement"
+      ]
+    },
+    {
+      id = "F-003-03",
+      title = "Silence becomes a question",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/discover.md#F-003-03",
+      steps = [
+        "Given the stakeholder said nothing about what happens when the input is invalid",
+        "When \"/aa-ba-discover\" reviews the draft scenarios",
+        "Then a question about the error case is added to the question log",
+        "And the question has its context and an owner",
+        "And no behaviour is assumed for it"
+      ]
+    },
+    {
+      id = "F-003-04",
+      title = "An out-of-scope need is an explicit non-requirement",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/discover.md#F-003-04",
+      steps = [
+        "Given the stakeholder asked for something outside the epic's outcome",
+        "When \"/aa-ba-discover\" captures it",
+        "Then it is recorded as an explicit non-requirement in the feature description",
+        "And it is not silently dropped"
+      ]
+    },
+    {
+      id = "F-003-05",
+      title = "An existing scenario is not written twice",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/discover.md#F-003-05",
+      steps = [
+        "Given an existing feature page already states one of the needs",
+        "When \"/aa-ba-discover\" captures the needs",
+        "Then the existing scenario is linked from the epic",
+        "And no duplicate scenario is written"
+      ]
+    },
+    {
+      id = "F-003-06",
+      title = "A requirement found only in the ticket is a conflict",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/discover.md#F-003-06",
+      steps = [
+        "Given the epic description states a requirement that no feature page contains",
+        "When \"/aa-ba-discover\" checks where the truth lives",
+        "Then it raises the requirement as a conflict on the epic",
+        "And it does not absorb it silently"
+      ]
+    },
+    {
+      id = "F-003-07",
+      title = "The pages are linked and presented, committed only with authorization",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/discover.md#F-003-07",
+      steps = [
+        "When \"/aa-ba-discover\" finishes",
+        "Then the epic links to each feature page and its scenario ids, and each page links back",
+        "And where the pages are in the documents folder, the new and changed pages are staged with a Conventional Commit message",
+        "And no commit is made without explicit authorization covering the task"
+      ]
+    },
+    {
+      id = "F-003-08",
+      title = "A requirement found only in a feature file is a conflict",
+      status = "Approved",
+      tags = ["@G-18"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/business-analysis/discover.md#F-003-08",
+      steps = [
+        "Given a feature file in the repository states a requirement that no feature page generates",
+        "When \"/aa-ba-discover\" checks where the truth lives",
+        "Then it raises the requirement as a conflict on the epic",
+        "And it does not absorb it into a page silently"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-01-F-003-01", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-003#scenario/F-003-01" },
+    { id = "O-15-F-003-01", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-003#scenario/F-003-01" },
+    { id = "O-01-F-003-02", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-003#scenario/F-003-02" },
+    { id = "O-15-F-003-02", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-003#scenario/F-003-02" },
+    { id = "O-01-F-003-03", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-003#scenario/F-003-03" },
+    { id = "O-15-F-003-03", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-003#scenario/F-003-03" },
+    { id = "O-01-F-003-04", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-003#scenario/F-003-04" },
+    { id = "O-15-F-003-04", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-003#scenario/F-003-04" },
+    { id = "O-01-F-003-05", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-003#scenario/F-003-05" },
+    { id = "O-15-F-003-05", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-003#scenario/F-003-05" },
+    { id = "O-01-F-003-06", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-003#scenario/F-003-06" },
+    { id = "O-15-F-003-06", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-003#scenario/F-003-06" },
+    { id = "O-01-F-003-07", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-003#scenario/F-003-07" },
+    { id = "O-15-F-003-07", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-003#scenario/F-003-07" },
+    { id = "O-01-F-003-08", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-003#scenario/F-003-08" },
+    { id = "O-15-F-003-08", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-003#scenario/F-003-08" }
+  ]
+}

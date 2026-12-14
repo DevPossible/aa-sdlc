@@ -1,9 +1,7 @@
 # Features
 
-The framework's own requirements, as Gherkin feature files **generated** from the feature pages
-in [`docs/knowledge/Requirements/`](../docs/knowledge/Requirements/) (T-12, decision record 0019).
-The pages are the source of truth; these files are what the tests read. Do not edit them: each
-starts with a provenance header whose checksum the unit tier, and any review, checks.
+The SDK generates these files from [LDL](../ldl/README.md). The tests read the
+approved scenarios. `ldl-gherkin.json` tracks the source, omissions, and output digests.
 
 ## Layout
 
@@ -16,26 +14,22 @@ features/
   <discipline>/   one feature per step
 ```
 
-Each folder is a topic: `docs/knowledge/Requirements/<topic>/<feature>.md` generates
-`features/<topic>/<feature>.feature`.
+Each topic maps `ldl/requirements/<topic>/<name>.requirements.ton` to its configured
+output path under `features/`.
 
 ## Conventions
 
-- One feature per page. The feature description (the free text under the page's Feature table)
-  says why the feature exists.
+- One feature per LDL document. Its description explains why the feature exists.
 - Every scenario is tagged with the framework IDs it realises: `@T-nn`, `@O-nn`, `@R-nn`,
   `@G-nn`. Requirement scenarios also carry their level: `@required`, `@recommended`,
   `@informational`.
 - Every feature carries a stable id, `F-nnn`, and every scenario one derived from it, `F-nnn-nn`
-  (G-49). Ids are assigned on the page, never renumbered or reused.
-- A scenario is `Draft`, `Approved`, or `Retired` on its page; only `Approved` scenarios are
-  pulled into these files.
+  (G-49). Allocate IDs in the source and retain them through retirement.
+- Review pages include all statuses. Only Approved scenarios generate Gherkin.
 - Scenarios describe observable behaviour in plain language. They name tool categories, never
   tools (T-01).
 
 ## Changing a requirement
 
-Change the page first: add or edit the Feature, Scenario, and Step tables in
-`docs/knowledge/Requirements/<topic>/<feature>.md`, leaving a new id cell empty. Then run
-`./scripts/Add-FeatureId.ps1`, which assigns the ids and pulls the feature files, and commit the
-page with the files it regenerated. The format is in `docs/formats.md`, section 4.
+Edit the corresponding LDL record and run `./scripts/Sync-Ldl.ps1`. Review the diff
+and run `./scripts/Sync-Ldl.ps1 -Check` before committing.

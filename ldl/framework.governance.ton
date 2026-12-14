@@ -1,0 +1,1006 @@
+{
+  specVersion = "1.0",
+  format = "ldl-governance-draft/1",
+  id = "aa-sdlc/framework",
+  version = "1.0.0",
+  license = "FSL-1.1-ALv2",
+  status = "Draft",
+  tenets = {
+    "T-01" = {
+      statement = "Describe the process, not the tool.",
+      rationale = """
+        Every step and every piece of guidance is written against what must happen and what must be
+        produced, never against a named product or language. The agent infers the tool later, from the
+        broader scope of the project it is working in. If a core skill has to name a tool, the skill is
+        wrong.
+        """,
+      status = "Draft"
+    },
+    "T-02" = {
+      statement = "Rough in the framework; expect others to supply the specifics.",
+      rationale = """
+        The core defines the shape of the work: disciplines, processes, steps, artifacts, and guidance.
+        Tech-stack packs, tool packs, process packs, the project's own skills, and the tooling already in the agent's
+        scope supply the details. Extensibility is a requirement of every core skill, not a feature
+        added later.
+        """,
+      status = "Draft"
+    },
+    "T-03" = {
+      statement = "Describe the workflow; do not enforce it.",
+      rationale = """
+        Processes are opinionated and complete, but every step stands alone and can be run at any time,
+        in any order. The SDK never refuses a step because an earlier one was skipped. Consistency comes
+        from every step producing the same artifact in the same place, not from gating.
+        """,
+      status = "Draft"
+    },
+    "T-04" = {
+      statement = "The project's own systems hold the state.",
+      rationale = """
+        The ticket system is the state store, the knowledge base is the memory, source control is the
+        output. Every step anchors on a ticket, reads what it needs, does its work, and writes results
+        back. The SDK owns no process state of its own.
+        """,
+      status = "Draft"
+    },
+    "T-05" = {
+      statement = "Use what is already in scope; never wrap it.",
+      rationale = """
+        If the agent already has an MCP server, connector, or CLI for a system, skills use it by stating
+        intent in plain language. The SDK adds no layer over external systems. Where a system is absent,
+        the step still runs and produces its artifact locally.
+        """,
+      status = "Draft"
+    },
+    "T-06" = {
+      statement = "Guide the agent and the human together.",
+      rationale = """
+        Every step guides both toward best practice. Guidance exists to compensate for what agents and
+        humans each reliably get wrong. The agent proposes; the human decides what is irreversible.
+        """,
+      status = "Draft"
+    },
+    "T-07" = {
+      statement = "Evidence, not claims.",
+      rationale = """
+        A step is done when its artifact exists and its verification has been observed, not when the
+        agent says so. Outcomes are reported exactly, including failures, skips, and partial work.
+        """,
+      status = "Draft"
+    },
+    "T-08" = {
+      statement = "Same artifact, same place, same name.",
+      rationale = """
+        Consistency is the product. Two teams using the SDK produce work of recognisably the same shape,
+        linked the same way. The workflow defines each artifact once; steps use that definition without
+        variation.
+        """,
+      status = "Draft"
+    },
+    "T-09" = {
+      statement = "Guide first; enforce where the target allows.",
+      rationale = """
+        Every practice is taught through a skill so it works on every target. Where a target supports
+        hooks, the practices that can be checked mechanically may also be enforced. The practice is the
+        same either way.
+        """,
+      status = "Draft"
+    },
+    "T-10" = {
+      statement = "Report health; never block on it.",
+      rationale = """
+        One command enumerates and checks the SDK's expectations of the install, the environment, and
+        the project. It tells the user what is missing. Nothing else in the SDK checks for, or fails on,
+        a missing system.
+        """,
+      status = "Draft"
+    },
+    "T-11" = {
+      statement = "Declare every dependency; never assume one.",
+      rationale = """
+        Guidance written at the category level creates gaps: "format before committing" is useless in a
+        project with no formatter. So anything that depends on a capability declares it as a
+        requirement, the framework aggregates those declarations, health checks them, and init fills the
+        gaps it can. Bootstrapping a project to meet its requirements is part of the framework's job,
+        not something the agent works out the first time a step runs.
+        """,
+      status = "Draft"
+    },
+    "T-12" = {
+      statement = "Keep one editable source for each requirement and generate the approved scenarios.",
+      rationale = """
+        Projects using the page workflow capture their requirements as
+        feature pages in its knowledge base: one page per feature, in structured tables that a business
+        analyst, a product manager, and an agent can all read and edit, under the project's
+        Requirements section by topic. The repository's feature files are generated from those pages,
+        per ticket, with only the approved scenarios, and each carries a provenance header that proves
+        it was not edited by hand; a feature file that no page generates, or that differs from its page,
+        is caught at review, locally before the commit and again in the pipeline. A change to a
+        requirement is made on its page, through a ticket, and pulled into the repository; a change
+        found necessary while building is proposed back to the page, never made only in the repository.
+        Where a project has no knowledge base, its documents folder holds the pages in the same format,
+        so moving to a knowledge base later is an upload, not a rewrite (decision record 0019). The
+        ticket system remains the truth for work state; the pages are the truth for what the software
+        must do. In the SDK repository, versioned requirements records hold the scenarios.
+        The same records produce the review pages and approved feature files. The build checks
+        both against the source and its digest. A ticket still owns the state of the work.
+        """,
+      status = "Draft"
+    },
+    "T-13" = {
+      statement = "One person or fifteen: the same framework.",
+      rationale = """
+        A discipline is a kind of work, not a headcount. A solo developer on a personal project and a
+        fifteen-person team with distinct roles run the same steps, produce the same artifacts, and
+        follow the same guidance. They differ only in who performs which discipline, and the framework
+        never asks. Every step is written so that the person running it may be the one who ran the
+        previous step or someone who has never seen the project. Nothing in the framework assumes a
+        particular team size, a hand-off between people, or a role that exists only in large
+        organisations.
+        """,
+      status = "Draft"
+    },
+    "T-14" = {
+      statement = "The project does not own the ticket system or the knowledge base.",
+      rationale = """
+        The ticket project, its workflow and board, and the knowledge base space a project uses may also
+        serve other projects, products, repositories, builds, and teams. Every step reads, counts,
+        creates, and changes only what belongs to this project: its tickets as the project config
+        selects them, and the pages under its own root. Nothing is inferred from the whole space or the
+        whole ticket project, and nothing shared (a workflow, a board, a space's structure, another
+        team's page or ticket) is changed without its owner's consent; where the owner is someone else,
+        the step names the change for them instead of making it.
+        """,
+      status = "Draft"
+    }
+  },
+  doctrines = {},
+  decisions = {
+    "ADR19" = {
+      title = "The knowledge base is the source of truth for requirements; feature files are pulled from it",
+      number = "0019",
+      status = "accepted",
+      date = "2026-09-28",
+      source = "docs/decisions/0019-knowledge-base-is-the-source-of-truth-for-requirements.md",
+      context = """
+        T-12 made the repository's feature files the source of truth and promised tooling that would
+        keep the ticket and the knowledge base page in step. No such tooling existed, and the business
+        analysis steps wrote only feature files. On a real project the whole of discovery ended up in
+        the repository, where business analysts and product managers, who do not work in source
+        control, could neither read nor change it; the ticket system and the knowledge base stayed
+        empty. The ticket system and knowledge base may also be shared with other teams (T-14).
+        """,
+      alternatives = ["**A. The knowledge base holds each feature as a page of structured tables; feature files are generated from the pages per ticket, with a provenance header; review catches any feature file not generated from a page.** Chosen.","**B. Keep the repository as the truth and publish pages from it.** The people who own the requirements would still have to change them through source control, or their edits would be overwritten.","**C. Gherkin verbatim in a code block on each page.** Exact and simple, but a wall of syntax to the people the page is for; tables read as a document and still convert mechanically."],
+      decision = """
+        A. A feature page is readable and editable by anyone who can use the knowledge base, and the
+        conversion both ways is a script, not an agent's judgement, so it is exact. The provenance
+        header's checksum lets a pre-commit hook and the pipeline catch a hand edit without reaching the
+        knowledge base. A project with no knowledge base keeps the pages in its documents folder in the
+        same format, so adopting one later is an upload. The framework's own repository follows the
+        same rule, with its pages in `docs/knowledge/`.
+        """,
+      consequences = """
+        - T-12 is rewritten; T-14 is added. The page format is specified in `docs/formats.md`.
+        - `src/aa-sdlc/scripts/` holds `AaFeatures.psm1` (convert both ways, checksum),
+          `Sync-FeatureFiles.ps1` (pull from a documents-folder knowledge base, `-Check` for the gate),
+          `Test-FeatureProvenance.ps1` (the gate for any knowledge base), and
+          `ConvertTo-KnowledgePages.ps1` (seed pages from existing feature files).
+        - A scenario on a page is Draft, Approved, or Retired; only Approved scenarios reach the
+          repository. Stable ids are assigned on the page.
+        - Every anchored step begins by pulling the features its ticket links to; discovery and
+          refinement write pages and tickets, not feature files; review and `finish-branch` run the gate;
+          a change found while building is proposed back to the page.
+        - R-03 becomes required, satisfied by the documents folder where no knowledge base is in scope.
+        """
+    },
+    "ADR21" = {
+      title = "Approve bounded work once and prove real integration early",
+      number = "0021",
+      status = "accepted",
+      date = "2026-10-26",
+      source = "docs/decisions/0021-proportionate-delivery-and-early-integration.md",
+      context = """
+        Agent Possible exercised the framework in a large implementation. Its commits
+        `1e5c1b68`, `1772e84a`, `134214b8` and `700a821c` removed repeated approval stops,
+        duplicate proof packaging and unnecessarily broad resource waits, then moved real
+        collaborator checks earlier. Its retrospective records more component reviews
+        without a new runnable outcome, late fixture/contract mistakes and substantive
+        defects found by independent review. This is field evidence for changing the loop,
+        not a measured claim of sustained throughput improvement.
+        """,
+      alternatives = ["Keep the local fork","Copy only rendered skills","Remove acceptance checks"],
+      decision = """
+        Adopt the general delivery rules in core. Keeping the local fork would preserve
+        contradictory installations; copying only its rendered skills would leave the
+        registry and generated consumers contradicting them. Removing acceptance checks
+        would discard useful defect detection. Richard authorized implementation, full
+        review, adjustments, release and local upgrade in this session.
+
+        One proportionate approved brief covers implementation through review within its
+        boundary. Explicit task-scoped commit permission persists; implementation alone
+        does not grant it. Local commits are checkpoints, not stakeholder acceptance.
+        Prove behavior at justified tiers, probe the real collaborator early, and reuse
+        valid independent evidence for its exact scope. Retain full-suite branch finish,
+        required independent acceptance, provenance, coverage, UAT and release controls.
+        Record unresolved failures without retrying them into acceptance. Protect the
+        current runnable outcome and coordinate actual shared resources.
+        """,
+      consequences = """
+        This revises O-08, O-17, O-23 and O-26, and supersedes the automatic-delegation
+        wording of decision 0015: installed agents are capabilities, not authority.
+        In Review means a verified candidate ready for review, linked through a merge
+        request or an authorized local review record. State names remain mapped by the
+        project config. Task commit permission, delegation and external/release permission
+        are separate and revocable. Model selection and Agent Possible's runtime-specific
+        accounting, authority and installed-generation rules stay in that project.
+
+        The source registry, workflow, feature pages, skills, generated agents and website
+        must agree. Measure first working behavior, first real join, setup-invalidated runs,
+        waiting and newly executable user operations. Keep this policy concise enough that
+        its evidence record and preflight do not become another approval ceremony.
+        """
+    },
+    "ADR22" = {
+      title = "Opt into integration-branch full-suite checkpoints",
+      number = "0022",
+      status = "accepted",
+      date = "2026-11-10",
+      source = "docs/decisions/0022-opt-in-checkpoint-full-suite.md",
+      context = """
+        Long full suites can delay small merges, leading projects to carry local overrides of G-04.
+        The framework needs a visible policy for deferred full proof without weakening the default
+        or labelling scoped evidence full. See the [feature page](../knowledge/Requirements/framework/checkpoint-full-suite.md).
+        """,
+      alternatives = ["**Per-branch only.** Simple, but leaves useful checkpoint policies as conflicting local overrides.","**Scoped merges without checkpoints.** Fast, but lets integration failures and full proof drift indefinitely.","**Explicit checkpoint policy.** Keep per-branch as default; require scoped gates and named full checkpoints."],
+      decision = """
+        Adopt O-29: explicit `testing.fullSuite.mode: checkpoint` moves full-suite proof to the named
+        integration branch before each configured event, optionally bounded by merges or elapsed days.
+        Every merge still proves build, lint, smoke, changed components and changed public API/schema/
+        shared-kernel contracts, plus provenance. Full checkpoints include full build, lint, provenance
+        and every tier. A later config scope replaces the entire policy to avoid accidental mixtures.
+        """,
+      consequences = """
+        R-49 makes missing events and malformed policies visible to health; G-04 and finish-branch
+        describe both modes. G-59 remains unchanged: evidence names actual scope and outstanding proof.
+        Failures are fixed forward, flakes get tickets and never retry-to-green. Existing release and
+        installed/exposure gates remain. This supersedes only the per-branch-only timing of full-suite
+        proof in decision 0021; it adds no scheduler, state store, tool or team-size assumption.
+        """,
+      ticket = "AP-413",
+      amends = "ADR21",
+      scope = "Timing of the full test suite at branch finish"
+    },
+    "ADR23" = {
+      title = "Generate SDK feature files and review pages from repository requirements",
+      number = "0023",
+      status = "proposed",
+      date = "2026-12-14",
+      amends = "ADR19",
+      scope = "Requirements authored in the AA-SDLC SDK repository only",
+      context = "Feature pages preserved stakeholder access but could not express typed links between policies and scenarios.",
+      alternatives = ["Continue authoring tables", "Maintain editable pages alongside editable LDL files"],
+      decision = "Use one LDL record per feature, maintain decisions and policies in the review workspace, and publish Markdown and approved Gherkin from the same revision.",
+      consequences = "Contributors need the pinned build tool. Reviewers can read Markdown and propose edits through the agent. Projects installed with aa init keep the page workflow."
+    }
+  },
+  policies = {
+    "O-02" = {
+      requirement = """
+        every project is under source control from its first file, with a remote, and
+        source control is the only output that counts (T-04). Work that is not committed did not happen.
+        What must be in it is O-16; who makes the commit, and how large, is O-17.
+        """,
+      appliesTo = ["O-02"],
+      rationale = """
+        history, review, revert, and collaboration all depend on it, and every practice in the
+        Development discipline assumes it. There is no serious alternative in 2026.
+        """,
+      alternatives = ["shared folders, versioned zip files, \"I will commit it when it is done.\""],
+      reviewQuestion = "nothing foreseeable."
+    },
+    "O-03" = {
+      requirement = """
+        every unit of work anchors on a ticket, and the ticket system is the state store
+        for the process (T-04). Every step reads its context from the ticket and writes its outcome back.
+        """,
+      appliesTo = ["O-03"],
+      rationale = """
+        a ticket gives work an owner, a history, a place to record outcomes, and a link between
+        requirement, code, and release. An agent with no ticket has no memory of why it is doing what it
+        is doing. The framework owns no state of its own precisely because the ticket system already
+        holds it.
+        """,
+      alternatives = ["to-do lists in documents; task tracking in chat; tickets as an afterthought created\nwhen work is finished; process state held in files the framework owns."],
+      reviewQuestion = """
+        nothing foreseeable. The framework degrades gracefully without a
+        ticket system (T-05) but does not consider that a supported way to work.
+        """
+    },
+    "O-04" = {
+      requirement = """
+        every project has a wiki or notes system that the agent can read and write, and it
+        is the memory for decisions, rationale, and explanation (T-04). Tickets say what happened;
+        the knowledge repository says why.
+        """,
+      appliesTo = ["O-04"],
+      rationale = """
+        decisions made in a conversation are lost when the conversation ends. Code shows what
+        was built, not what was considered and rejected. A project without a knowledge repository
+        repeats its own mistakes, and an agent joining it has nothing to read.
+        """,
+      alternatives = ["knowledge held only in people's heads; decisions recorded only in ticket comments;\na documents folder as the sole store (acceptable as a fallback per R-06, not as the design)."],
+      reviewQuestion = "nothing foreseeable."
+    },
+    "O-09" = {
+      requirement = """
+        every repository maps to exactly one ticket system project (or group, whatever
+        the system calls its unit of ownership). Many repositories may point at the same project; a
+        single repository never manages tickets across two. The mapping is recorded once, in the
+        project config, and every step anchors within it.
+        """,
+      appliesTo = ["O-09"],
+      rationale = """
+        the ticket system is the state store (O-03), and a state store split across two projects
+        has two truths. One mapping per repository means every ticket id resolves without a qualifier,
+        every branch and commit reference is unambiguous, `aa init` can write the mapping and
+        `/aa-fw-health` can check it, and a step never has to ask which project it is working in.
+        Work that spans repositories is coordinated by tickets that link to each other, not by one
+        repository reaching into another project.
+        """,
+      alternatives = ["per-branch or per-folder ticket projects; a repository with tickets in several\nprojects \"depending on the team\"; unqualified ticket ids that the agent must disambiguate;\nrecording the mapping anywhere but the project config."],
+      reviewQuestion = """
+        nothing foreseeable. A monorepo whose subfolders genuinely belong to
+        different products should be split, or should treat the ticket project as the product's and
+        link outward.
+        """
+    },
+    "O-27" = {
+      requirement = """
+        every project's knowledge base space has the same six top-level sections: Overview
+        (the doctrines, the outcome, the roadmap, the glossary), Requirements (one page per feature file, named with its
+        feature id), Architecture (the design, and an index of the decision records), Operations
+        (environments, runbooks, observability), Releases (one page per release), and Guides (for the
+        people who use the software and for the people who build it). The pages explain and index; the
+        feature files remain the truth for requirements (T-12) and the decision records the truth for
+        decisions (O-18). A superseded page is marked as such and links to what replaced it; it is never
+        deleted. The project config maps each section to the space's own page name where they differ.
+        """,
+      appliesTo = ["O-27"],
+      rationale = """
+        a person or an agent arriving at the knowledge base knows where to look before reading
+        anything; `maintain-docs` and `/aa-fw-whatsnext` can find the page a change should have updated;
+        and a superseded page that is kept keeps the history a deleted one loses.
+        """,
+      alternatives = ["a page tree per author; a space organised by team or by sprint; requirements or\ndecisions whose only copy is a page; deleting outdated pages; pages that copy what the repository\nalready holds."],
+      reviewQuestion = """
+        a kind of project knowledge that fits none of the six sections in several
+        real projects; it would become a seventh section here, not a local folder.
+        """
+    },
+    "O-05" = {
+      requirement = """
+        every repository uses the same top-level layout regardless of stack or purpose: a
+        documents folder, a features folder, a scripts folder, a source folder with one subfolder per
+        project, a tests folder, and root scripts. A single-file utility and a polyglot monorepo look the
+        same from the root.
+        """,
+      appliesTo = ["O-05"],
+      rationale = """
+        an agent, a new team member, and the tooling should be able to find things without
+        reading a README. Consistency is the product (T-08), and it starts at the repository root.
+        Stack-specific layout lives inside each project's own subfolder, where the stack's tooling
+        expects it.
+        """,
+      alternatives = ["per-stack root layouts (a Node root, a .NET root, a Python root); letting the first\ncontributor's habits define the structure; stack templates that own the root."],
+      reviewQuestion = """
+        a stack whose tooling cannot be made to work from a subfolder. None
+        found so far.
+        """
+    },
+    "O-06" = {
+      requirement = """
+        four scripts at the repository root, in the shell the project chooses, with the
+        same names everywhere: `initialize` (bootstrap the environment and seed data as needed),
+        `build`, `test`, and `pack`. Each takes general parameters for filtering and conditional
+        switches as the project needs, such as a test tier, a project filter, or a configuration.
+        """,
+      appliesTo = ["O-06"],
+      rationale = """
+        the agent and the pipeline need one way to do each thing that works on a fresh clone.
+        The scripts are the contract between the repository and everything that runs it; what they call
+        underneath is the project's business. This is what makes "a single build command" (R-10) and "a
+        single test command" (R-11) true for every repository, not just the ones that happen to have
+        them.
+        """,
+      alternatives = ["build instructions in a README; per-stack commands the caller must know; IDE-only\nbuilds; scripts that assume tools are already installed."],
+      reviewQuestion = """
+        nothing foreseeable. The shell is the project's choice; the verbs and
+        their presence are not.
+        """
+    },
+    "O-07" = {
+      requirement = """
+        three tiers, each with a home in the repository and each selectable from the root
+        test script. Unit tests live with the project they test, integration and end-to-end tests live
+        in the tests folder. A tier may be nearly empty for a small repository; it may not be absent.
+        """,
+      appliesTo = ["O-07"],
+      rationale = """
+        each tier catches what the others cannot. Unit tests prove logic, integration tests prove
+        the pieces fit, end-to-end tests prove the user gets what the feature file promised. A repository
+        missing a tier has a class of defect it cannot see, and an agent working in it has no way to
+        prove that class of change.
+        """,
+      alternatives = ["unit tests only; end-to-end tests only; tests that exist but cannot be run by tier."],
+      reviewQuestion = "nothing foreseeable."
+    },
+    "O-16" = {
+      requirement = """
+        the repository holds everything required to build, deploy, and run the system:
+        the code, the configuration templates for every environment with every key named and no
+        secret values, the schema and data migrations, the automation (root scripts, pipeline and
+        infrastructure definitions, container definitions, alert configuration), and the documentation
+        that operates it (runbooks, the development environment configuration, developer docs). The
+        test is a fresh clone: with the repository and the secrets its documentation names, a person or
+        an agent can build, deploy, and operate the software. Anything that test needs and cannot find
+        in the repository is missing from it. Secrets are the one thing never committed; their
+        templates always are.
+        """,
+      appliesTo = ["O-16"],
+      rationale = """
+        source control is the only output that counts (O-02), and a repository that builds but
+        cannot be deployed or operated without a file on someone's machine, a page in a wiki, or a
+        setting typed into a console is an output that cannot be reproduced. Every such gap is invisible
+        until the person who knows it is unavailable, and an agent cannot know it at all. Versioning
+        it all gives every change to how the system is built and run a history, a review, and a way
+        back (O-11, O-12, and "everything as code" in `setup-infrastructure` are this opinion applied
+        to one artifact each). The knowledge base still holds why (O-04); the repository holds how.
+        """,
+      alternatives = ["configuration that lives only on the server; migrations run by hand from a script\nkept elsewhere; a runbook in a wiki with no copy in the repository, where it drifts from the\nscripts it describes; \"ask the person who set it up\"; documentation that describes how to\noperate the system but is not versioned with the version of the system it describes."],
+      reviewQuestion = """
+        nothing foreseeable. An artifact that genuinely cannot be versioned
+        (a secret, a licence file) is represented by a template and a documented way to obtain it.
+        """
+    },
+    "O-01" = {
+      requirement = """
+        every requirement is a scenario on a feature page in the project's knowledge base,
+        in structured tables of Given, When, and Then, and those pages are the source of truth for what
+        the software must do (T-12). The repository's feature files are pulled from the pages, per
+        ticket, with the approved scenarios only, and are never edited by hand.
+        """,
+      appliesTo = ["O-01"],
+      rationale = """
+        Gherkin is structured natural language. Stakeholders can read it, agents process it
+        without translation, and it executes as a test with no second artifact. One format serves the
+        business analyst, the developer, the tester, and the model. Keeping it on pages rather than only
+        in the repository lets the people who own the requirements, many of whom never open source
+        control, read and change them where they already work; pulling it into the repository still
+        gives every agent the requirements beside the code, and the provenance header on each feature
+        file makes a stale or hand-edited copy detectable (G-18). Every feature and scenario carries a
+        stable id, and every test names the ids it proves, so which requirements are tested is a query,
+        not an opinion (G-49).
+        """,
+      alternatives = ["prose requirements documents (drift from the code and cannot execute); acceptance\ncriteria held only in tickets (no history, no structure, not executable); user stories as the\nunit of truth (a story is a promise to have a conversation, not a specification); feature files\nin the repository as the only copy (the people who own the requirements cannot reach them, and\ndiscovery ends up where only developers look); Gherkin pasted verbatim as a block of syntax on a\npage (exact, but unreadable to the people the page is for)."],
+      reviewQuestion = """
+        a structured natural-language format with equal or better executor
+        support across stacks and equal readability for non-technical stakeholders.
+        """,
+      decisions = ["ADR19"]
+    },
+    "O-15" = {
+      requirement = """
+        no requirement begins as a screenshot or a mock-up. It begins as written goals:
+        the outcome, then the scenarios, refined until they are unambiguous and testable. Only then is
+        a mock-up produced, and it is produced from the scenarios and names the ones it renders. When
+        a screenshot or mock-up arrives first, as they do, it is evidence of what someone wants, not a
+        requirement: the goals and scenarios it implies are written from it, what it does not show is
+        recorded as questions, and once those are confirmed a mock-up is made from them. The step
+        that receives a picture still runs (T-03); it changes what it treats the picture as.
+        """,
+      appliesTo = ["O-15"],
+      rationale = """
+        a picture shows one state of one screen and says nothing about why, about what happens
+        when it goes wrong, or about what the user could do afterwards that they could not before.
+        Requirements written from a picture inherit its silences and its accidents: the placeholder
+        text becomes a rule, the missing error state is never built. Agents make this worse: shown a
+        mock-up, they reproduce it faithfully and invent the behaviour between the pixels. Goals first
+        gives the mock-up something to be checked against (T-07) and keeps the scenarios the source
+        of truth (O-01, T-12); a mock-up that shows behaviour no scenario states is a question, not a
+        specification.
+        """,
+      alternatives = ["\"build this\" with a screenshot attached as the whole requirement; scenarios\nreverse-engineered from a finished design and never questioned; the design tool as the source\nof truth for behaviour; prototypes that run ahead of the scenarios and pull them along."],
+      reviewQuestion = """
+        nothing foreseeable. A mock-up is a good way to discover a
+        requirement and a good way to communicate one; it is not a way to state one.
+        """
+    },
+    "O-20" = {
+      requirement = """
+        the design of a system, a component, or a change is the simplest one that
+        satisfies the scenarios that exist. Nothing is added for a scenario that does not exist yet:
+        no speculative feature, no abstraction with one implementation, no extension point nobody
+        extends, no configuration option nobody sets. Every component, boundary, and extension point in
+        the architecture names the scenario that requires it or the decision record that justifies it
+        (O-18). When a new scenario arrives, the design changes to meet it; that is what the feature
+        files, the tests, and small commits (O-17) are for.
+        """,
+      appliesTo = ["O-20"],
+      rationale = """
+        a design built for requirements that do not exist yet is built with the least
+        information anyone will ever have about them, and it is paid for now, in code to read, test,
+        and keep working, against a benefit that may never come. Abstractions chosen before the second
+        case are usually wrong for it. Agents make this worse in a specific way: asked for one thing,
+        they produce a general mechanism with the one thing as its first use, because that reads as
+        thorough. The scenarios are the source of truth for what the software must do (O-01, T-12);
+        a design that goes beyond them has no truth to be checked against (T-07), and a change that
+        serves no scenario traces to nothing (O-19).
+        """,
+      alternatives = ["frameworks, plugin systems, and configuration surfaces built in advance of a\nsecond use; \"we will need it later\" as a design justification; abstraction for its own sake;\ndesigning to a roadmap rather than to the scenarios refined so far; the opposite error too,\nwhere \"simple\" means copying the same code a fourth time rather than naming the thing."],
+      reviewQuestion = """
+        nothing foreseeable. A decision record can always justify an
+        exception, which is precisely why the exception must be recorded.
+        """
+    },
+    "O-28" = {
+      requirement = """
+        every product has one set of doctrines: the few governing statements that every
+        outcome, requirement, and decision is checked against. The set is a one-sentence mission, who
+        the product is for, a small number of doctrines each with a stable id (`D-nn`), and the
+        non-goals the product will not pursue. There is one set per product, never one per initiative:
+        an epic's outcome says what one initiative achieves (`define-outcome`); the doctrines say what
+        every initiative must stay within. They live on a page in the Overview section of the knowledge
+        base (O-27). They are written when a project is bootstrapped, drafted from what an existing
+        project's code, documents, decision records, and tickets already show or asked for from
+        scratch in a new one, and Product Management keeps them after that: `discover-doctrines`
+        proposes them, `define-doctrines` writes the first set, `amend-doctrines` changes one, and
+        `check-doctrines` reports what conflicts with them. Outcomes, scenarios,
+        architecture and decision records, the order of the backlog, and every merge request are
+        checked against them, and the work cites the doctrine it serves or is bounded by. A conflict is
+        never absorbed silently: either the work changes, or the doctrines are amended deliberately,
+        from evidence, with a decision record (O-18) that says why. A doctrine id is permanent; a
+        retired doctrine keeps its id and is marked retired. No step blocks when there are none (T-03);
+        health reports them missing, and a step that checks against them says it checked against
+        nothing.
+        """,
+      appliesTo = ["O-28"],
+      rationale = """
+        a scenario can be complete, testable, and traced to its purpose (O-19) and still take
+        the product somewhere it was never meant to go. Each requirement is judged on its own, and
+        nothing in the chain from ticket to scenario to code asks whether the product as a whole is
+        still the product. Products drift by accumulation, one reasonable requirement at a time, and
+        the drift is invisible until it is expensive to reverse. Agents make this worse: asked for a
+        feature, they build it well, and they cannot know it contradicts what the product is for unless
+        that is written where they read. A short written set with ids gives every step something to
+        check against (T-07) and turns "should we build this at all" into a question with a reference
+        rather than a debate from memory. The framework holds itself to the same rule: its tenets are
+        aa-sdlc's doctrines.
+        """,
+      alternatives = ["a vision statement written once and never read again; product principles held in a\nfounder's head; values with no ids that nothing can cite; doctrines per initiative or per team,\nwhich reintroduce the conflicts they exist to settle; editing a doctrine to fit the requirement\nthat conflicts with it; so many doctrines, or such detailed ones, that they become a second\nrequirements document."],
+      reviewQuestion = """
+        nothing foreseeable. A product too small to need more than a mission
+        and a non-goal still has those, and they are its doctrines.
+        """
+    },
+    "O-10" = {
+      requirement = """
+        no unit of work carries a size or an effort estimate that is not backed by
+        written thought about how it will be built: which parts change, what is unknown, what could go
+        wrong. The depth matches the stakes. A sentence is enough for a small change; a large or risky
+        one warrants a full implementation plan. Whatever the depth, the reasoning is on the ticket and
+        the size cites it. The framework does not say when this thinking happens or who does it
+        (T-03, T-13); it says that a number without it is a guess, given as a labelled range if it must
+        be given at all, and never recorded as the size or used to commit an iteration.
+        """,
+      appliesTo = ["O-10"],
+      rationale = """
+        an estimate made from a title or a description measures how the work sounds, not what
+        it involves. You cannot size what you have not thought about building, and the act of writing
+        down even a few lines of how surfaces the unknowns that make the difference between a small
+        ticket and a large one. Agents make this worse, not better: shown a title, they produce a
+        confident number instantly. Grounding every size in recorded reasoning makes it traceable to
+        evidence (T-07), lets iteration capacity be computed from real completions (G-02), and gives
+        the eventual implementation plan something to check the size against.
+        """,
+      alternatives = ["sizing a story from its title and description; relative sizing against \"similar\"\ntickets whose own sizes had no reasoning behind them; committing an epic to a date before\nanyone has thought about how its stories will be built; recording an ungrounded number \"to be\nrefined later\"; demanding a full implementation plan for every ticket before it may be sized."],
+      reviewQuestion = """
+        evidence that ungrounded estimates match grounded ones in accuracy
+        over a sustained period. Rough, labelled ranges for early prioritisation remain acceptable
+        precisely because they are not recorded as sizes.
+        """
+    },
+    "O-13" = {
+      requirement = """
+        refinement has a shelf life. A ticket records the repository revision its
+        scenarios and its plan were checked against, and no work starts on it until someone has
+        compared that revision with the repository as it is now: what changed in the feature files
+        the ticket links, and in the code the plan names, and whether the requirement and the plan
+        still hold. The result is recorded on the ticket. A conflict goes back to refinement as a
+        question; it is never absorbed silently, and work never starts on it without saying so. The
+        framework does not gate on this (T-03); the step that picks the ticket up performs the check
+        as its first act, the way it reads the ticket first (G-22).
+        """,
+      appliesTo = ["O-13"],
+      rationale = """
+        a ticket is refined against the repository of that day. Between then and the day it is
+        picked up, other tickets merge, feature files change, and the code the plan named may no
+        longer exist. The scenarios and the plan on the ticket do not know this; they read exactly as
+        they did. An agent or a person who starts from them builds against a repository that is gone,
+        and discovers it either mid-change or in review. Agents are especially exposed: they take the
+        plan on the ticket as true and execute it faithfully. Recording the revision makes the check
+        mechanical and cheap; a diff between two points, filtered to what the ticket touches. It is
+        T-12 applied over time: a change that reaches the ticket only by the repository moving is
+        surfaced as a conflict, not silently absorbed.
+        """,
+      alternatives = ["treating \"ready\" as a permanent state; starting from the plan without reading the\nrepository it was written against; discovering drift in code review; re-refining every ticket\nbefore every iteration regardless of whether anything it touches changed."],
+      reviewQuestion = """
+        nothing foreseeable. A repository where nothing merges between
+        refinement and start passes the check trivially and pays nothing for it.
+        """
+    },
+    "O-26" = {
+      requirement = """
+        the five kinds are epic, story, task, bug and spike. The seven states are New,
+        Refined, Planned, In progress, In review, Accepted and Done, mapped to the ticket system's
+        names. States follow evidence: linked scenarios/revision make work Refined, a confirmed brief
+        makes it Planned, implementation starts In progress, and a verified reviewable candidate makes
+        it In review. The candidate links a merge request or, when remote review is outside scope,
+        an authorized local review record. Stakeholder confirmation makes it Accepted; release makes
+        it Done. Record author verification, independent review, local integration and release
+        separately. Ready-for-review coding is not left In progress merely while a reviewer waits.
+        """,
+      appliesTo = ["O-26"],
+      rationale = """
+        the state should identify the next work and its evidence rather than the location of
+        a remote artifact. A local reviewable candidate can be real progress without establishing
+        independent acceptance, merged completion or release.
+        """,
+      alternatives = ["moving states without evidence, invented per-team meanings, treating a local\ncandidate as merged or released, and interpreting a status-name mapping as action authority."],
+      reviewQuestion = """
+        a real distinction the seven states cannot express would be added
+        here with explicit evidence semantics and mapping.
+        """
+    },
+    "O-14" = {
+      requirement = """
+        every commit in a source code repository is written in the Conventional Commits
+        form: a type from the project's list, an optional scope, an imperative subject, a body that
+        says why, and footers that carry the ticket reference and any breaking change. The project
+        config names the allowed types and scopes; `aa init` writes the default set. One concern per
+        commit (G-39) is what makes the type honest: a commit that cannot name its type is two commits.
+        """,
+      appliesTo = ["O-14"],
+      rationale = """
+        the history becomes data. Release notes are generated by grouping commits by type and
+        ticket, the version bump is derived from the types since the last tag, and a breaking change is
+        declared at the commit that makes it rather than discovered by a consumer. An agent reading the
+        history can tell a fix from a refactor from a feature without reading every diff, and can write
+        a message the tooling will accept without being told the house style. The cost is a prefix.
+        """,
+      alternatives = ["free-text commit messages; per-team or per-repository formats; squashing a branch\ninto one message that hides the concerns it carried; a format checked only in the pipeline,\nwhere a bad message is found after the push (O-11); the format as documentation nobody reads\nrather than a convention the tooling reads."],
+      reviewQuestion = """
+        a machine-readable commit format with equal or wider support in
+        release, versioning, and changelog tooling. None is in sight.
+        """
+    },
+    "O-17" = {
+      requirement = """
+        each commit is one understandable change, one concern and one ticket, small
+        enough to review. Commit only under explicit user authorization, including standing permission
+        for local checkpoints within a named task until revoked or the task ends. Without it, stage
+        only task-owned changes and present the diff and message. Implementation alone grants no
+        commit permission. A local checkpoint records development progress, not stakeholder acceptance.
+        """,
+      appliesTo = ["O-17"],
+      rationale = """
+        small commits support review, bisect and rollback. Human control is expressed by the
+        approved boundary and permitted actions; repeatedly asking for the same permission adds a
+        handoff without adding a decision. Review and release retain their own evidence and authority.
+        """,
+      alternatives = ["committing without permission, absorbing another worker's files, treating local\ncommit permission as delegation or remote/release authority, unbounded permanent permission,\nagent identities or attribution trailers, and repeating authorization already granted."],
+      reviewQuestion = """
+        evidence that bounded authorization cannot preserve ownership and
+        reviewability; a project may always choose approval for each individual commit.
+        """
+    },
+    "O-19" = {
+      requirement = """
+        every change to the repository can be followed back to why it was made: the
+        commit names a ticket, the ticket links to the scenarios it satisfies or to the decision record
+        or page that explains it, and the scenario is tagged with the ticket. The chain runs in both
+        directions, so from a line of code you can reach the requirement and from a requirement you
+        can reach the code. A change that cannot name its purpose is either a ticket to create first or
+        work not to do. "Documented explanation" is the third kind of purpose, for work that no
+        scenario states and no ticket would naturally carry: a decision record (O-18) or a knowledge
+        base page (O-04) that says why.
+        """,
+      appliesTo = ["O-19"],
+      rationale = """
+        the framework already holds each link of this chain somewhere: the ticket in the
+        branch and commit (G-09), the ticket tag on the scenario (G-19), the links in both directions
+        (G-26), the feature to ticket to page relationship the tooling maintains (T-12), and every
+        commit since the last tag tracing to a ticket before a release (`prepare-release`). This
+        opinion says the chain is the point, not the links. Work that cannot say why it exists cannot
+        be reviewed against anything, cannot be released with notes that mean something, cannot be
+        reverted with confidence, and cannot be understood by the next person or agent to open the
+        file. Agents in particular will improve, tidy, and refactor whatever they touch unless the
+        question "what is this for" is asked of every hunk.
+        """,
+      alternatives = ["\"while I was in there\" changes with no ticket; tidy-up commits that reference\nnothing; tickets whose only content is a title; scenarios with no ticket tag; explanations that\nexist only in the merge request conversation; requiring a ticket for a one-line fix and then\nleaving the ticket empty, which satisfies the letter and none of the purpose."],
+      reviewQuestion = """
+        nothing foreseeable. The cost is a reference in a footer and a link
+        on a ticket, and the framework's tooling maintains most of it.
+        """
+    },
+    "O-22" = {
+      requirement = """
+        a dependency is added, updated, or removed only through the ecosystem's package
+        manager, using its commands, so that it resolves conflicts, surfaces warnings, updates the
+        transitive dependencies, and regenerates the lock file in one operation. A version in a
+        manifest or a lock file is never edited by hand. If the tool refuses a change, the refusal is
+        the finding: it goes on the ticket and is resolved, not bypassed by editing the file. The
+        manifest and lock file changes are committed together, as their own commit (G-39), and the
+        lock file is always committed (O-16).
+        """,
+      appliesTo = ["O-22"],
+      rationale = """
+        a manifest states what the project asked for; a lock file records what the resolver
+        concluded, for the whole transitive graph, under the constraints of every other dependency.
+        Editing one by hand breaks that relationship silently: the two files disagree, the transitive
+        graph is not re-resolved, conflicts and deprecation warnings that the tool would have raised
+        are never seen, and the next clean install produces a different tree from the one that was
+        tested. Agents do this readily, because editing a number in a file looks like the smallest
+        possible change; it is the largest one, made blind. The package manager exists precisely to
+        make this change correctly, and using it costs one command.
+        """,
+      alternatives = ["editing a version number in a manifest; editing or deleting a lock file to make a\nconflict go away; committing a manifest change without its lock file change; pinning a\ntransitive dependency by hand instead of letting the resolver do it; bypassing a tool refusal\nby any means."],
+      reviewQuestion = """
+        nothing foreseeable. An ecosystem with no package manager has no
+        dependencies in this sense, and the opinion does not apply to it.
+        """
+    },
+    "O-11" = {
+      requirement = """
+        every step the delivery pipeline performs can be reproduced exactly, on the
+        machine of whoever needs it, from the command line or a local tool, with the same script, the
+        same arguments, and the same inputs. The pipeline configuration calls scripts and commands that
+        live in the repository; it never holds logic of its own. A step that exists only in the
+        pipeline is a defect.
+        """,
+      appliesTo = ["O-11"],
+      rationale = """
+        when a pipeline step fails, whoever must fix it needs to run that step, see the same
+        failure, change something, and run it again. If the step lives only in the pipeline, the only
+        way to try a fix is to push and wait, and the only people who can look inside are those with
+        access to the pipeline system. That turns every pipeline failure into a queue and a dependency
+        on someone else, which the framework does not accept (T-13). Steps that run locally are also
+        steps an agent can run, observe, and quote (T-07), which is what makes "prove it before you
+        say it is done" possible for the delivery path and not just for the code.
+        """,
+      alternatives = ["logic written in pipeline configuration; steps that depend on state, secrets, or\ntools present only on the pipeline runner without a local equivalent; \"it only fails in the\npipeline\" accepted as a category of problem; debugging by pushing commits."],
+      reviewQuestion = """
+        nothing foreseeable. A step that genuinely cannot run locally (a
+        signing key held in hardware, a production-only gate) is recorded as such, with a local
+        stand-in that exercises everything up to the point of difference.
+        """
+    },
+    "O-12" = {
+      requirement = """
+        the end-to-end tier starts the system and its dependencies in containers, from
+        definitions committed to the repository, wherever the stack allows. The same definitions serve
+        the developer's machine and the pipeline, so the e2e tier is one command everywhere (O-06) and
+        the environment it runs in is part of the repository, not something that must be arranged.
+        """,
+      appliesTo = ["O-12"],
+      rationale = """
+        end-to-end tests are only as trustworthy as the environment they run in. A shared test
+        environment is owned by someone else, changed by someone else, and busy when you need it; a
+        test that passes there and fails locally, or the reverse, proves nothing. Containers make the
+        environment a build artifact: reproducible from a clean clone, disposable after the run, and
+        identical in the pipeline (O-11). They also make the happy-path end-to-end tests Development
+        owes for every scenario (O-08) something a developer can run before pushing rather than after.
+        """,
+      alternatives = ["a shared, long-lived test environment as the default target for the e2e tier;\nmocking every dependency in end-to-end tests, which makes them integration tests with a longer\nname; end-to-end tests that can only run in the pipeline; environments assembled by hand from a\nwiki page."],
+      reviewQuestion = """
+        a dependency that cannot be containerised or faithfully stood in for
+        is recorded as such and reached in a shared environment, and the tests that need it are marked.
+        That is the exception the stance already allows; a stack where it is the rule would be a reason
+        to revisit.
+        """
+    },
+    "O-24" = {
+      requirement = """
+        a release artifact is built once, from one commit, and given an immutable
+        identity tied to that commit: a digest, or a version the pipeline will never reuse. That same
+        artifact, under that same identity, is what every successive environment deploys, from the
+        first test environment to production. Nothing is rebuilt for a later environment.
+        Environment-specific configuration is supplied at deploy time from the committed templates
+        (O-16), never baked into the artifact. The release records the identity (O-14, G-34), and
+        validation in each environment confirms that what is running is that identity.
+        """,
+      appliesTo = ["O-24"],
+      rationale = """
+        the point of testing an artifact in one environment is to learn something about the
+        artifact that will run in the next. A rebuild breaks that inference: a different compiler
+        invocation, a dependency resolved a minute later, a flag set differently, and the thing in
+        production is not the thing that was tested, however reproducible the build claims to be. One
+        identity through the whole path is also what makes rollback exact (return to the previous
+        identity, not "rebuild the previous tag"), makes "what is running" a question with a checkable
+        answer (T-07), and lets the pipeline call the root `pack` script once (O-06, O-11) instead of
+        once per environment.
+        """,
+      alternatives = ["a build stage per environment; environment-specific builds that differ by flag,\ntarget, or embedded configuration; rebuilding \"the same tag\" for production; artifacts\nidentified by a mutable label such as `latest`; promoting by rebuilding from the same commit\nand hoping the result is identical."],
+      reviewQuestion = """
+        nothing foreseeable. A platform that forces a per-environment build
+        step is a platform to configure around, and the exception is a decision record (O-18).
+        """
+    },
+    "O-25" = {
+      requirement = """
+        configuration is split by what varies. Settings that differ between deployed
+        environments, such as connection strings, service endpoints, resource names, and credentials,
+        live in an environment file or the platform's equivalent: one per environment, with a
+        committed template that names every key and holds no secret value (O-16, G-38), supplied to
+        the artifact at deploy time (O-24). Settings that are the same in every environment, such as
+        timeouts, limits, retry counts, and feature behaviour, live in the application configuration,
+        committed once with the code. No key appears in both places. If a functional setting must
+        differ for one environment, that is a decision record (O-18) and a deliberate override, not a
+        second copy of the whole configuration.
+        """,
+      appliesTo = ["O-25"],
+      rationale = """
+        the two kinds of setting change for different reasons, by different people, at
+        different times. An endpoint changes when infrastructure changes; a timeout changes when the
+        code's behaviour is tuned. Mixing them in one file per environment means every functional
+        change must be made three or four times and is missed in one, environments drift apart in
+        behaviour nobody intended, and the diff between environments, which should be a short list of
+        endpoints and names, is buried in hundreds of identical lines. Keeping them apart makes the
+        environment file the whole answer to "what is different about production", makes the
+        functional configuration part of the tested artifact, and gives an agent one obvious place to
+        put each new setting.
+        """,
+      alternatives = ["one complete configuration file per environment, copied and edited; functional\nsettings in environment files; endpoints or credentials in the committed application\nconfiguration; overriding functional settings per environment without a record of why; a\nsingle flat settings store where the two kinds are told apart by naming convention alone."],
+      reviewQuestion = """
+        nothing foreseeable. The file format and the platform mechanism are
+        the project's choice (T-01); the separation is not.
+        """
+    },
+    "O-29" = {
+      requirement = """
+        the default is `per-branch`: full build, lint, provenance and every test tier
+        at branch finish. A project may select `testing.fullSuite.mode: checkpoint`, naming its
+        integration branch, mandatory per-merge gates and the events before which a full run is owed.
+        Every merge passes build, lint, smoke and changed-component suites, including suites pinning
+        changed public APIs, schemas and shared kernels; provenance still passes. Before each named
+        event the integration-branch candidate passes the full run. An optional positive merge-count
+        or elapsed-day backstop makes a full run due before another merge when either bound is reached
+        since the last successful full checkpoint; without one recorded, run a checkpoint first.
+        Failures are fixed forward, flaky tests get defect tickets, and retries never make acceptance
+        green. Evidence names what ran and what remains owed (G-59); release and installed/exposure
+        gates keep their existing full-suite, artifact, independent acceptance and authorization checks.
+        """,
+      appliesTo = ["O-29"],
+      rationale = """
+        long full suites can delay integration of small changes. A declared checkpoint policy
+        makes the deferred proof visible while retaining contract coverage at every merge and full
+        proof before the events the project relies on.
+        """,
+      alternatives = ["implicitly dropping full suites, calling a partial run full, optional mandatory\nmerge gates, checkpoint mode without events, retry-to-green, and treating a scoped merge as\nrelease or exposure acceptance."],
+      reviewQuestion = """
+        escaped defects or stale checkpoint evidence justify stricter merge
+        coverage, shorter backstops or a return to per-branch for that project.
+        """,
+      decisions = ["ADR22"]
+    },
+    "O-08" = {
+      requirement = """
+        Development supplies the tests proving each delivered scenario: behavior and
+        relevant negative cases, integration at changed boundaries, and happy-path end-to-end proof
+        for user-visible flows. The scenario-to-test mapping and tier rationale are recorded; identical
+        assertions are not automatically repeated at every tier. All promised acceptance cases and
+        required coverage remain due before acceptance. Testing starts from those scenarios and tests,
+        then applies broader strategies to find what the requirement did not say. Each gap becomes a
+        question on the ticket and a proposed scenario on its feature page.
+        """,
+      appliesTo = ["O-08"],
+      rationale = """
+        the implementer must know the behavior works, and independent examination must challenge
+        the assumptions. Early real collaborators expose mistaken boundaries and setup sooner than
+        expanding private tests first. Test volume does not establish runnable progress.
+        """,
+      alternatives = ["throwing untested code over the wall, postponing tests until after implementation,\ncalling a missing-type error behavioral proof, freezing every private helper before coding,\nand silently dropping promised cases under the name of proportionate testing."],
+      reviewQuestion = """
+        defects escaping justified tier selection would strengthen the
+        required proof for that class of boundary.
+        """
+    },
+    "O-18" = {
+      requirement = """
+        every significant decision, technical, product, or process, is recorded as a
+        decision record: one screen, numbered next in one sequence per repository, dated, stating the
+        context, the options considered, the decision, and its consequences. A record is immutable
+        once accepted. A change of mind is a new record that supersedes the old one and links back to
+        it; the old one is never edited. Records live in the knowledge repository (O-04) or the
+        documents folder (R-06), whichever the project config names, and every record is linked from
+        the ticket the decision arose on. The record is written when the decision is made, by whoever
+        makes it, and the `decide` step exists so that a decision made mid-implementation is captured
+        as readily as one made in an architecture session.
+        """,
+      appliesTo = ["O-18"],
+      rationale = """
+        the knowledge repository holds why (O-04), and a decision record is the smallest unit
+        of why that can be found, cited, and checked later. Numbering makes it citable; dating makes
+        it placeable; immutability makes it trustworthy, because a record that can be edited after the
+        fact tells you what someone now wishes had been decided. Recording the rejected options is
+        what lets the next person, or the next agent, avoid re-litigating them, and it is what makes
+        "we considered that" a fact rather than a memory. Extending the form to product and process
+        decisions gives a reprioritisation, a scope cut, or a retrospective action the same standing
+        as a technology choice, which is what they deserve.
+        """,
+      alternatives = ["decisions recorded only in ticket comments or chat; a single living architecture\ndocument edited in place as decisions change; decision records for architecture only, with\nproduct and process decisions left to memory; records long enough that nobody reads them;\nediting a record to match what was eventually done."],
+      reviewQuestion = """
+        nothing foreseeable. The form is old, small, and has no serious
+        competitor for the job.
+        """
+    },
+    "O-21" = {
+      requirement = """
+        every project follows consistent coding conventions, and those conventions live
+        in the repository as tool configuration, not in a document or a reviewer's head. A formatter
+        settles layout and runs on changed files before a change is presented (G-01). A static analyser
+        settles everything else a convention covers, from naming and ordering to documentation and the
+        patterns that read fine and are wrong, and its rule set is the project's conventions written
+        down. The rule set starts from a published baseline for the language, framework version, and
+        kind of application, and every departure from that baseline is recorded (G-50). The root build
+        runs the analyser, the pipeline calls the same script (O-11), and a finding is fixed or
+        suppressed with a reason beside it (G-06), never ignored. A formatter (R-09) and a static
+        analyser with a committed rule set (R-12) are both required; where a language has no known
+        analyser, the project says so once in its development environment configuration and health
+        reports it as not applicable rather than blocking (T-10). Style is never argued in review.
+        """,
+      appliesTo = ["O-21"],
+      rationale = """
+        conventions that live in a document are followed by the people who read it and
+        forgotten by everyone else, including every agent that arrives later. Conventions that live in
+        tool configuration are followed by everyone, cost nothing to apply, and free review for what
+        matters: correctness, security, and the requirement. Agents in particular produce plausible but
+        inconsistent style, and left unchecked will reformat what they touch; a formatter on changed
+        files makes both problems disappear. A linter catches the class of mistake that reads fine and
+        is wrong, before a person has to. Enforcement where the target allows (T-09) makes the rule
+        the same for humans and agents.
+        """,
+      alternatives = ["style guides as prose; style comments in code review; formatting the whole\nrepository as a side effect of a change (G-01); a linter that runs only in the pipeline, where\nits findings arrive after the push (O-11); suppressing findings without a reason; blocking a\nproject because its language has no linter."],
+      reviewQuestion = """
+        nothing foreseeable. The formatter, the analyser, and the baseline rule
+        set for a given language are the project's or a tech-stack plugin's choice (T-01); the opinion is
+        that they are configured, committed, and run.
+        """
+    },
+    "O-23" = {
+      requirement = """
+        every test produces the same result alone or with others: time and randomness
+        are controlled, state is owned and cleaned up, and external dependencies use containers,
+        fakes or recorded responses. An intermittent failure is unresolved evidence. Retain its
+        output, track the affected claim and name a distinguishing experiment. Quarantine requires
+        explicit authorization and a defect ticket; it never makes affected acceptance green.
+        Independent work may continue, but a narrower green run does not erase a failure.
+        """,
+      appliesTo = ["O-23"],
+      rationale = """
+        rerunning until green destroys the meaning of evidence. Automatically removing a
+        failing test can hide a product defect just as readily as a test defect. Experiments must
+        distinguish setup failure, reproduced product failure and unexplained observation.
+        """,
+      alternatives = ["retry-on-failure settings, order dependence, unowned state, sleeps as\nsynchronization, untracked quarantine, suppressing failures and treating quarantine as\nacceptance. Unit and integration tests do not make uncontrolled external service calls."],
+      reviewQuestion = """
+        tests exploring genuine nondeterminism record their seed or run and
+        live where the strategy puts them, apart from deterministic acceptance tiers.
+        """
+    }
+  },
+  guidance = {},
+  guidanceSets = {
+    opinions = ["O-01", "O-02", "O-03", "O-04", "O-05", "O-06", "O-07", "O-08", "O-09", "O-10", "O-11", "O-12", "O-13", "O-14", "O-15", "O-16", "O-17", "O-18", "O-19", "O-20", "O-21", "O-22", "O-23", "O-24", "O-25", "O-26", "O-27", "O-28", "O-29"]
+  }
+}

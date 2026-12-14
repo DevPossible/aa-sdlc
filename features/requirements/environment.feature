@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/requirements/environment. Do not edit: change the page, then pull it.
-# Checksum: sha256:e33d5345e2831e176990b0a3b134c073d6f054e25863369d4b687e5cef4ff5ec
 @requirements @health @environment @F-064
 Feature: Environment requirements
   What the agent must be able to reach. These are probed by /aa-fw-health and can only be

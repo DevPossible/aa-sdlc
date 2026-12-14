@@ -1,0 +1,160 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-014",
+    title = "/aa-dev-review reviews a merge request against its purpose",
+    path = "development/review.feature",
+    tags = ["@agent","@development","@O-19","@O-20","@O-23","@T-07"],
+    description = "Review a merge request against its ticket, scenarios, plan, and the project's conventions,\nrun it yourself, and record findings where the author will see them.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an identified candidate for a ticket with scenarios and a plan"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-014-01",
+      title = "Purpose before diff, and the branch is run",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/review.md#F-014-01",
+      steps = [
+        "When \"/aa-dev-review\" starts",
+        "Then it reads the ticket, scenarios, and plan before the diff",
+        "And it executes the independent candidate gate or validates a still-current independently executed run for the same scope",
+        "And it retains actual output, executor identity and independence rather than trusting author-only results"
+      ]
+    },
+    {
+      id = "F-014-02",
+      title = "A hunk that serves no scenario is a finding",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/review.md#F-014-02",
+      steps = [
+        "Given the diff contains a change unrelated to the ticket's scenarios or a stated reason",
+        "When \"/aa-dev-review\" reviews it",
+        "Then a finding names the hunk and asks what it is for"
+      ]
+    },
+    {
+      id = "F-014-03",
+      title = "Speculative structure is a finding",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/review.md#F-014-03",
+      steps = [
+        "Given the diff introduces an interface with a single implementation and no scenario needing another",
+        "When \"/aa-dev-review\" reviews it",
+        "Then a finding names the interface and cites the simplest-design opinion"
+      ]
+    },
+    {
+      id = "F-014-04",
+      title = "A non-deterministic test is blocking",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/review.md#F-014-04",
+      steps = [
+        "Given the diff adds a test that sleeps or calls a live service",
+        "When \"/aa-dev-review\" reviews it",
+        "Then a blocking finding names the test and the source of variance"
+      ]
+    },
+    {
+      id = "F-014-05",
+      title = "Style is never a review comment",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/review.md#F-014-05",
+      steps = [
+        "Given the only issue is one the formatter would fix",
+        "When \"/aa-dev-review\" reviews it",
+        "Then no style comment is made",
+        "And the finding, if any, is that the tools did not run"
+      ]
+    },
+    {
+      id = "F-014-06",
+      title = "Findings are recorded where the author sees them",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/review.md#F-014-06",
+      steps = [
+        "When \"/aa-dev-review\" finishes",
+        "Then each finding is on the authorized merge request or local review record with file, line, reason, and blocking or not",
+        "And a summary is on the ticket",
+        "And the review says what it did not check"
+      ]
+    },
+    {
+      id = "F-014-07",
+      title = "Approval means the tests were seen to pass",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/review.md#F-014-07",
+      steps = [
+        "When \"/aa-dev-review\" approves",
+        "Then every required scenario has passing proof in an independently executed run the reviewer observed or validated for the same scope"
+      ]
+    },
+    {
+      id = "F-014-08",
+      title = "The review goes to a separate mind where one is available",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/review.md#F-014-08",
+      steps = [
+        "Given the harness can run a separate reviewer and delegation is explicitly authorized",
+        "When \"/aa-dev-review\" runs",
+        "Then it hands the candidate, brief and evidence to the separate reviewer",
+        "And it records the reviewer's findings on the authorized review surface",
+        "And without an authorized reviewer it labels its own review as self-review and does not substitute it for required independent acceptance"
+      ]
+    },
+    {
+      id = "F-014-09",
+      title = "A feature file not pulled from its page is blocking",
+      status = "Approved",
+      tags = ["@G-56","@R-46"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/review.md#F-014-09",
+      steps = [
+        "Given the branch has a feature file with no provenance header, a checksum that does not match, or no page that generates it",
+        "When \"/aa-dev-review\" runs the feature-file check",
+        "Then a blocking finding names the feature file",
+        "And it says to change the page and pull it, never to edit the file"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-19-F-014-01", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-014#scenario/F-014-01" },
+    { id = "O-20-F-014-01", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-014#scenario/F-014-01" },
+    { id = "O-23-F-014-01", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-014#scenario/F-014-01" },
+    { id = "O-19-F-014-02", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-014#scenario/F-014-02" },
+    { id = "O-20-F-014-02", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-014#scenario/F-014-02" },
+    { id = "O-23-F-014-02", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-014#scenario/F-014-02" },
+    { id = "O-19-F-014-03", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-014#scenario/F-014-03" },
+    { id = "O-20-F-014-03", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-014#scenario/F-014-03" },
+    { id = "O-23-F-014-03", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-014#scenario/F-014-03" },
+    { id = "O-19-F-014-04", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-014#scenario/F-014-04" },
+    { id = "O-20-F-014-04", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-014#scenario/F-014-04" },
+    { id = "O-23-F-014-04", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-014#scenario/F-014-04" },
+    { id = "O-19-F-014-05", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-014#scenario/F-014-05" },
+    { id = "O-20-F-014-05", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-014#scenario/F-014-05" },
+    { id = "O-23-F-014-05", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-014#scenario/F-014-05" },
+    { id = "O-19-F-014-06", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-014#scenario/F-014-06" },
+    { id = "O-20-F-014-06", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-014#scenario/F-014-06" },
+    { id = "O-23-F-014-06", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-014#scenario/F-014-06" },
+    { id = "O-19-F-014-07", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-014#scenario/F-014-07" },
+    { id = "O-20-F-014-07", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-014#scenario/F-014-07" },
+    { id = "O-23-F-014-07", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-014#scenario/F-014-07" },
+    { id = "O-19-F-014-08", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-014#scenario/F-014-08" },
+    { id = "O-20-F-014-08", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-014#scenario/F-014-08" },
+    { id = "O-23-F-014-08", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-014#scenario/F-014-08" },
+    { id = "O-19-F-014-09", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-014#scenario/F-014-09" },
+    { id = "O-20-F-014-09", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-014#scenario/F-014-09" },
+    { id = "O-23-F-014-09", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-014#scenario/F-014-09" }
+  ]
+}

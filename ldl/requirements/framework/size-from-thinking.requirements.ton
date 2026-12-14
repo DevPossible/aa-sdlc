@@ -1,0 +1,111 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-040",
+    title = "A size is grounded in implementation thinking",
+    path = "framework/size-from-thinking.feature",
+    tags = ["@framework","@agent","@O-10","@T-07"],
+    description = "No unit of work carries a size or an effort estimate that is not backed by written thought\nabout how it will be built: what changes, what is unknown, what could go wrong. The depth\nmatches the stakes. The framework does not say when the thinking happens or who does it;\nit says a number without it is a guess, labelled as one and never recorded as the size.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket whose scenarios are linked and whose questions are answered",
+      "And the ticket has no size"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-040-01",
+      title = "A ticket is sized from written implementation thinking",
+      status = "Approved",
+      tags = ["@G-28"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/size-from-thinking.md#F-040-01",
+      steps = [
+        "When \"/aa-rf-refine-ticket\" sizes the ticket",
+        "Then the ticket first records what changes, what is unknown, and what could go wrong",
+        "And the size is recorded on the ticket after that reasoning",
+        "And the size cites the reasoning as its basis"
+      ]
+    },
+    {
+      id = "F-040-02",
+      title = "The depth of thinking matches the stakes",
+      status = "Approved",
+      tags = ["@G-28"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/size-from-thinking.md#F-040-02",
+      steps = [
+        "Given one ticket changes a label and another changes a payment flow",
+        "When each is sized",
+        "Then the label ticket's reasoning is a sentence naming the file that changes",
+        "And the payment ticket's reasoning is a full implementation plan",
+        "And both sizes cite their reasoning"
+      ]
+    },
+    {
+      id = "F-040-03",
+      title = "A number asked for before any thinking is a labelled guess",
+      status = "Approved",
+      tags = ["@G-28"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/size-from-thinking.md#F-040-03",
+      steps = [
+        "Given the ticket has no written thought about how it will be built",
+        "When a size or estimate is requested for it",
+        "Then the answer is a range labelled as a guess",
+        "And no size is recorded on the ticket",
+        "And the ticket is not reported as ready"
+      ]
+    },
+    {
+      id = "F-040-04",
+      title = "An iteration is not committed on a guess",
+      status = "Approved",
+      tags = ["@G-28"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/size-from-thinking.md#F-040-04",
+      steps = [
+        "Given a ticket carries a size with no reasoning behind it",
+        "When \"/aa-pm-plan-iteration\" considers it",
+        "Then the ticket is reported as not ready",
+        "And it is not committed to the iteration",
+        "And the reason names the missing reasoning"
+      ]
+    },
+    {
+      id = "F-040-05",
+      title = "The implementation plan checks the size",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/size-from-thinking.md#F-040-05",
+      steps = [
+        "Given a sized ticket whose reasoning was a short sketch",
+        "When \"/aa-ip-plan-implementation\" produces a plan that reveals more than the sketch saw",
+        "Then the size on the ticket is revised",
+        "And the revision says what the plan found that the sketch did not"
+      ]
+    },
+    {
+      id = "F-040-06",
+      title = "Health reports sizes with nothing behind them",
+      status = "Approved",
+      tags = ["@R-23"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/size-from-thinking.md#F-040-06",
+      steps = [
+        "Given sized tickets in the configured project have no implementation thinking recorded",
+        "When \"/aa-fw-health\" runs",
+        "Then R-23 is reported as unmet with those tickets listed"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-10-F-040-01", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-040#scenario/F-040-01" },
+    { id = "O-10-F-040-02", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-040#scenario/F-040-02" },
+    { id = "O-10-F-040-03", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-040#scenario/F-040-03" },
+    { id = "O-10-F-040-04", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-040#scenario/F-040-04" },
+    { id = "O-10-F-040-05", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-040#scenario/F-040-05" },
+    { id = "O-10-F-040-06", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-040#scenario/F-040-06" }
+  ]
+}

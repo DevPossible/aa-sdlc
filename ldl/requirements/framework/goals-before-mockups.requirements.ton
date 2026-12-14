@@ -1,0 +1,134 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-028",
+    title = "A requirement starts with written goals; the mock-up comes after",
+    path = "framework/goals-before-mockups.feature",
+    tags = ["@framework","@agent","@O-15","@O-01","@T-12"],
+    description = "No requirement begins as a screenshot or a mock-up. It begins as written goals, the outcome\nand then the scenarios, refined until they are unambiguous and testable. The mock-up is\ngenerated from the scenarios and names the ones it renders. A picture that arrives first is\nevidence for discovery, not a requirement.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an anchor epic with a measurable outcome"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-028-01",
+      title = "The normal order, goals then scenarios then mock-up",
+      status = "Approved",
+      tags = ["@G-35"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/goals-before-mockups.md#F-028-01",
+      steps = [
+        "When \"/aa-ba-discover\" and \"/aa-ba-refine-requirements\" produce confirmed scenarios",
+        "And \"/aa-ux-prototype\" runs for the ticket",
+        "Then every mock-up is produced from the confirmed scenarios",
+        "And every mock-up names the scenarios it renders",
+        "And no scenario cites a mock-up as its source"
+      ]
+    },
+    {
+      id = "F-028-02",
+      title = "A screenshot arrives as the whole requirement",
+      status = "Approved",
+      tags = ["@G-35"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/goals-before-mockups.md#F-028-02",
+      steps = [
+        "Given a stakeholder provides a screenshot and the words \"build this\"",
+        "When \"/aa-ba-discover\" runs",
+        "Then the screenshot is treated as evidence of what the stakeholder wants",
+        "And the goals and scenarios it implies are written as draft scenarios",
+        "And what the screenshot does not show is recorded as questions on the ticket",
+        "And no scenario is written that cites the screenshot as its source"
+      ]
+    },
+    {
+      id = "F-028-03",
+      title = "The mock-up is regenerated once the goals are confirmed",
+      status = "Approved",
+      tags = ["@G-35"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/goals-before-mockups.md#F-028-03",
+      steps = [
+        "Given draft scenarios written from a screenshot have been refined and confirmed",
+        "When \"/aa-ux-prototype\" runs",
+        "Then a new mock-up is produced from the confirmed scenarios",
+        "And it names the scenarios it renders",
+        "And where it differs from the original screenshot, the difference is explained on the ticket"
+      ]
+    },
+    {
+      id = "F-028-04",
+      title = "A mock-up shows behaviour no scenario states",
+      status = "Approved",
+      tags = ["@G-36"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/goals-before-mockups.md#F-028-04",
+      steps = [
+        "Given a mock-up shows a control whose behaviour no scenario describes",
+        "When \"/aa-ux-prototype\" or \"/aa-ux-review-ux\" notices it",
+        "Then a question is added to the ticket",
+        "And the scenario is changed first if the behaviour is wanted",
+        "And the mock-up is changed after the scenario"
+      ]
+    },
+    {
+      id = "F-028-05",
+      title = "The unhappy path is in the goals before it is in the picture",
+      status = "Approved",
+      tags = ["@G-36"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/goals-before-mockups.md#F-028-05",
+      steps = [
+        "Given confirmed scenarios include an error case",
+        "When \"/aa-ux-prototype\" runs",
+        "Then the mock-up shows the error state the scenario describes",
+        "And it is not left to be invented at implementation time"
+      ]
+    },
+    {
+      id = "F-028-06",
+      title = "The step still runs when handed a picture",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/goals-before-mockups.md#F-028-06",
+      steps = [
+        "Given the only input available is a screenshot",
+        "When \"/aa-ba-discover\" runs",
+        "Then it does not refuse",
+        "And it says it is treating the picture as evidence and why"
+      ]
+    },
+    {
+      id = "F-028-07",
+      title = "Health reports mock-ups with no scenarios behind them",
+      status = "Approved",
+      tags = ["@R-29"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/goals-before-mockups.md#F-028-07",
+      steps = [
+        "Given mock-ups linked from tickets name no scenarios",
+        "When \"/aa-fw-health\" runs",
+        "Then R-29 is reported as unmet with the mock-ups listed"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-15-F-028-01", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-028#scenario/F-028-01" },
+    { id = "O-01-F-028-01", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-028#scenario/F-028-01" },
+    { id = "O-15-F-028-02", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-028#scenario/F-028-02" },
+    { id = "O-01-F-028-02", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-028#scenario/F-028-02" },
+    { id = "O-15-F-028-03", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-028#scenario/F-028-03" },
+    { id = "O-01-F-028-03", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-028#scenario/F-028-03" },
+    { id = "O-15-F-028-04", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-028#scenario/F-028-04" },
+    { id = "O-01-F-028-04", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-028#scenario/F-028-04" },
+    { id = "O-15-F-028-05", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-028#scenario/F-028-05" },
+    { id = "O-01-F-028-05", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-028#scenario/F-028-05" },
+    { id = "O-15-F-028-06", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-028#scenario/F-028-06" },
+    { id = "O-01-F-028-06", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-028#scenario/F-028-06" },
+    { id = "O-15-F-028-07", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-028#scenario/F-028-07" },
+    { id = "O-01-F-028-07", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-028#scenario/F-028-07" }
+  ]
+}

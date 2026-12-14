@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/development/fix-bug. Do not edit: change the page, then pull it.
-# Checksum: sha256:a1e5ca80c3bfbb16d815ddfc8998431541e53567ef938df04e4ddb4020ba7b24
 @agent @development @O-23 @T-12 @F-011
 Feature: /aa-dev-fix-bug reproduces a defect before fixing its cause
   Reproduce a reported defect with a failing test, find the cause, fix the cause, and prove it

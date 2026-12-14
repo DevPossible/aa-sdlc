@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/knowledge-base-structure. Do not edit: change the page, then pull it.
-# Checksum: sha256:1c3d6b416eda0aac3404129a48b03761af8b1947f0d76c2aaa838746d50b6c01
 @framework @agent @O-27 @T-12 @T-14 @F-084
 Feature: The knowledge base has one structure
   Every project's knowledge base has six top-level sections under the project's own root:

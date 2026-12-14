@@ -1,0 +1,86 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-085",
+    title = "Tickets follow one hierarchy and one life cycle",
+    path = "framework/ticket-life-cycle.feature",
+    tags = ["@framework","@agent","@O-26","@T-01"],
+    description = "Every ticket is an epic, a story, a task, a bug, or a spike, and moves through New, Refined,\nPlanned, In progress, In review, Accepted, and Done. A ticket moves only in the step that\nproduces the evidence for the new state, and the project config maps each kind and state to the\nticket system's own names.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And the project config maps the ticket kinds and states to the ticket system"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-085-01",
+      title = "A step moves the ticket and writes the evidence",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/ticket-life-cycle.md#F-085-01",
+      steps = [
+        "Given a New story",
+        "When \"/aa-rf-refine-ticket\" completes on it",
+        "Then the story is in the state the config maps Refined to",
+        "And the ticket records the scenarios linked and the repository revision checked against"
+      ]
+    },
+    {
+      id = "F-085-02",
+      title = "No step, no move",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/ticket-life-cycle.md#F-085-02",
+      steps = [
+        "Given a Refined story with no confirmed plan",
+        "When work is started on it without \"/aa-ip-plan-implementation\"",
+        "Then the step says the ticket is not Planned and names the step that plans it",
+        "And it does not move the ticket to Planned itself"
+      ]
+    },
+    {
+      id = "F-085-03",
+      title = "States follow their producing evidence",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/ticket-life-cycle.md#F-085-03",
+      steps = [
+        "When \"<step>\" completes on a ticket",
+        "Then the ticket is in the state the config maps <state> to"
+      ],
+      examples = [{ columns = ["step","state"], rows = [["/aa-rf-refine-ticket","Refined"],["/aa-ip-plan-implementation","Planned"],["/aa-dev-implement","In review"],["/aa-dev-finish-branch","In review"],["/aa-ba-uat","Accepted"],["/aa-rel-release","Done"]] }]
+    },
+    {
+      id = "F-085-04",
+      title = "Tickets are created as one of the five kinds",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/ticket-life-cycle.md#F-085-04",
+      steps = [
+        "When \"/aa-rf-plan-work\" breaks an epic into work",
+        "Then each piece is created as a story, in the ticket system's name for a story",
+        "And each story is linked to the epic as its parent"
+      ]
+    },
+    {
+      id = "F-085-05",
+      title = "The ticket system keeps its own words",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/ticket-life-cycle.md#F-085-05",
+      steps = [
+        "Given the ticket system calls the Refined state \"Ready for dev\"",
+        "When a step moves a ticket to Refined",
+        "Then the ticket moves to \"Ready for dev\""
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-26-F-085-01", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-085#scenario/F-085-01" },
+    { id = "O-26-F-085-02", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-085#scenario/F-085-02" },
+    { id = "O-26-F-085-03", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-085#scenario/F-085-03" },
+    { id = "O-26-F-085-04", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-085#scenario/F-085-04" },
+    { id = "O-26-F-085-05", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-085#scenario/F-085-05" }
+  ]
+}

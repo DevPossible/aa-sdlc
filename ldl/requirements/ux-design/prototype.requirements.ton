@@ -1,0 +1,142 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-081",
+    title = "/aa-ux-prototype makes the requirement visible before it is built",
+    path = "ux-design/prototype.feature",
+    tags = ["@agent","@ux-design","@O-15"],
+    description = "Produce a mockup for every scenario with a user interface, made from the confirmed scenarios\nand naming the ones it renders, an interactive prototype where the interaction matters, and\nfeed what stakeholders say back through the feature file.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket with confirmed scenarios that describe a user interface"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-081-01",
+      title = "No mock-up without confirmed scenarios",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/prototype.md#F-081-01",
+      steps = [
+        "Given a request for a mock-up with no confirmed scenarios behind it",
+        "When \"/aa-ux-prototype\" starts",
+        "Then it writes or requests the scenarios first",
+        "And no mock-up is produced until they are confirmed"
+      ]
+    },
+    {
+      id = "F-081-02",
+      title = "A screenshot that arrives first is evidence",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/prototype.md#F-081-02",
+      steps = [
+        "Given the request arrived as a screenshot",
+        "When \"/aa-ux-prototype\" starts",
+        "Then it writes the goals and scenarios the screenshot implies",
+        "And what the screenshot does not show is logged as questions on the ticket",
+        "And the mock-up is made from the confirmed scenarios, not from the screenshot"
+      ]
+    },
+    {
+      id = "F-081-03",
+      title = "Every scenario with a user interface has a mockup that names it",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/prototype.md#F-081-03",
+      steps = [
+        "When \"/aa-ux-prototype\" produces the mockups",
+        "Then every scenario with a user interface has at least one mockup showing its When and Then",
+        "And every mockup names the scenarios it renders"
+      ]
+    },
+    {
+      id = "F-081-04",
+      title = "The unhappy path is shown",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/prototype.md#F-081-04",
+      steps = [
+        "Given a scenario has an error state",
+        "When \"/aa-ux-prototype\" produces the mockups",
+        "Then the error state has its own mockup",
+        "And it is not left to be invented at implementation time"
+      ]
+    },
+    {
+      id = "F-081-05",
+      title = "Variations are labelled with the question they answer",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/prototype.md#F-081-05",
+      steps = [
+        "Given two designs answer the same open question",
+        "When \"/aa-ux-prototype\" presents them",
+        "Then each variation is labelled with the question it answers"
+      ]
+    },
+    {
+      id = "F-081-06",
+      title = "Behaviour without a scenario is a question",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/prototype.md#F-081-06",
+      steps = [
+        "Given a mockup shows behaviour no scenario states",
+        "When \"/aa-ux-prototype\" checks the mockups against the scenarios",
+        "Then the behaviour is recorded as a question on the ticket",
+        "And it is not treated as a requirement"
+      ]
+    },
+    {
+      id = "F-081-07",
+      title = "Feedback changes the scenario first",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/prototype.md#F-081-07",
+      steps = [
+        "Given a stakeholder's reaction to the prototype changes what the user needs",
+        "When \"/aa-ux-prototype\" feeds the change back",
+        "Then the scenario in the feature file is changed first",
+        "And the prototype is changed to match it afterwards"
+      ]
+    },
+    {
+      id = "F-081-08",
+      title = "The prototype covers the primary flow end to end",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/prototype.md#F-081-08",
+      steps = [
+        "When \"/aa-ux-prototype\" builds the interactive prototype",
+        "Then a stakeholder can complete the scenario's When without help"
+      ]
+    },
+    {
+      id = "F-081-09",
+      title = "Artifacts are linked, staged, and presented, committed only with authorization",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/prototype.md#F-081-09",
+      steps = [
+        "When \"/aa-ux-prototype\" finishes",
+        "Then every mockup and the prototype are linked from the ticket and the page",
+        "And it asks before sending anything to an audience outside the project",
+        "And files added to the repository are staged with a Conventional Commit message and not committed unless the user asked"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-15-F-081-01", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-081#scenario/F-081-01" },
+    { id = "O-15-F-081-02", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-081#scenario/F-081-02" },
+    { id = "O-15-F-081-03", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-081#scenario/F-081-03" },
+    { id = "O-15-F-081-04", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-081#scenario/F-081-04" },
+    { id = "O-15-F-081-05", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-081#scenario/F-081-05" },
+    { id = "O-15-F-081-06", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-081#scenario/F-081-06" },
+    { id = "O-15-F-081-07", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-081#scenario/F-081-07" },
+    { id = "O-15-F-081-08", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-081#scenario/F-081-08" },
+    { id = "O-15-F-081-09", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-081#scenario/F-081-09" }
+  ]
+}

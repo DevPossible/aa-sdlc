@@ -1,0 +1,140 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-082",
+    title = "/aa-ux-review-ux uses the built software the way a user would",
+    path = "ux-design/review-ux.feature",
+    tags = ["@agent","@ux-design","@O-15"],
+    description = "Follow each scenario literally against the running feature, then wander as a user would,\nrecord every finding with what was expected, what happened, and its severity, and route each\nfinding to Development as a defect or to Business Analysis as a requirement change.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket whose feature is running, with scenarios and a prototype"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-082-01",
+      title = "The scenarios are checked against the prototype before reviewing",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/review-ux.md#F-082-01",
+      steps = [
+        "Given a scenario changed after the prototype was made",
+        "When \"/aa-ux-review-ux\" starts",
+        "Then it notes the changed scenario on the ticket",
+        "And a difference between the prototype and the scenario is not recorded as a finding"
+      ]
+    },
+    {
+      id = "F-082-02",
+      title = "The literal pass comes first",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/review-ux.md#F-082-02",
+      steps = [
+        "When \"/aa-ux-review-ux\" reviews a scenario",
+        "Then it does exactly the Given, When, Then as written",
+        "And it compares what happened with the Then and with the mockup that names the scenario",
+        "And every difference is recorded as a finding"
+      ]
+    },
+    {
+      id = "F-082-03",
+      title = "The wander comes second",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/review-ux.md#F-082-03",
+      steps = [
+        "When \"/aa-ux-review-ux\" has completed the literal pass",
+        "Then it uses the feature the way a user would, including the wrong order and an empty state",
+        "And every surprise is recorded as a finding whether or not a scenario covers it"
+      ]
+    },
+    {
+      id = "F-082-04",
+      title = "Every finding has the same shape",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/review-ux.md#F-082-04",
+      steps = [
+        "When \"/aa-ux-review-ux\" records a finding",
+        "Then the finding names the scenario or flow, what was expected, what happened, and the severity"
+      ]
+    },
+    {
+      id = "F-082-05",
+      title = "A defect goes to Development",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/review-ux.md#F-082-05",
+      steps = [
+        "Given the software does not do what a scenario says",
+        "When \"/aa-ux-review-ux\" classifies the finding",
+        "Then it is recorded as a defect",
+        "And a ticket linked to this one is raised for Development"
+      ]
+    },
+    {
+      id = "F-082-06",
+      title = "A wrong scenario goes to Business Analysis",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/review-ux.md#F-082-06",
+      steps = [
+        "Given the software does what the scenario says but the interaction fails the user",
+        "When \"/aa-ux-review-ux\" classifies the finding",
+        "Then it is recorded as a requirement change",
+        "And a question is raised on the ticket for the feature file to change first, then the mock-up"
+      ]
+    },
+    {
+      id = "F-082-07",
+      title = "Behaviour shown only by the mock-up is a question",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/review-ux.md#F-082-07",
+      steps = [
+        "Given the mock-up shows behaviour that no scenario states",
+        "When \"/aa-ux-review-ux\" compares the software with the mock-up",
+        "Then the behaviour is recorded as a question on the ticket, not as a defect"
+      ]
+    },
+    {
+      id = "F-082-08",
+      title = "Findings above cosmetic become tickets",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/review-ux.md#F-082-08",
+      steps = [
+        "Given a finding has a severity above cosmetic",
+        "When \"/aa-ux-review-ux\" finishes",
+        "Then the finding is a ticket in the configured ticket project linked to this one",
+        "And cosmetic findings are listed on the knowledge base page"
+      ]
+    },
+    {
+      id = "F-082-09",
+      title = "The findings are recorded on the ticket and the page",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/ux-design/review-ux.md#F-082-09",
+      steps = [
+        "When \"/aa-ux-review-ux\" finishes",
+        "Then the usability findings are on the anchor ticket and the knowledge base page, linked both ways",
+        "And the ticket records the tickets raised and what was not exercised"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-15-F-082-01", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-082#scenario/F-082-01" },
+    { id = "O-15-F-082-02", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-082#scenario/F-082-02" },
+    { id = "O-15-F-082-03", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-082#scenario/F-082-03" },
+    { id = "O-15-F-082-04", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-082#scenario/F-082-04" },
+    { id = "O-15-F-082-05", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-082#scenario/F-082-05" },
+    { id = "O-15-F-082-06", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-082#scenario/F-082-06" },
+    { id = "O-15-F-082-07", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-082#scenario/F-082-07" },
+    { id = "O-15-F-082-08", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-082#scenario/F-082-08" },
+    { id = "O-15-F-082-09", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-082#scenario/F-082-09" }
+  ]
+}

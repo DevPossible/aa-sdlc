@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/business-analysis/discover. Do not edit: change the page, then pull it.
-# Checksum: sha256:3cec4a09a6f737740db86b06a6450c1cc50f5bd1147c76830bda8e48bb46241d
 @agent @business-analysis @O-01 @O-15 @F-003
 Feature: /aa-ba-discover captures what stakeholders need as draft scenarios
   Capture stakeholder input as Draft scenarios on feature pages in the knowledge base from the

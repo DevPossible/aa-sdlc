@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/testing/explore. Do not edit: change the page, then pull it.
-# Checksum: sha256:abb350c56bf4a38543572bfc3801a692dc48394ebd4f56d73cf53cf1d2e0ce88
 @agent @testing @T-07 @F-077
 Feature: /aa-qa-explore finds what the scenarios did not think of
   A time-boxed session using the running system with a charter and a testing lens, recording

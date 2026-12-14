@@ -1,0 +1,307 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-037",
+    title = "The knowledge base holds the requirements; feature files are pulled from it",
+    path = "framework/requirements-are-gherkin.feature",
+    tags = ["@framework","@agent","@T-12","@T-14","@O-01"],
+    description = "Every project using the framework, and the framework itself, keeps its requirements as feature\npages in its knowledge base, in structured tables anyone can read and edit. The repository's\nfeature files are pulled from the pages per ticket, carry a provenance header, and are never\nedited by hand. The ticket system stays the truth for work state; the pages are the truth for\nwhat the software must do.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And the project has a features folder"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-037-01",
+      title = "A new requirement starts as a scenario",
+      status = "Retired",
+      tags = ["@R-16"],
+      reason = "Not recorded",
+      source = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-01",
+      steps = [
+        "When a requirement is captured during discover or refine-requirements",
+        "Then it is written as a scenario in a feature file in the features folder",
+        "And it is not considered captured until the feature file contains it"
+      ]
+    },
+    {
+      id = "F-037-02",
+      title = "Every scenario is linked to a ticket",
+      status = "Retired",
+      tags = ["@R-02"],
+      reason = "Not recorded",
+      source = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-02",
+      steps = [
+        "Given a scenario exists in a feature file",
+        "When the tooling next runs a step that touches requirements",
+        "Then the scenario carries a tag naming its anchor ticket",
+        "And the ticket links back to the feature file and scenario"
+      ]
+    },
+    {
+      id = "F-037-03",
+      title = "Every feature is linked to a knowledge base page",
+      status = "Retired",
+      tags = ["@R-03"],
+      reason = "Not recorded",
+      source = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-03",
+      steps = [
+        "Given a feature file exists",
+        "When the tooling next runs a step that touches requirements",
+        "Then the feature description names its knowledge base page",
+        "And the page carries the feature's narrative and links back to the feature file"
+      ]
+    },
+    {
+      id = "F-037-04",
+      title = "Changing a scenario propagates outward",
+      status = "Retired",
+      reason = "Not recorded",
+      source = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-04",
+      steps = [
+        "Given a scenario, its ticket, and its knowledge base page are aligned",
+        "When the scenario is changed in the feature file",
+        "Then the tooling updates the ticket's acceptance criteria to match",
+        "And the tooling updates the knowledge base page to match",
+        "And the anchor ticket records that the requirement changed"
+      ]
+    },
+    {
+      id = "F-037-05",
+      title = "A requirement changed outside the feature file is a conflict, not a change",
+      status = "Retired",
+      reason = "Not recorded",
+      source = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-05",
+      steps = [
+        "Given a scenario, its ticket, and its knowledge base page are aligned",
+        "When the acceptance criteria are edited in the ticket alone",
+        "Then the tooling reports a conflict between the ticket and the feature file",
+        "And it does not silently rewrite either side",
+        "And the user decides which is correct"
+      ]
+    },
+    {
+      id = "F-037-06",
+      title = "Feature files are the business-facing tests",
+      status = "Approved",
+      tags = ["@R-11","@R-17"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-06",
+      steps = [
+        "Given a project with a tool that can execute feature files",
+        "When generate-tests runs for a ticket",
+        "Then the scenarios for that ticket are the business-facing test cases",
+        "And no separate acceptance criteria document is produced"
+      ]
+    },
+    {
+      id = "F-037-07",
+      title = "The framework dogfoods its own rule",
+      status = "Retired",
+      reason = "Not recorded",
+      source = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-07",
+      steps = [
+        "Given the aa-sdlc repository",
+        "Then its own requirements are feature files under features/",
+        "And the requirements registry document is an index derived from them"
+      ]
+    },
+    {
+      id = "F-037-08",
+      title = "Features and scenarios carry stable ids",
+      status = "Retired",
+      tags = ["@O-01"],
+      reason = "Not recorded",
+      source = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-08",
+      steps = [
+        "When a feature or a scenario is written during discover or refine-requirements",
+        "Then the feature carries an id tag unique in the repository",
+        "And each scenario carries an id derived from its feature's id",
+        "And an id is never renumbered or reused, even when a scenario is moved or deleted"
+      ]
+    },
+    {
+      id = "F-037-09",
+      title = "Tests name the scenarios they prove",
+      status = "Approved",
+      tags = ["@O-01"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-09",
+      steps = [
+        "When a test is written during implement, generate-tests, or e2e-tests",
+        "Then the test names the ids of the scenarios it proves, in the form its test framework supports",
+        "And a scenario with no test naming its id is reported as not covered"
+      ]
+    },
+    {
+      id = "F-037-10",
+      title = "A new requirement starts on a feature page",
+      status = "Approved",
+      tags = ["@R-03","@R-16"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-10",
+      steps = [
+        "When a requirement is captured during discover or refine-requirements",
+        "Then it is written as a Draft scenario on a feature page under the project's Requirements section, in its topic",
+        "And no feature file is written for it until the scenario is Approved and a ticket pulls it"
+      ]
+    },
+    {
+      id = "F-037-11",
+      title = "Every Approved scenario is linked to a ticket",
+      status = "Approved",
+      tags = ["@R-02"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-11",
+      steps = [
+        "Given an Approved scenario on a feature page",
+        "Then the scenario carries a tag naming the ticket that asked for it",
+        "And the ticket links to the feature page and names the scenario id"
+      ]
+    },
+    {
+      id = "F-037-12",
+      title = "Each ticket begins by pulling its features",
+      status = "Approved",
+      tags = ["@R-27"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-12",
+      steps = [
+        "Given a ticket that links to feature pages",
+        "When any anchored step starts on the ticket",
+        "Then it pulls the Approved scenarios of those pages into the features folder",
+        "And each feature file names its page and the page version in its provenance header",
+        "And the ticket records the page versions pulled"
+      ]
+    },
+    {
+      id = "F-037-13",
+      title = "Only Approved scenarios reach the repository",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-13",
+      steps = [
+        "Given a feature page with Draft, Approved, and Retired scenarios",
+        "When the page is pulled",
+        "Then the feature file holds the Approved scenarios only",
+        "And a page with no Approved scenario generates no feature file"
+      ]
+    },
+    {
+      id = "F-037-14",
+      title = "A requirement changes on its page, through a ticket",
+      status = "Approved",
+      tags = ["@O-19"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-14",
+      steps = [
+        "Given an Approved scenario and the feature file pulled from it",
+        "When the requirement must change",
+        "Then the change is made on the feature page, under a ticket that records why",
+        "And the next pull for that ticket brings the change into the repository"
+      ]
+    },
+    {
+      id = "F-037-15",
+      title = "A feature file edited in the repository is caught at review",
+      status = "Approved",
+      tags = ["@O-17"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-15",
+      steps = [
+        "Given a feature file that differs from what its page generates, or that no page generates",
+        "When the change is checked before the commit or in the pipeline",
+        "Then the check fails and names the file",
+        "And it says to change the page and pull it instead",
+        "And the check needs no access to the knowledge base, because the provenance header carries a checksum"
+      ]
+    },
+    {
+      id = "F-037-16",
+      title = "A change found while building is proposed back to the page",
+      status = "Approved",
+      tags = ["@O-13"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-16",
+      steps = [
+        "Given an implementer finds a scenario wrong or missing while building",
+        "When they write the change they need",
+        "Then it is converted to the page format and proposed on the feature page for its owner to approve",
+        "And the repository gets the change only by pulling the page once it is Approved"
+      ]
+    },
+    {
+      id = "F-037-17",
+      title = "Ids are assigned on the page",
+      status = "Approved",
+      tags = ["@O-01","@G-49"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-17",
+      steps = [
+        "When a feature or a scenario is added to a page with its id cell empty",
+        "Then it is given the next free id, unique in the project for a feature and within its feature for a scenario",
+        "And an id is never renumbered or reused, even when a scenario is moved or retired"
+      ]
+    },
+    {
+      id = "F-037-18",
+      title = "With no knowledge base, the documents folder holds the pages",
+      status = "Approved",
+      tags = ["@R-03","@R-06"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-18",
+      steps = [
+        "Given a project with no knowledge base in scope",
+        "Then its feature pages are markdown files under the documents folder's knowledge folder, in the same format",
+        "And moving them into a knowledge base later is an upload, not a rewrite"
+      ]
+    },
+    {
+      id = "F-037-19",
+      title = "Only the project's own pages are read",
+      status = "Approved",
+      tags = ["@T-14"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-19",
+      steps = [
+        "Given a knowledge base space shared with other projects",
+        "When features are pulled, counted, or checked",
+        "Then only pages under the project's own root are read",
+        "And no other project's page is changed"
+      ]
+    },
+    {
+      id = "F-037-20",
+      title = "The framework dogfoods its own rule",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/requirements-are-gherkin.md#F-037-20",
+      steps = [
+        "Given the aa-sdlc repository",
+        "Then its own requirements are feature pages under docs/knowledge/Requirements",
+        "And the feature files under features/ are generated from them and checked by the unit tier"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "establish-pages", from = "aa-sdlc/framework@1.0.0#decision/ADR19", relation = "establishes", to = "aa-sdlc/framework@1.0.0#policy/O-01" },
+    { id = "O-01-F-037-06", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-06" },
+    { id = "O-01-F-037-09", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-09" },
+    { id = "O-01-F-037-10", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-10" },
+    { id = "O-01-F-037-11", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-11" },
+    { id = "O-01-F-037-12", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-12" },
+    { id = "O-01-F-037-13", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-13" },
+    { id = "O-01-F-037-14", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-14" },
+    { id = "O-19-F-037-14", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-037#scenario/F-037-14" },
+    { id = "O-01-F-037-15", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-15" },
+    { id = "O-17-F-037-15", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-037#scenario/F-037-15" },
+    { id = "O-01-F-037-16", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-16" },
+    { id = "O-13-F-037-16", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-037#scenario/F-037-16" },
+    { id = "O-01-F-037-17", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-17" },
+    { id = "O-01-F-037-18", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-18" },
+    { id = "O-01-F-037-19", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-19" },
+    { id = "O-01-F-037-20", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-037#scenario/F-037-20" }
+  ]
+}

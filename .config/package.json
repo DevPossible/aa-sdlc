@@ -1,0 +1,7 @@
+{
+  "name": "aa-sdlc-build-tools",
+  "private": true,
+  "devDependencies": {
+    "@devpossible/ldl": "0.9.0"
+  }
+}

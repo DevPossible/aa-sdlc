@@ -1,0 +1,117 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-011",
+    title = "/aa-dev-fix-bug reproduces a defect before fixing its cause",
+    path = "development/fix-bug.feature",
+    tags = ["@agent","@development","@O-23","@T-12"],
+    description = "Reproduce a reported defect with a failing test, find the cause, fix the cause, and prove it\nwith the test now passing, on a branch that references the ticket.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a defect ticket with symptoms, environment, and steps to reproduce"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-011-01",
+      title = "No reproduction, no fix",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/fix-bug.md#F-011-01",
+      steps = [
+        "Given the defect cannot be reproduced from the ticket",
+        "When \"/aa-dev-fix-bug\" runs",
+        "Then the ticket records what was tried",
+        "And it goes back for more information",
+        "And no code is changed"
+      ]
+    },
+    {
+      id = "F-011-02",
+      title = "The cause is found before code is touched",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/fix-bug.md#F-011-02",
+      steps = [
+        "When \"/aa-dev-fix-bug\" investigates",
+        "Then each hypothesis and its test are recorded on the ticket",
+        "And after three hypotheses without evidence it stops and reassesses"
+      ]
+    },
+    {
+      id = "F-011-03",
+      title = "The fix is proven by the test that reproduced it",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/fix-bug.md#F-011-03",
+      steps = [
+        "Given a failing test reproduces the defect",
+        "When the fix is made",
+        "Then the reproducing test passes",
+        "And the full tier it lives in passes",
+        "And no existing test was weakened, skipped, or retried"
+      ]
+    },
+    {
+      id = "F-011-04",
+      title = "A defect no scenario covers gets a scenario",
+      status = "Retired",
+      reason = "Not recorded",
+      source = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/fix-bug.md#F-011-04",
+      steps = [
+        "Given the defect violates behaviour no scenario states",
+        "When \"/aa-dev-fix-bug\" fixes it",
+        "Then a scenario is added to the feature file with the fix"
+      ]
+    },
+    {
+      id = "F-011-05",
+      title = "An intermittent test is controlled, not retried",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/fix-bug.md#F-011-05",
+      steps = [
+        "Given the defect is a test that fails one run in five",
+        "When \"/aa-dev-fix-bug\" fixes it",
+        "Then the source of variance among time, randomness, state, and dependencies is named and controlled",
+        "And no retry is added"
+      ]
+    },
+    {
+      id = "F-011-06",
+      title = "The fix is staged, not committed",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/fix-bug.md#F-011-06",
+      steps = [
+        "When the fix passes its proof",
+        "Then it is staged with a fix-typed Conventional Commit message naming the ticket",
+        "And no commit is made without explicit authorization covering the task"
+      ]
+    },
+    {
+      id = "F-011-07",
+      title = "A defect no scenario covers gets a scenario proposed on its page",
+      status = "Approved",
+      tags = ["@G-18"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/fix-bug.md#F-011-07",
+      steps = [
+        "Given the defect violates behaviour no scenario states",
+        "When \"/aa-dev-fix-bug\" fixes it",
+        "Then a Draft scenario is proposed on its feature page for its owner to approve",
+        "And the ticket names the scenario and records it as pending approval",
+        "And no feature file is edited; the scenario reaches the repository when it is Approved and pulled"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-23-F-011-01", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-011#scenario/F-011-01" },
+    { id = "O-23-F-011-02", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-011#scenario/F-011-02" },
+    { id = "O-23-F-011-03", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-011#scenario/F-011-03" },
+    { id = "O-23-F-011-05", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-011#scenario/F-011-05" },
+    { id = "O-23-F-011-06", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-011#scenario/F-011-06" },
+    { id = "O-23-F-011-07", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-011#scenario/F-011-07" }
+  ]
+}

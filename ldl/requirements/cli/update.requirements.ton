@@ -1,0 +1,80 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-009",
+    title = "aa update brings the install up to the package version",
+    path = "cli/update.feature",
+    tags = ["@cli"],
+    description = "Everything setup and init installed is updated together, so the CLI and the skills it\ninstalled never drift apart.",
+    background = [
+      "Given \"aa setup\" has been run on this machine"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-009-01",
+      title = "Update user scope",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/update.md#F-009-01",
+      steps = [
+        "Given a newer aa-sdlc package is installed globally",
+        "When I run \"aa update\"",
+        "Then the skills and commands at user scope match the package version",
+        "And the user config records the new version"
+      ]
+    },
+    {
+      id = "F-009-02",
+      title = "Update project scope from inside a repository",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/update.md#F-009-02",
+      steps = [
+        "Given I am in a repository initialised with \"aa init\"",
+        "When I run \"aa update\"",
+        "Then the project-scope skills and commands match the package version",
+        "And project config, documents, and feature files are left as they are"
+      ]
+    },
+    {
+      id = "F-009-03",
+      title = "Report what changed",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/update.md#F-009-03",
+      steps = [
+        "When \"aa update\" completes",
+        "Then it names each root folder it installs into at each scope, such as USER .claude, with its number of files",
+        "And it counts the files added, changed, and removed in each, without listing them one by one"
+      ]
+    },
+    {
+      id = "F-009-04",
+      title = "Update the plugins installed at each scope",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/update.md#F-009-04",
+      steps = [
+        "Given a plugin is installed at a scope",
+        "When I run \"aa update\"",
+        "Then the plugin is reinstalled from the source the config records for it",
+        "And the plugin's files are not reported as stale core files"
+      ]
+    },
+    {
+      id = "F-009-05",
+      title = "A repository keeps its own harnesses",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/update.md#F-009-05",
+      steps = [
+        "Given the project config names no targets",
+        "And \"aa setup\" installed into more harnesses on this machine than the repository has folders for",
+        "When I run \"aa update\" inside the repository",
+        "Then project scope is refreshed only for the harnesses the repository already has folders for"
+      ]
+    }
+  ]
+}

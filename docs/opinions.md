@@ -1,6 +1,6 @@
 # AA-SDLC Opinions
 
-**Status:** working draft. Last updated 2026-10-23.
+**Status:** working draft. Edit [the governance source](../ldl/framework.governance.ton) and run `./scripts/Sync-Ldl.ps1`.
 
 The framework is opinionated, and we say so up front. An opinion is a deliberate stance the
 framework takes where reasonable alternatives exist, chosen so that every project using the
@@ -20,7 +20,7 @@ another's truth.
 
 | Kind of information | Source of truth |
 |---------------------|-----------------|
-| What the software must do | feature files in the repository (O-01) |
+| What the software must do | editable feature pages in the page workflow (O-01), [LDL records](../ldl/requirements/) in this SDK |
 | What was built | source control (O-02) |
 | What is happening, and what happened | the ticket system (O-03) |
 | Why, and what was decided | the knowledge repository (O-04) and its decision records (O-18) |
@@ -186,9 +186,9 @@ operate the system but is not versioned with the version of the system it descri
 
 ## Requirements
 
-Requirements are Gherkin scenarios in the repository and the source of truth for what the
-software must do (T-12). They come before the mock-up, the design is no larger than they
-require, and every one is checked against the product's doctrines.
+O-01 describes the page workflow installed in downstream projects. In the SDK, [decision
+0023](decisions/0023-ldl-requirements.md) proposes repository records as the editable
+source. Both workflows generate approved scenarios and check them against product doctrines.
 
 **O-01 Requirements are written in Gherkin, on pages everyone can edit.**
 *The stance:* every requirement is a scenario on a feature page in the project's knowledge base,

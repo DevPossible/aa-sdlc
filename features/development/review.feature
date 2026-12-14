@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/development/review. Do not edit: change the page, then pull it.
-# Checksum: sha256:ff652efd2cb19d545f92b58a4ea8281615b3b13d50c9419aa8ef5dc3c3935324
 @agent @development @O-19 @O-20 @O-23 @T-07 @F-014
 Feature: /aa-dev-review reviews a merge request against its purpose
   Review a merge request against its ticket, scenarios, plan, and the project's conventions,

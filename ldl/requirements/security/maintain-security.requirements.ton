@@ -1,0 +1,120 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-067",
+    title = "/aa-sec-maintain-security keeps the released system safe and its evidence current",
+    path = "security/maintain-security.feature",
+    tags = ["@agent","@security","@O-16","@O-22"],
+    description = "Recurring maintenance anchored on a ticket: patch dependencies through the package manager\nin small tested steps, rotate and remove secrets without ever recording one, review access,\nand keep the patch log and compliance evidence current.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a maintenance ticket with dependency and vulnerability reports, a compliance report, and secrets and access inventories"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-067-01",
+      title = "Every vulnerability above the threshold has an outcome",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/security/maintain-security.md#F-067-01",
+      steps = [
+        "Given the scanner reports three vulnerabilities above the agreed threshold",
+        "When \"/aa-sec-maintain-security\" triages them",
+        "Then each is patched, accepted with a written reason and an owner, or ticketed with a date",
+        "And the security patch log in the knowledge base records all three with their tickets"
+      ]
+    },
+    {
+      id = "F-067-02",
+      title = "A clean scan is verified before it is reported",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/security/maintain-security.md#F-067-02",
+      steps = [
+        "Given the scanner reports no findings",
+        "When \"/aa-sec-maintain-security\" reads the report",
+        "Then it confirms the scanner ran against the current head before reporting clean"
+      ]
+    },
+    {
+      id = "F-067-03",
+      title = "A dependency is patched through the package manager",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/security/maintain-security.md#F-067-03",
+      steps = [
+        "When \"/aa-sec-maintain-security\" patches a dependency",
+        "Then the change is made with the package manager and the manifest and lock file move together",
+        "And no version is edited by hand",
+        "And the root build and tests are run and their output quoted"
+      ]
+    },
+    {
+      id = "F-067-04",
+      title = "A tool refusal is recorded, not bypassed",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/security/maintain-security.md#F-067-04",
+      steps = [
+        "Given the package manager refuses an update because of a conflict",
+        "When \"/aa-sec-maintain-security\" meets the refusal",
+        "Then the refusal is recorded on the ticket to be resolved",
+        "And the lock file is not edited to make it go away"
+      ]
+    },
+    {
+      id = "F-067-05",
+      title = "A found secret is referenced, never repeated",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/security/maintain-security.md#F-067-05",
+      steps = [
+        "Given a secret value is found in a committed configuration file",
+        "When \"/aa-sec-maintain-security\" reports it",
+        "Then the report names where the secret was and not what it was",
+        "And the secret is rotated, the file holds a placeholder for the key, and the exposure has a ticket"
+      ]
+    },
+    {
+      id = "F-067-06",
+      title = "Every control has evidence or a ticket",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/security/maintain-security.md#F-067-06",
+      steps = [
+        "When \"/aa-sec-maintain-security\" updates the compliance audit evidence",
+        "Then every control has current evidence or an open ticket"
+      ]
+    },
+    {
+      id = "F-067-07",
+      title = "Each patch is staged as its own commit, committed only with authorization",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/security/maintain-security.md#F-067-07",
+      steps = [
+        "When \"/aa-sec-maintain-security\" finishes",
+        "Then each dependency change is staged as its own commit with a Conventional Commit message naming the ticket",
+        "And no commit is made without explicit authorization covering the task"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-16-F-067-01", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-067#scenario/F-067-01" },
+    { id = "O-22-F-067-01", from = "aa-sdlc/framework@1.0.0#policy/O-22", relation = "governs", to = "F-067#scenario/F-067-01" },
+    { id = "O-16-F-067-02", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-067#scenario/F-067-02" },
+    { id = "O-22-F-067-02", from = "aa-sdlc/framework@1.0.0#policy/O-22", relation = "governs", to = "F-067#scenario/F-067-02" },
+    { id = "O-16-F-067-03", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-067#scenario/F-067-03" },
+    { id = "O-22-F-067-03", from = "aa-sdlc/framework@1.0.0#policy/O-22", relation = "governs", to = "F-067#scenario/F-067-03" },
+    { id = "O-16-F-067-04", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-067#scenario/F-067-04" },
+    { id = "O-22-F-067-04", from = "aa-sdlc/framework@1.0.0#policy/O-22", relation = "governs", to = "F-067#scenario/F-067-04" },
+    { id = "O-16-F-067-05", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-067#scenario/F-067-05" },
+    { id = "O-22-F-067-05", from = "aa-sdlc/framework@1.0.0#policy/O-22", relation = "governs", to = "F-067#scenario/F-067-05" },
+    { id = "O-16-F-067-06", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-067#scenario/F-067-06" },
+    { id = "O-22-F-067-06", from = "aa-sdlc/framework@1.0.0#policy/O-22", relation = "governs", to = "F-067#scenario/F-067-06" },
+    { id = "O-16-F-067-07", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-067#scenario/F-067-07" },
+    { id = "O-22-F-067-07", from = "aa-sdlc/framework@1.0.0#policy/O-22", relation = "governs", to = "F-067#scenario/F-067-07" }
+  ]
+}

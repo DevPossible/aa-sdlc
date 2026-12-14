@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/security/threat-model. Do not edit: change the page, then pull it.
-# Checksum: sha256:04f2c45fa6c31332c31acbca4be2ae631dd742903a3112f1681d98cc0930fa9c
 @agent @security @O-18 @F-069
 Feature: /aa-sec-threat-model turns threats into decisions and testable requirements
   Work through the architecture from an attacker's view, following the data across every

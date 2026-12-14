@@ -6,15 +6,13 @@ vocabulary exactly: Tenet, Doctrine, Opinion, Discipline, Process, Step, Guidanc
 Command, Artifact, Anchor ticket, Feature file, Decision record, Currency check, Environment
 file, Artifact identity.
 
-## Requirements live on knowledge base pages
+## SDK requirements live in LDL
 
-The framework's own requirements are feature pages under `docs/knowledge/Requirements/`, and they
-are the source of truth (T-12, decision record 0019). The feature files under `features/` are
-generated from them and must never be edited by hand: the unit tier fails on any that differ.
-When behaviour changes, change the page first, then the docs that index it. `docs/requirements.md`
-is an index and defers to the requirement pages. Every feature and scenario carries a stable
-`F` id (G-49); leave a new id cell empty and run `./scripts/Add-FeatureId.ps1`, which assigns the
-next free id, never renumbers, and pulls the feature files.
+Read `ldl/README.md`. Edit the records under `ldl/requirements/`, the governance library
+and its templates. Run `./scripts/Sync-Ldl.ps1` and commit the resulting review pages,
+registries, features and manifest with their sources. The build checks them offline.
+Preserve public IDs and use the review lifecycle. The page tools under `src/aa-sdlc/scripts/`
+serve downstream projects using the page workflow.
 
 ## Structure
 

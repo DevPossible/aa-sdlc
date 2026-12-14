@@ -1,5 +1,9 @@
 # Feature-page and snapshot tooling
 
+This guide covers projects using the installed page workflow. SDK contributors use
+the [LDL workspace](../ldl/README.md). The SDK's rendered Markdown is for review
+and cannot be used as input to these table importers.
+
 Requirements: [F-093](knowledge/Requirements/framework/feature-tooling.md).
 Backport scope and evidence: [approved change record](feature-tooling-backport.md).
 

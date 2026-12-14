@@ -1,0 +1,105 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-079",
+    title = "/aa-qa-performance-test measures the system against stated targets",
+    path = "testing/performance-test.feature",
+    tags = ["@agent","@testing","@O-23"],
+    description = "Establish how the system behaves under expected and peak load against numeric targets, in\nan environment recorded with the result, and record the baseline in the knowledge base with\na ticket for every target that was missed.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket with performance targets from the technical constraints and a load testing tool category in scope"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-079-01",
+      title = "No number, no test",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/performance-test.md#F-079-01",
+      steps = [
+        "Given a target that says only that a page must be fast",
+        "When \"/aa-qa-performance-test\" starts",
+        "Then a question asking for a number, a load, and a percentile is on the ticket",
+        "And nothing is run against that target until it has one"
+      ]
+    },
+    {
+      id = "F-079-02",
+      title = "The environment is recorded before the first measurement",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/performance-test.md#F-079-02",
+      steps = [
+        "When \"/aa-qa-performance-test\" stands up the environment",
+        "Then the system and its dependencies start from the repository's container definitions where the stack allows",
+        "And the machine class, configuration, revision, and data volume are recorded with the suite",
+        "And the data is loaded from a seeded, repeatable source"
+      ]
+    },
+    {
+      id = "F-079-03",
+      title = "The suite is reproducible from the repository",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/performance-test.md#F-079-03",
+      steps = [
+        "When \"/aa-qa-performance-test\" writes the load profiles",
+        "Then each profile is in the end-to-end folder or the location the project config names for performance tests",
+        "And each profile records its environment, data volume, and load profile beside it",
+        "And each profile creates its own data and cleans it up"
+      ]
+    },
+    {
+      id = "F-079-04",
+      title = "The distribution is reported, not the average",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/performance-test.md#F-079-04",
+      steps = [
+        "When \"/aa-qa-performance-test\" runs a profile with the load testing tool",
+        "Then the result records the percentiles, the error rate, and the throughput",
+        "And the run is repeated to show the numbers hold",
+        "And the raw output is kept"
+      ]
+    },
+    {
+      id = "F-079-05",
+      title = "Every miss is a ticket with the measured gap",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/performance-test.md#F-079-05",
+      steps = [
+        "Given a target the measurement does not meet",
+        "When \"/aa-qa-performance-test\" compares the result with the target",
+        "Then the comparison is computed and recorded as a fail with the gap",
+        "And a ticket in the configured project carries the gap, the profile, and a link to the report",
+        "And the anchor ticket links to it"
+      ]
+    },
+    {
+      id = "F-079-06",
+      title = "The baseline report lives in the knowledge base",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/performance-test.md#F-079-06",
+      steps = [
+        "When \"/aa-qa-performance-test\" finishes",
+        "Then a baseline report in the knowledge base lists each target with its measured value, method, environment, and pass or fail",
+        "And the report is linked from the ticket and links back",
+        "And the suite is staged with a Conventional Commit message naming the ticket",
+        "And no commit is made without explicit authorization covering the task"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-23-F-079-01", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-079#scenario/F-079-01" },
+    { id = "O-23-F-079-02", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-079#scenario/F-079-02" },
+    { id = "O-23-F-079-03", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-079#scenario/F-079-03" },
+    { id = "O-23-F-079-04", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-079#scenario/F-079-04" },
+    { id = "O-23-F-079-05", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-079#scenario/F-079-05" },
+    { id = "O-23-F-079-06", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-079#scenario/F-079-06" }
+  ]
+}

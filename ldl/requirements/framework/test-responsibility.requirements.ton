@@ -1,0 +1,111 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-042",
+    title = "Development proves the requirement; Testing goes beyond it",
+    path = "framework/test-responsibility.feature",
+    tags = ["@framework","@agent","@O-08","@T-07"],
+    description = "The Development discipline writes the automated tests that show a requirement is met. The\nTesting discipline makes the suite as comprehensive as is reasonable and turns every gap it\nfinds into a scenario. Each has a job the other cannot do.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket linked to scenarios on a feature page"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-042-01",
+      title = "Implementing a ticket includes the tests that prove it",
+      status = "Approved",
+      tags = ["@G-20"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/test-responsibility.md#F-042-01",
+      steps = [
+        "When \"/aa-dev-implement\" runs for the ticket",
+        "Then each delivered scenario has passing tests at justified tiers with its test mapping and rationale recorded",
+        "And tests cover the happy paths, relevant permutations and obvious negative cases",
+        "And changed boundaries have integration proof and user-visible flows have happy-path end-to-end proof",
+        "And equivalent assertions are not automatically duplicated at every tier"
+      ]
+    },
+    {
+      id = "F-042-02",
+      title = "A ticket is not done without its tests",
+      status = "Approved",
+      tags = ["@G-20"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/test-responsibility.md#F-042-02",
+      steps = [
+        "Given the code for the ticket is written",
+        "And the tests that prove it do not yet exist or do not pass",
+        "When \"/aa-dev-implement\" reports its outcome",
+        "Then the ticket is reported as not done",
+        "And the missing or failing tests are named"
+      ]
+    },
+    {
+      id = "F-042-03",
+      title = "Testing starts from the feature files",
+      status = "Approved",
+      tags = ["@G-21"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/test-responsibility.md#F-042-03",
+      steps = [
+        "When \"/aa-qa-generate-tests\" runs for the ticket",
+        "Then it reads the ticket's scenarios first",
+        "And it reads the tests Development already wrote",
+        "And it does not duplicate them"
+      ]
+    },
+    {
+      id = "F-042-04",
+      title = "Testing applies general strategies beyond the requirement",
+      status = "Approved",
+      tags = ["@G-21"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/test-responsibility.md#F-042-04",
+      steps = [
+        "When \"/aa-qa-generate-tests\" runs for the ticket",
+        "Then it considers boundaries, state transitions, error and recovery paths, and concurrency",
+        "And it considers realistic sequences of user interaction",
+        "And it adds tests for what the requirement did not say"
+      ]
+    },
+    {
+      id = "F-042-05",
+      title = "A gap becomes a question and a scenario",
+      status = "Approved",
+      tags = ["@G-21","@T-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/test-responsibility.md#F-042-05",
+      steps = [
+        "Given Testing finds behaviour the requirement did not specify",
+        "When \"/aa-qa-generate-tests\" records the gap",
+        "Then a question is added to the anchor ticket",
+        "And a Draft scenario is proposed on its feature page, tagged with the ticket, pending the answer",
+        "And no feature file is edited; the scenario reaches the repository when it is Approved and pulled"
+      ]
+    },
+    {
+      id = "F-042-06",
+      title = "Neither discipline hides a failure",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/test-responsibility.md#F-042-06",
+      steps = [
+        "Given a test written by either discipline fails",
+        "When the step reports its outcome",
+        "Then the failure is reported with its output",
+        "And the test is not skipped, disabled, or weakened to pass"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-08-F-042-01", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-042#scenario/F-042-01" },
+    { id = "O-08-F-042-02", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-042#scenario/F-042-02" },
+    { id = "O-08-F-042-03", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-042#scenario/F-042-03" },
+    { id = "O-08-F-042-04", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-042#scenario/F-042-04" },
+    { id = "O-08-F-042-05", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-042#scenario/F-042-05" },
+    { id = "O-08-F-042-06", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-042#scenario/F-042-06" }
+  ]
+}

@@ -1,195 +1,188 @@
-# F-007 aa plugin manages plugins at a scope
+<!-- Generated from ldl/requirements/cli/plugin.requirements.ton by scripts/Sync-Ldl.ps1 -->
 
-| Feature | F-007 |
-| --- | --- |
-| Name | aa plugin manages plugins at a scope |
-| Tags | @cli @T-02 |
-| File | plugin |
+# aa plugin manages plugins at a scope · F-007
 
-Plugins supply the specifics the core deliberately leaves out: tech-stack packs, tool packs,
-and process packs. They add skills, steps, guidance, and requirements without changing core,
-and every skill in a plugin attaches to the life cycle: it names the core step or process it
-serves, or the core requirement it satisfies. A skill that attaches to nothing is an ordinary
-agent skill, not a plugin.
+**Source**  `ldl-requirements-draft/1` · LDL 1.0 · SHA-256 `5d56aa63e7ef5f310059950a648e0642b4e485514a4ee9ef57815dbac1de7b72`
 
-## Background
+## Feature
 
-| Step | Text |
-| --- | --- |
-| Given | "aa setup" has been run on this machine |
+<a id="ldl:F-007:feature:F-007"></a>
 
-## F-007-01 Install a plugin at project scope
+### F-007
 
-| Scenario | F-007-01 |
-| --- | --- |
-| Name | Install a plugin at project scope |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Output path**  cli/plugin.feature
 
-| Step | Text |
-| --- | --- |
-| Given | I am in a repository initialised with "aa init" |
-| When | I run "aa plugin install <plugin>" |
-| Then | the plugin's skills and commands are installed at project scope |
-| And | the project config records the plugin with its version and source |
+**Tags**  @cli · @T-02
 
-## F-007-02 Install a plugin at user scope
+**Description**  Plugins supply the specifics the core deliberately leaves out: tech-stack packs, tool packs,<br>and process packs. They add skills, steps, guidance, and requirements without changing core,<br>and every skill in a plugin attaches to the life cycle: it names the core step or process it<br>serves, or the core requirement it satisfies. A skill that attaches to nothing is an ordinary<br>agent skill, not a plugin.
 
-| Scenario | F-007-02 |
-| --- | --- |
-| Name | Install a plugin at user scope |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Background**
 
-| Step | Text |
-| --- | --- |
-| When | I run "aa plugin install <plugin> --scope user" |
-| Then | the plugin's skills and commands are installed at user scope |
-| And | the user config records the plugin |
+- Given "aa setup" has been run on this machine
 
-## F-007-03 add is another name for install
+## Scenarios
 
-| Scenario | F-007-03 |
-| --- | --- |
-| Name | add is another name for install |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-007:scenario:F-007-01"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | I am in a repository initialised with "aa init" |
-| When | I run "aa plugin add <plugin>" |
-| Then | the plugin's skills and commands are installed at project scope |
+### F-007-01 · Install a plugin at project scope
 
-## F-007-04 Update a plugin from its source
+**Status**  Approved
 
-| Scenario | F-007-04 |
-| --- | --- |
-| Name | Update a plugin from its source |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | a plugin is installed at a scope |
-| And | its source now has a newer version that adds one skill and drops another |
-| When | I run "aa plugin update <plugin>" |
-| Then | the new skill is installed and the dropped skill is removed |
-| And | the config records the newer version |
-| And | the output names the old and new versions and what was added, changed, and removed |
-| And | core skills are untouched |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-01
 
-## F-007-05 Update every plugin at a scope
+- Given I am in a repository initialised with "aa init"
+- When I run "aa plugin install &lt;plugin&gt;"
+- Then the plugin's skills and commands are installed at project scope
+- And the project config records the plugin with its version and source
 
-| Scenario | F-007-05 |
-| --- | --- |
-| Name | Update every plugin at a scope |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-007:scenario:F-007-02"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | a plugin is installed at a scope |
-| When | I run "aa plugin update" |
-| Then | every plugin recorded at that scope is reinstalled from its source |
-| And | a plugin already at its source's version is reported as current |
+### F-007-02 · Install a plugin at user scope
 
-## F-007-06 Remove a plugin
+**Status**  Approved
 
-| Scenario | F-007-06 |
-| --- | --- |
-| Name | Remove a plugin |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | a plugin is installed at a scope |
-| When | I run "aa plugin remove <plugin>" |
-| Then | its skills and commands are removed from that scope |
-| And | core skills are untouched |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-02
 
-## F-007-07 List plugins
+- When I run "aa plugin install &lt;plugin&gt; --scope user"
+- Then the plugin's skills and commands are installed at user scope
+- And the user config records the plugin
 
-| Scenario | F-007-07 |
-| --- | --- |
-| Name | List plugins |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-007:scenario:F-007-03"></a>
 
-| Step | Text |
-| --- | --- |
-| When | I run "aa plugin list" |
-| Then | it lists installed plugins by scope, with each one's version and source |
-| And | it lists the plugins available from the organisation config repository, if one is set |
+### F-007-03 · add is another name for install
 
-## F-007-08 A plugin cannot change core
+**Status**  Approved
 
-| Scenario | F-007-08 |
-| --- | --- |
-| Name | A plugin cannot change core |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | a plugin that redefines a core skill |
-| When | I run "aa plugin install <plugin>" |
-| Then | the plugin is refused |
-| And | the reason names the core skill it tried to change |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-03
 
-## F-007-09 A plugin declares one of the three kinds
+- Given I am in a repository initialised with "aa init"
+- When I run "aa plugin add &lt;plugin&gt;"
+- Then the plugin's skills and commands are installed at project scope
 
-| Scenario | F-007-09 |
-| --- | --- |
-| Name | A plugin declares one of the three kinds |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-007:scenario:F-007-04"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | a plugin whose kind is not tech-stack, tool, or process |
-| When | I run "aa plugin install <plugin>" |
-| Then | the plugin is refused |
-| And | the reason names the three kinds |
+### F-007-04 · Update a plugin from its source
 
-## F-007-10 Every plugin skill attaches to the life cycle
+**Status**  Approved
 
-| Scenario | F-007-10 |
-| --- | --- |
-| Name | Every plugin skill attaches to the life cycle |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | a plugin with a skill that names no core step, process, or requirement |
-| When | I run "aa plugin install <plugin>" |
-| Then | the plugin is refused |
-| And | the reason names the skill and says to install it as an ordinary agent skill instead |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-04
 
-## F-007-11 A plugin skill attaches only to what core defines
+- Given a plugin is installed at a scope
+- And its source now has a newer version that adds one skill and drops another
+- When I run "aa plugin update &lt;plugin&gt;"
+- Then the new skill is installed and the dropped skill is removed
+- And the config records the newer version
+- And the output names the old and new versions and what was added, changed, and removed
+- And core skills are untouched
 
-| Scenario | F-007-11 |
-| --- | --- |
-| Name | A plugin skill attaches only to what core defines |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-007:scenario:F-007-05"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | a plugin with a skill that attaches to a step core does not define |
-| When | I run "aa plugin install <plugin>" |
-| Then | the plugin is refused |
-| And | the reason names the unknown step |
+### F-007-05 · Update every plugin at a scope
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-05
+
+- Given a plugin is installed at a scope
+- When I run "aa plugin update"
+- Then every plugin recorded at that scope is reinstalled from its source
+- And a plugin already at its source's version is reported as current
+
+<a id="ldl:F-007:scenario:F-007-06"></a>
+
+### F-007-06 · Remove a plugin
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-06
+
+- Given a plugin is installed at a scope
+- When I run "aa plugin remove &lt;plugin&gt;"
+- Then its skills and commands are removed from that scope
+- And core skills are untouched
+
+<a id="ldl:F-007:scenario:F-007-07"></a>
+
+### F-007-07 · List plugins
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-07
+
+- When I run "aa plugin list"
+- Then it lists installed plugins by scope, with each one's version and source
+- And it lists the plugins available from the organisation config repository, if one is set
+
+<a id="ldl:F-007:scenario:F-007-08"></a>
+
+### F-007-08 · A plugin cannot change core
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-08
+
+- Given a plugin that redefines a core skill
+- When I run "aa plugin install &lt;plugin&gt;"
+- Then the plugin is refused
+- And the reason names the core skill it tried to change
+
+<a id="ldl:F-007:scenario:F-007-09"></a>
+
+### F-007-09 · A plugin declares one of the three kinds
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-09
+
+- Given a plugin whose kind is not tech-stack, tool, or process
+- When I run "aa plugin install &lt;plugin&gt;"
+- Then the plugin is refused
+- And the reason names the three kinds
+
+<a id="ldl:F-007:scenario:F-007-10"></a>
+
+### F-007-10 · Every plugin skill attaches to the life cycle
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-10
+
+- Given a plugin with a skill that names no core step, process, or requirement
+- When I run "aa plugin install &lt;plugin&gt;"
+- Then the plugin is refused
+- And the reason names the skill and says to install it as an ordinary agent skill instead
+
+<a id="ldl:F-007:scenario:F-007-11"></a>
+
+### F-007-11 · A plugin skill attaches only to what core defines
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-11
+
+- Given a plugin with a skill that attaches to a step core does not define
+- When I run "aa plugin install &lt;plugin&gt;"
+- Then the plugin is refused
+- And the reason names the unknown step

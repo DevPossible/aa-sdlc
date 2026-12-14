@@ -1,109 +1,183 @@
-# F-059 /aa-rf-refine-ticket brings one ticket to the definition of ready
+<!-- Generated from ldl/requirements/refinement/refine-ticket.requirements.ton by scripts/Sync-Ldl.ps1 -->
 
-| Feature | F-059 |
-| --- | --- |
-| Name | /aa-rf-refine-ticket brings one ticket to the definition of ready |
-| Tags | @agent @refinement @O-10 @O-13 @T-12 |
-| File | refine-ticket |
+# /aa-rf-refine-ticket brings one ticket to the definition of ready · F-059
 
-Scenarios linked and complete, acceptance criteria checkable, size grounded in implementation
-thinking, dependencies clear, questions answered or owned, and the repository revision
-recorded so the step that picks the ticket up can see what moved.
+**Source**  `ldl-requirements-draft/1` · LDL 1.0 · SHA-256 `78daf78ec2875d8145833393fc57d485a30ebbc1167f25cb229236331d876e61`
 
-## Background
+## Feature
 
-| Step | Text |
-| --- | --- |
-| Given | a project bootstrapped with "aa init" |
-| And | a ticket with draft scenarios and open questions |
+<a id="ldl:F-059:feature:F-059"></a>
 
-## F-059-01 Scenarios are read before the description
+### F-059
 
-| Scenario | F-059-01 |
-| --- | --- |
-| Name | Scenarios are read before the description |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Output path**  refinement/refine-ticket.feature
 
-| Step | Text |
-| --- | --- |
-| When | "/aa-rf-refine-ticket" starts |
-| Then | it reads the linked scenarios first |
-| And | the acceptance criteria it records are the scenarios, not a restatement |
+**Tags**  @agent · @refinement · @O-10 · @O-13 · @T-12
 
-## F-059-02 A gap becomes a question, not a guess
+**Description**  Scenarios linked and complete, acceptance criteria checkable, size grounded in implementation<br>thinking, dependencies clear, questions answered or owned, and the repository revision<br>recorded so the step that picks the ticket up can see what moved.
 
-| Scenario | F-059-02 |
-| --- | --- |
-| Name | A gap becomes a question, not a guess |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Background**
 
-| Step | Text |
-| --- | --- |
-| Given | a scenario the ticket needs does not exist |
-| When | "/aa-rf-refine-ticket" notices |
-| Then | a question is added to the ticket for Business Analysis |
-| And | no scenario is invented |
+- Given a project bootstrapped with "aa init"
+- And a ticket with draft scenarios and open questions
 
-## F-059-03 A scope-changing question blocks readiness
+## Scenarios
 
-| Scenario | F-059-03 |
-| --- | --- |
-| Name | A scope-changing question blocks readiness |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-059:scenario:F-059-01"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | an open question would change the scope of the ticket |
-| When | "/aa-rf-refine-ticket" assesses readiness |
-| Then | the ticket is reported as not ready however small it looks |
+### F-059-01 · Scenarios are read before the description
 
-## F-059-04 The size is grounded in thinking
+**Status**  Approved
 
-| Scenario | F-059-04 |
-| --- | --- |
-| Name | The size is grounded in thinking |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| When | "/aa-rf-refine-ticket" sizes the ticket |
-| Then | the ticket first records what changes, what is unknown, and what could go wrong |
-| And | the size cites that reasoning |
-| And | a number requested before the thinking exists is given as a labelled range and not recorded |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-01
 
-## F-059-05 The revision is recorded
+- When "/aa-rf-refine-ticket" starts
+- Then it reads the linked scenarios first
+- And the acceptance criteria it records are the scenarios, not a restatement
 
-| Scenario | F-059-05 |
-| --- | --- |
-| Name | The revision is recorded |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-059:scenario:F-059-02"></a>
 
-| Step | Text |
-| --- | --- |
-| When | "/aa-rf-refine-ticket" marks the ticket ready |
-| Then | the ticket records the repository revision its scenarios were checked against |
+### F-059-02 · A gap becomes a question, not a guess
 
-## F-059-06 Not ready is said plainly
+**Status**  Approved
 
-| Scenario | F-059-06 |
-| --- | --- |
-| Name | Not ready is said plainly |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | one item of the definition of ready is not met |
-| When | "/aa-rf-refine-ticket" finishes |
-| Then | the ticket says which item is unmet and whether it proceeds anyway |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-02
+
+- Given a scenario the ticket needs does not exist
+- When "/aa-rf-refine-ticket" notices
+- Then a question is added to the ticket for Business Analysis
+- And no scenario is invented
+
+<a id="ldl:F-059:scenario:F-059-03"></a>
+
+### F-059-03 · A scope-changing question blocks readiness
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-03
+
+- Given an open question would change the scope of the ticket
+- When "/aa-rf-refine-ticket" assesses readiness
+- Then the ticket is reported as not ready however small it looks
+
+<a id="ldl:F-059:scenario:F-059-04"></a>
+
+### F-059-04 · The size is grounded in thinking
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-04
+
+- When "/aa-rf-refine-ticket" sizes the ticket
+- Then the ticket first records what changes, what is unknown, and what could go wrong
+- And the size cites that reasoning
+- And a number requested before the thinking exists is given as a labelled range and not recorded
+
+<a id="ldl:F-059:scenario:F-059-05"></a>
+
+### F-059-05 · The revision is recorded
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-05
+
+- When "/aa-rf-refine-ticket" marks the ticket ready
+- Then the ticket records the repository revision its scenarios were checked against
+
+<a id="ldl:F-059:scenario:F-059-06"></a>
+
+### F-059-06 · Not ready is said plainly
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/refinement/refine-ticket.md#F-059-06
+
+- Given one item of the definition of ready is not met
+- When "/aa-rf-refine-ticket" finishes
+- Then the ticket says which item is unmet and whether it proceeds anyway
+
+## Relationships
+
+<a id="ldl:F-059:relationship:O-10-F-059-01"></a>
+
+### O-10-F-059-01
+
+aa-sdlc/framework@1.0.0#policy/O-10 → governs → [F-059#scenario/F-059-01](#ldl:F-059:scenario:F-059-01)
+
+<a id="ldl:F-059:relationship:O-13-F-059-01"></a>
+
+### O-13-F-059-01
+
+aa-sdlc/framework@1.0.0#policy/O-13 → governs → [F-059#scenario/F-059-01](#ldl:F-059:scenario:F-059-01)
+
+<a id="ldl:F-059:relationship:O-10-F-059-02"></a>
+
+### O-10-F-059-02
+
+aa-sdlc/framework@1.0.0#policy/O-10 → governs → [F-059#scenario/F-059-02](#ldl:F-059:scenario:F-059-02)
+
+<a id="ldl:F-059:relationship:O-13-F-059-02"></a>
+
+### O-13-F-059-02
+
+aa-sdlc/framework@1.0.0#policy/O-13 → governs → [F-059#scenario/F-059-02](#ldl:F-059:scenario:F-059-02)
+
+<a id="ldl:F-059:relationship:O-10-F-059-03"></a>
+
+### O-10-F-059-03
+
+aa-sdlc/framework@1.0.0#policy/O-10 → governs → [F-059#scenario/F-059-03](#ldl:F-059:scenario:F-059-03)
+
+<a id="ldl:F-059:relationship:O-13-F-059-03"></a>
+
+### O-13-F-059-03
+
+aa-sdlc/framework@1.0.0#policy/O-13 → governs → [F-059#scenario/F-059-03](#ldl:F-059:scenario:F-059-03)
+
+<a id="ldl:F-059:relationship:O-10-F-059-04"></a>
+
+### O-10-F-059-04
+
+aa-sdlc/framework@1.0.0#policy/O-10 → governs → [F-059#scenario/F-059-04](#ldl:F-059:scenario:F-059-04)
+
+<a id="ldl:F-059:relationship:O-13-F-059-04"></a>
+
+### O-13-F-059-04
+
+aa-sdlc/framework@1.0.0#policy/O-13 → governs → [F-059#scenario/F-059-04](#ldl:F-059:scenario:F-059-04)
+
+<a id="ldl:F-059:relationship:O-10-F-059-05"></a>
+
+### O-10-F-059-05
+
+aa-sdlc/framework@1.0.0#policy/O-10 → governs → [F-059#scenario/F-059-05](#ldl:F-059:scenario:F-059-05)
+
+<a id="ldl:F-059:relationship:O-13-F-059-05"></a>
+
+### O-13-F-059-05
+
+aa-sdlc/framework@1.0.0#policy/O-13 → governs → [F-059#scenario/F-059-05](#ldl:F-059:scenario:F-059-05)
+
+<a id="ldl:F-059:relationship:O-10-F-059-06"></a>
+
+### O-10-F-059-06
+
+aa-sdlc/framework@1.0.0#policy/O-10 → governs → [F-059#scenario/F-059-06](#ldl:F-059:scenario:F-059-06)
+
+<a id="ldl:F-059:relationship:O-13-F-059-06"></a>
+
+### O-13-F-059-06
+
+aa-sdlc/framework@1.0.0#policy/O-13 → governs → [F-059#scenario/F-059-06](#ldl:F-059:scenario:F-059-06)

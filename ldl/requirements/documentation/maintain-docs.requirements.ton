@@ -1,0 +1,162 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-017",
+    title = "/aa-doc-maintain-docs audits feature files and documentation against the feature pages",
+    path = "documentation/maintain-docs.feature",
+    tags = ["@agent","@documentation","@O-16","@T-12"],
+    description = "Walk from the feature pages outward: check that every feature file in the repository was\npulled from its page, unedited, and is current with it, then check the rest of the\ndocumentation against the pages, the code, and the running software. Fix what has drifted,\ndelete what describes something that no longer exists, surface contradictions as conflicts,\nand report what was checked, fixed, and ticketed.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a maintenance ticket and a previous documentation health report naming the revision and page versions it audited"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-017-01",
+      title = "The scope is the changes since the last audit",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/maintain-docs.md#F-017-01",
+      steps = [
+        "When \"/aa-doc-maintain-docs\" starts",
+        "Then it computes the range of changes merged since the revision the last report audited",
+        "And it lists the feature pages, feature files, code, and documents changed in that range",
+        "And it records the head revision and the page versions this audit is made against"
+      ]
+    },
+    {
+      id = "F-017-02",
+      title = "A page behind its feature file is fixed from the feature file",
+      status = "Retired",
+      reason = "Not recorded",
+      source = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/maintain-docs.md#F-017-02",
+      steps = [
+        "Given a feature file changed and its knowledge base page did not",
+        "When \"/aa-doc-maintain-docs\" compares them",
+        "Then the page is updated to match the feature file",
+        "And the fix is listed in the health report"
+      ]
+    },
+    {
+      id = "F-017-03",
+      title = "A document that states what no scenario states is a conflict",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/maintain-docs.md#F-017-03",
+      steps = [
+        "Given a knowledge base page or a document describes behaviour no scenario on the feature pages states",
+        "When \"/aa-doc-maintain-docs\" compares them",
+        "Then a question naming the document and the behaviour is on the ticket",
+        "And neither the feature page nor the document is changed to hide the difference"
+      ]
+    },
+    {
+      id = "F-017-04",
+      title = "Documentation for something that no longer exists is deleted",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/maintain-docs.md#F-017-04",
+      steps = [
+        "Given a document in the documents folder describes a component that is no longer in the code",
+        "When \"/aa-doc-maintain-docs\" checks the documents folder",
+        "Then the document is deleted",
+        "And the deletion is listed in the health report"
+      ]
+    },
+    {
+      id = "F-017-05",
+      title = "What needs an owner becomes a ticket",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/maintain-docs.md#F-017-05",
+      steps = [
+        "Given a finding that needs a decision this run cannot make",
+        "When \"/aa-doc-maintain-docs\" sorts its findings",
+        "Then a ticket in the configured project carries the finding",
+        "And the anchor ticket and the health report link to it"
+      ]
+    },
+    {
+      id = "F-017-06",
+      title = "The health report lives in the knowledge base",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/maintain-docs.md#F-017-06",
+      steps = [
+        "When \"/aa-doc-maintain-docs\" finishes",
+        "Then a health report in the knowledge base lists the revision range and page versions, what was checked, fixed, deleted, ticketed, and not checked",
+        "And the report is linked from the ticket"
+      ]
+    },
+    {
+      id = "F-017-07",
+      title = "Fixes are staged on a branch and presented, committed only with authorization",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/maintain-docs.md#F-017-07",
+      steps = [
+        "When \"/aa-doc-maintain-docs\" finishes",
+        "Then the documentation changes are on a branch that references the ticket",
+        "And they are staged as one change set with a Conventional Commit message naming the ticket",
+        "And no commit is made without explicit authorization covering the task"
+      ]
+    },
+    {
+      id = "F-017-08",
+      title = "A feature file behind its page is pulled again",
+      status = "Approved",
+      tags = ["@R-46"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/maintain-docs.md#F-017-08",
+      steps = [
+        "Given a feature page changed and the feature file pulled from it did not",
+        "When \"/aa-doc-maintain-docs\" checks the feature files against their pages",
+        "Then the feature file is brought up to date by pulling the page",
+        "And the page is not changed to match the feature file",
+        "And the fix is listed in the health report"
+      ]
+    },
+    {
+      id = "F-017-09",
+      title = "A feature file edited by hand is restored from its page",
+      status = "Approved",
+      tags = ["@G-18","@R-46"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/maintain-docs.md#F-017-09",
+      steps = [
+        "Given a feature file with no provenance header or a checksum that no longer matches",
+        "When \"/aa-doc-maintain-docs\" runs the feature-file check",
+        "Then the check's output is quoted in the health report",
+        "And the feature file is restored by pulling its page",
+        "And a change the edit meant is proposed on the page for its owner to approve"
+      ]
+    },
+    {
+      id = "F-017-10",
+      title = "A feature file no page generates is a conflict",
+      status = "Approved",
+      tags = ["@T-12","@R-46"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/maintain-docs.md#F-017-10",
+      steps = [
+        "Given a feature file that no feature page generates",
+        "When \"/aa-doc-maintain-docs\" runs the feature-file check",
+        "Then a question naming the feature file is on the ticket",
+        "And the feature file is neither absorbed into a page nor deleted without its owner's word"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-16-F-017-01", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-017#scenario/F-017-01" },
+    { id = "O-16-F-017-03", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-017#scenario/F-017-03" },
+    { id = "O-16-F-017-04", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-017#scenario/F-017-04" },
+    { id = "O-16-F-017-05", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-017#scenario/F-017-05" },
+    { id = "O-16-F-017-06", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-017#scenario/F-017-06" },
+    { id = "O-16-F-017-07", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-017#scenario/F-017-07" },
+    { id = "O-16-F-017-08", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-017#scenario/F-017-08" },
+    { id = "O-16-F-017-09", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-017#scenario/F-017-09" },
+    { id = "O-16-F-017-10", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-017#scenario/F-017-10" }
+  ]
+}

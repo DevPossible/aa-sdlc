@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/check-currency-before-starting. Do not edit: change the page, then pull it.
-# Checksum: sha256:369802ef00210a41d657c689c88433bc1aa554e8e4a12c193975d8a6ca5982ad
 @framework @agent @O-13 @T-12 @T-03 @F-019
 Feature: A refined ticket is checked against the repository before work starts
   Refinement has a shelf life. A ticket records the repository revision and the feature page

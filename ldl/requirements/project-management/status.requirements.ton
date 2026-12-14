@@ -1,0 +1,112 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-057",
+    title = "/aa-pm-status reports status from the record, not from memory",
+    path = "project-management/status.feature",
+    tags = ["@agent","@project-management","@O-03","@T-04","@T-07"],
+    description = "Produce a status report for an iteration, epic, or release from the ticket system and source\ncontrol: done, in progress, blocked, at risk, and why. Every claim traces to a ticket or a\nmerge request, blockers come first, and what could not be seen is said.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an iteration in the ticket system with committed tickets and branches referencing them"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-057-01",
+      title = "Counts come from a tool and are quoted",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/status.md#F-057-01",
+      steps = [
+        "When \"/aa-pm-status\" reports on the iteration",
+        "Then the tickets in scope are counted by state with a tool",
+        "And the report quotes the counts, such as how many of the committed tickets are done, in review, and blocked",
+        "And no state is described with a word like \"most\""
+      ]
+    },
+    {
+      id = "F-057-02",
+      title = "Every claim traces to a ticket or a merge request",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/status.md#F-057-02",
+      steps = [
+        "When \"/aa-pm-status\" produces the report",
+        "Then each item in the report links to the ticket or merge request that evidences it"
+      ]
+    },
+    {
+      id = "F-057-03",
+      title = "Source control can contradict the ticket",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/status.md#F-057-03",
+      steps = [
+        "Given a ticket marked done whose branch is not merged",
+        "When \"/aa-pm-status\" reads source control for the scope",
+        "Then the ticket is reported as at risk",
+        "And the report names the unmerged branch as the reason"
+      ]
+    },
+    {
+      id = "F-057-04",
+      title = "Blocked items come first and name an owner",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/status.md#F-057-04",
+      steps = [
+        "Given two tickets are blocked",
+        "When \"/aa-pm-status\" assembles the report",
+        "Then the blocked and at-risk items appear before the finished ones",
+        "And each names its blocker and who owns unblocking it"
+      ]
+    },
+    {
+      id = "F-057-05",
+      title = "The report says what changed",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/status.md#F-057-05",
+      steps = [
+        "Given a previous status report exists",
+        "When \"/aa-pm-status\" produces the new report",
+        "Then it lists the items that changed state, the blockers raised or cleared, and the scope added or removed since the previous report"
+      ]
+    },
+    {
+      id = "F-057-06",
+      title = "An unreachable system is reported, not omitted",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/status.md#F-057-06",
+      steps = [
+        "Given source control cannot be reached",
+        "When \"/aa-pm-status\" produces the report",
+        "Then the report says source control was unreachable and what it would have covered"
+      ]
+    },
+    {
+      id = "F-057-07",
+      title = "The report is returned and posted only if asked",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/status.md#F-057-07",
+      steps = [
+        "When \"/aa-pm-status\" finishes",
+        "Then the report is returned to the user",
+        "And it is posted to the knowledge base or the iteration ticket only when the user asked for that"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-03-F-057-01", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-057#scenario/F-057-01" },
+    { id = "O-03-F-057-02", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-057#scenario/F-057-02" },
+    { id = "O-03-F-057-03", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-057#scenario/F-057-03" },
+    { id = "O-03-F-057-04", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-057#scenario/F-057-04" },
+    { id = "O-03-F-057-05", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-057#scenario/F-057-05" },
+    { id = "O-03-F-057-06", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-057#scenario/F-057-06" },
+    { id = "O-03-F-057-07", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-057#scenario/F-057-07" }
+  ]
+}

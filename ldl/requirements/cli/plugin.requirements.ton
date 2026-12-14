@@ -1,0 +1,159 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-007",
+    title = "aa plugin manages plugins at a scope",
+    path = "cli/plugin.feature",
+    tags = ["@cli","@T-02"],
+    description = "Plugins supply the specifics the core deliberately leaves out: tech-stack packs, tool packs,\nand process packs. They add skills, steps, guidance, and requirements without changing core,\nand every skill in a plugin attaches to the life cycle: it names the core step or process it\nserves, or the core requirement it satisfies. A skill that attaches to nothing is an ordinary\nagent skill, not a plugin.",
+    background = [
+      "Given \"aa setup\" has been run on this machine"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-007-01",
+      title = "Install a plugin at project scope",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-01",
+      steps = [
+        "Given I am in a repository initialised with \"aa init\"",
+        "When I run \"aa plugin install <plugin>\"",
+        "Then the plugin's skills and commands are installed at project scope",
+        "And the project config records the plugin with its version and source"
+      ]
+    },
+    {
+      id = "F-007-02",
+      title = "Install a plugin at user scope",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-02",
+      steps = [
+        "When I run \"aa plugin install <plugin> --scope user\"",
+        "Then the plugin's skills and commands are installed at user scope",
+        "And the user config records the plugin"
+      ]
+    },
+    {
+      id = "F-007-03",
+      title = "add is another name for install",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-03",
+      steps = [
+        "Given I am in a repository initialised with \"aa init\"",
+        "When I run \"aa plugin add <plugin>\"",
+        "Then the plugin's skills and commands are installed at project scope"
+      ]
+    },
+    {
+      id = "F-007-04",
+      title = "Update a plugin from its source",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-04",
+      steps = [
+        "Given a plugin is installed at a scope",
+        "And its source now has a newer version that adds one skill and drops another",
+        "When I run \"aa plugin update <plugin>\"",
+        "Then the new skill is installed and the dropped skill is removed",
+        "And the config records the newer version",
+        "And the output names the old and new versions and what was added, changed, and removed",
+        "And core skills are untouched"
+      ]
+    },
+    {
+      id = "F-007-05",
+      title = "Update every plugin at a scope",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-05",
+      steps = [
+        "Given a plugin is installed at a scope",
+        "When I run \"aa plugin update\"",
+        "Then every plugin recorded at that scope is reinstalled from its source",
+        "And a plugin already at its source's version is reported as current"
+      ]
+    },
+    {
+      id = "F-007-06",
+      title = "Remove a plugin",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-06",
+      steps = [
+        "Given a plugin is installed at a scope",
+        "When I run \"aa plugin remove <plugin>\"",
+        "Then its skills and commands are removed from that scope",
+        "And core skills are untouched"
+      ]
+    },
+    {
+      id = "F-007-07",
+      title = "List plugins",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-07",
+      steps = [
+        "When I run \"aa plugin list\"",
+        "Then it lists installed plugins by scope, with each one's version and source",
+        "And it lists the plugins available from the organisation config repository, if one is set"
+      ]
+    },
+    {
+      id = "F-007-08",
+      title = "A plugin cannot change core",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-08",
+      steps = [
+        "Given a plugin that redefines a core skill",
+        "When I run \"aa plugin install <plugin>\"",
+        "Then the plugin is refused",
+        "And the reason names the core skill it tried to change"
+      ]
+    },
+    {
+      id = "F-007-09",
+      title = "A plugin declares one of the three kinds",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-09",
+      steps = [
+        "Given a plugin whose kind is not tech-stack, tool, or process",
+        "When I run \"aa plugin install <plugin>\"",
+        "Then the plugin is refused",
+        "And the reason names the three kinds"
+      ]
+    },
+    {
+      id = "F-007-10",
+      title = "Every plugin skill attaches to the life cycle",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-10",
+      steps = [
+        "Given a plugin with a skill that names no core step, process, or requirement",
+        "When I run \"aa plugin install <plugin>\"",
+        "Then the plugin is refused",
+        "And the reason names the skill and says to install it as an ordinary agent skill instead"
+      ]
+    },
+    {
+      id = "F-007-11",
+      title = "A plugin skill attaches only to what core defines",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/plugin.md#F-007-11",
+      steps = [
+        "Given a plugin with a skill that attaches to a step core does not define",
+        "When I run \"aa plugin install <plugin>\"",
+        "Then the plugin is refused",
+        "And the reason names the unknown step"
+      ]
+    }
+  ]
+}

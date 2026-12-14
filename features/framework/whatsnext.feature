@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/whatsnext. Do not edit: change the page, then pull it.
-# Checksum: sha256:6a8387af52ea41ab88ccc25cc4f2096babfa7716f7d00dc8da2247411cbc325f
 @agent @framework @T-03 @T-04 @T-10 @F-045
 Feature: /aa-fw-whatsnext names the one thing to do next
   The step reviews the working folder, and the ticket system and knowledge base it links to, in a
@@ -84,15 +82,15 @@ Feature: /aa-fw-whatsnext names the one thing to do next
     Then it recommends "<command>" with that ticket id
 
     Examples:
-      | state                             | command                    |
-      | New                               | /aa-rf-refine-ticket       |
-      | Refined                           | /aa-ip-plan-implementation |
-      | Planned                           | /aa-dev-implement          |
-      | In progress                       | /aa-dev-implement          |
-      | In review, awaiting review        | /aa-dev-review             |
-      | In review, reviewed but unmerged  | /aa-dev-finish-branch      |
-      | In review, with its change merged | /aa-ba-uat                 |
-      | Accepted                          | /aa-rel-prepare-release    |
+      | state | command |
+      | New | /aa-rf-refine-ticket |
+      | Refined | /aa-ip-plan-implementation |
+      | Planned | /aa-dev-implement |
+      | In progress | /aa-dev-implement |
+      | In review, awaiting review | /aa-dev-review |
+      | In review, reviewed but unmerged | /aa-dev-finish-branch |
+      | In review, with its change merged | /aa-ba-uat |
+      | Accepted | /aa-rel-prepare-release |
 
   @F-045-10
   Scenario: No iteration and no backlog

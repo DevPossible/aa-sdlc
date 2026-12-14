@@ -1,166 +1,165 @@
-# F-093 Feature tooling preserves reviewed requirements
+<!-- Generated from ldl/requirements/framework/feature-tooling.requirements.ton by scripts/Sync-Ldl.ps1 -->
 
-| Feature | F-093 |
-| --- | --- |
-| Name | Feature tooling preserves reviewed requirements |
-| Tags | @agent @T-12 |
-| File | feature-tooling |
+# Feature tooling preserves reviewed requirements · F-093
 
-The ten behavior changes approved in the eleven-item backport on 2026-11-02.
-Executable regression coverage and the local approval anchor are in docs/feature-tooling-backport.md.
+**Source**  `ldl-requirements-draft/1` · LDL 1.0 · SHA-256 `f98965f2859f7e6868fa446fcbb7e30e0dddd922e6b6b58b037906cad9366bcd`
 
-## F-093-01 MCP exports preserve every scenario
+## Feature
 
-| Scenario | F-093-01 |
-| --- | --- |
-| Name | MCP exports preserve every scenario |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-093:feature:F-093"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | a feature page exported with Setext headings or empty table headers |
-| When | the page is converted |
-| Then | the Approved output equals the canonical Markdown output including identities steps and examples |
+### F-093
 
-## F-093-02 Malformed requirement tables cannot disappear
+**Output path**  framework/feature-tooling.feature
 
-| Scenario | F-093-02 |
-| --- | --- |
-| Name | Malformed requirement tables cannot disappear |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Tags**  @agent · @T-12
 
-| Step | Text |
-| --- | --- |
-| Given | a page with malformed duplicate foreign or unconsumed requirement tables |
-| When | the page is converted including a selected subset |
-| Then | conversion fails before generating acceptance output |
+**Description**  The ten behavior changes approved in the eleven-item backport on 2026-11-02.<br>Executable regression coverage and the local approval anchor are in docs/feature-tooling-backport.md.
 
-## F-093-03 Invalid synchronization sources preserve the batch
+## Scenarios
 
-| Scenario | F-093-03 |
-| --- | --- |
-| Name | Invalid synchronization sources preserve the batch |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-093:scenario:F-093-01"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | existing generated features and a missing Requirements folder invalid page duplicate destination or unsafe filename |
-| When | feature synchronization is requested |
-| Then | it fails before changing any generated file |
+### F-093-01 · MCP exports preserve every scenario
 
-## F-093-04 Public tooling modules have versioned manifests
+**Status**  Approved
 
-| Scenario | F-093-04 |
-| --- | --- |
-| Name | Public tooling modules have versioned manifests |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | the installed feature converter and snapshot importer |
-| When | their manifests are inspected and imported |
-| Then | each declares its version PowerShell requirement and explicit public exports |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/feature-tooling.md#F-093-01
 
-## F-093-05 Snapshot import uses the configured knowledge identity
+- Given a feature page exported with Setext headings or empty table headers
+- When the page is converted
+- Then the Approved output equals the canonical Markdown output including identities steps and examples
 
-| Scenario | F-093-05 |
-| --- | --- |
-| Name | Snapshot import uses the configured knowledge identity |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-093:scenario:F-093-02"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | an offline storage snapshot and the project's configured knowledge space and URL |
-| When | the snapshot is imported |
-| Then | only Approved scenarios generate with the exact page and version provenance |
-| And | invalid metadata wrong spaces and unsupported content are rejected |
+### F-093-02 · Malformed requirement tables cannot disappear
 
-## F-093-06 Named entities preserve one reference layer
+**Status**  Approved
 
-| Scenario | F-093-06 |
-| --- | --- |
-| Name | Named entities preserve one reference layer |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | a storage snapshot containing named numeric and escaped entity references |
-| When | it is imported |
-| Then | recognized references retain their exact text without becoming markup |
-| And | unknown references DTDs and external entities are rejected |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/feature-tooling.md#F-093-02
 
-## F-093-07 Simple preamble lists preserve meaning
+- Given a page with malformed duplicate foreign or unconsumed requirement tables
+- When the page is converted including a selected subset
+- Then conversion fails before generating acceptance output
 
-| Scenario | F-093-07 |
-| --- | --- |
-| Name | Simple preamble lists preserve meaning |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-093:scenario:F-093-03"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | a storage snapshot containing a simple ordered or unordered preamble list |
-| When | it is imported |
-| Then | item order text and links survive |
-| And | unsupported nesting attributes casing and scenario lists are rejected |
+### F-093-03 · Invalid synchronization sources preserve the batch
 
-## F-093-08 Snapshot command preserves destination identity
+**Status**  Approved
 
-| Scenario | F-093-08 |
-| --- | --- |
-| Name | Snapshot command preserves destination identity |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | an offline snapshot and an existing generated feature |
-| When | the snapshot command generates or checks its output |
-| Then | source changes downgrades same-version conflicts and hand edits are rejected without replacing existing bytes |
-| And | lost approvals never silently delete the destination |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/feature-tooling.md#F-093-03
 
-## F-093-09 Exact Approved scenario selection preserves source order
+- Given existing generated features and a missing Requirements folder invalid page duplicate destination or unsafe filename
+- When feature synchronization is requested
+- Then it fails before changing any generated file
 
-| Scenario | F-093-09 |
-| --- | --- |
-| Name | Exact Approved scenario selection preserves source order |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-093:scenario:F-093-04"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | a fully validated feature page and an explicit list of Approved scenario IDs |
-| When | a component projection is generated |
-| Then | only those scenarios generate in source order with their IDs recorded |
-| And | empty duplicate unknown case-mismatched Draft or Retired selections are rejected |
+### F-093-04 · Public tooling modules have versioned manifests
 
-## F-093-10 Selected output binds the full source
+**Status**  Approved
 
-| Scenario | F-093-10 |
-| --- | --- |
-| Name | Selected output binds the full source |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | a selected projection bound to its full source Markdown checksum |
-| When | the source selection version or projection metadata changes |
-| Then | the import command rejects same-version conflicts malformed metadata and silent membership changes |
-| And | a newer valid source updates the full-source checksum even when selected steps stay unchanged |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/feature-tooling.md#F-093-04
+
+- Given the installed feature converter and snapshot importer
+- When their manifests are inspected and imported
+- Then each declares its version PowerShell requirement and explicit public exports
+
+<a id="ldl:F-093:scenario:F-093-05"></a>
+
+### F-093-05 · Snapshot import uses the configured knowledge identity
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/feature-tooling.md#F-093-05
+
+- Given an offline storage snapshot and the project's configured knowledge space and URL
+- When the snapshot is imported
+- Then only Approved scenarios generate with the exact page and version provenance
+- And invalid metadata wrong spaces and unsupported content are rejected
+
+<a id="ldl:F-093:scenario:F-093-06"></a>
+
+### F-093-06 · Named entities preserve one reference layer
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/feature-tooling.md#F-093-06
+
+- Given a storage snapshot containing named numeric and escaped entity references
+- When it is imported
+- Then recognized references retain their exact text without becoming markup
+- And unknown references DTDs and external entities are rejected
+
+<a id="ldl:F-093:scenario:F-093-07"></a>
+
+### F-093-07 · Simple preamble lists preserve meaning
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/feature-tooling.md#F-093-07
+
+- Given a storage snapshot containing a simple ordered or unordered preamble list
+- When it is imported
+- Then item order text and links survive
+- And unsupported nesting attributes casing and scenario lists are rejected
+
+<a id="ldl:F-093:scenario:F-093-08"></a>
+
+### F-093-08 · Snapshot command preserves destination identity
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/feature-tooling.md#F-093-08
+
+- Given an offline snapshot and an existing generated feature
+- When the snapshot command generates or checks its output
+- Then source changes downgrades same-version conflicts and hand edits are rejected without replacing existing bytes
+- And lost approvals never silently delete the destination
+
+<a id="ldl:F-093:scenario:F-093-09"></a>
+
+### F-093-09 · Exact Approved scenario selection preserves source order
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/feature-tooling.md#F-093-09
+
+- Given a fully validated feature page and an explicit list of Approved scenario IDs
+- When a component projection is generated
+- Then only those scenarios generate in source order with their IDs recorded
+- And empty duplicate unknown case-mismatched Draft or Retired selections are rejected
+
+<a id="ldl:F-093:scenario:F-093-10"></a>
+
+### F-093-10 · Selected output binds the full source
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/feature-tooling.md#F-093-10
+
+- Given a selected projection bound to its full source Markdown checksum
+- When the source selection version or projection metadata changes
+- Then the import command rejects same-version conflicts malformed metadata and silent membership changes
+- And a newer valid source updates the full-source checksum even when selected steps stay unchanged

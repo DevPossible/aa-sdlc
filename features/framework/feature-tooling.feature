@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/feature-tooling. Do not edit: change the page, then pull it.
-# Checksum: sha256:f0814a8c3d04187b0824254d5c11922260be23930ee6220fda81c89317f6b51f
 @agent @T-12 @F-093
 Feature: Feature tooling preserves reviewed requirements
   The ten behavior changes approved in the eleven-item backport on 2026-11-02.

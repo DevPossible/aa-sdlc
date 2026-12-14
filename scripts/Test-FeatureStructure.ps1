@@ -46,14 +46,16 @@ foreach ($file in $featureFiles) {
     $executorTags = @([regex]::Matches(($tagLines -join ' '), '@(cli|health|agent)\b') | ForEach-Object { $_.Value } | Sort-Object -Unique)
     if ($executorTags.Count -ne 1) {
         $problems.Add("${name}: expected exactly one executor tag (@cli, @health, or @agent) on the feature, found: $($executorTags -join ' ')")
+    } elseif (($name -cmatch '^cli[\\/]') -ne ($executorTags[0] -ceq '@cli')) {
+        $problems.Add("${name}: the integration runner selects @cli features under features/cli only")
     }
 
     # Every feature has one stable id, unique in the repository, and every scenario one derived
-    # from it, so tests can name what they prove (G-49); scripts/Add-FeatureId.ps1 assigns them
+    # from it, so tests can name what they prove (G-49).
     $featureIds = @([regex]::Matches(($tagLines -join ' '), '@(F-\d+)(?![-\d])') | ForEach-Object { $_.Groups[1].Value })
     $featureId = $null
     if ($featureIds.Count -ne 1) {
-        $problems.Add("${name}: expected exactly one feature id (@F-nnn) on the feature, found $($featureIds.Count); run scripts/Add-FeatureId.ps1")
+        $problems.Add("${name}: expected exactly one feature id (@F-nnn) on the feature, found $($featureIds.Count); check the LDL feature id")
     } else {
         $featureId = $featureIds[0]
         if ($seenFeatureIds.ContainsKey($featureId)) {
@@ -90,7 +92,7 @@ foreach ($file in $featureFiles) {
             $scenarioTags = if ($start -gt 0 -and $lines[$start - 1] -match '^\s*@') { $lines[$start - 1] } else { '' }
             $scenarioIds = @([regex]::Matches($scenarioTags, '@(F-\d+-\d+)') | ForEach-Object { $_.Groups[1].Value })
             if ($scenarioIds.Count -ne 1 -or -not $scenarioIds[0].StartsWith("$featureId-")) {
-                $problems.Add("${name}: scenario '$title' needs exactly one id of the form @$featureId-nn; run scripts/Add-FeatureId.ps1")
+                $problems.Add("${name}: scenario '$title' needs exactly one id of the form @$featureId-nn; check the LDL scenario id")
             } elseif ($seenScenarioIds.ContainsKey($scenarioIds[0])) {
                 $problems.Add("${name}: scenario id $($scenarioIds[0]) is used twice")
             } else {

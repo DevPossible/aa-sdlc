@@ -1,0 +1,101 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-087",
+    title = "Every product has doctrines, and every requirement is checked against them",
+    path = "framework/doctrines.feature",
+    tags = ["@framework","@agent","@O-28","@O-18","@T-03","@T-07"],
+    description = "Every product has one set of doctrines on a page in the Overview section of its knowledge base:\na one-sentence mission, who the product is for, a small number of doctrines each with a\npermanent D-nn id, and its non-goals. Outcomes, scenarios, architecture, decision records, the\norder of the backlog, and merge requests are checked against them and cite the doctrine they\nserve or are bounded by. A conflict is never absorbed silently: the work changes, or the\ndoctrines are amended from evidence with a decision record. No step blocks when there are none.",
+    background = [
+      "Given a project bootstrapped with \"aa init\" with a linked knowledge base"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-087-01",
+      title = "An outcome cites the doctrine it serves",
+      status = "Approved",
+      tags = ["@G-57"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/doctrines.md#F-087-01",
+      steps = [
+        "Given the product's doctrines page holds a mission, doctrines D-01 to D-04, and non-goals",
+        "When \"/aa-pd-define-outcome\" writes the anchor epic",
+        "Then the epic names the doctrines its outcome serves by their ids",
+        "And the epic says it conflicts with no doctrine or non-goal"
+      ]
+    },
+    {
+      id = "F-087-02",
+      title = "A scenario that conflicts with a non-goal is raised, not absorbed",
+      status = "Approved",
+      tags = ["@G-57"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/doctrines.md#F-087-02",
+      steps = [
+        "Given the product's doctrines list a non-goal",
+        "And a stakeholder asks for a behaviour the non-goal excludes",
+        "When \"/aa-ba-refine-requirements\" refines the scenario for it",
+        "Then it names the non-goal and the conflict on the ticket",
+        "And it does not mark the scenario Approved until the user decides to change the scenario or to propose an amendment"
+      ]
+    },
+    {
+      id = "F-087-03",
+      title = "A conflicting decision is checked the same way",
+      status = "Approved",
+      tags = ["@G-57"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/doctrines.md#F-087-03",
+      steps = [
+        "Given the product's doctrines include a doctrine that a proposed technical option contradicts",
+        "When \"/aa-ta-decide\" records the decision",
+        "Then the decision record names the doctrine among the reasons for the option chosen or rejected",
+        "And a choice that contradicts the doctrine is recorded only with an amendment the user agreed to"
+      ]
+    },
+    {
+      id = "F-087-04",
+      title = "The doctrines are amended deliberately, with a record",
+      status = "Approved",
+      tags = ["@G-58","@O-18"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/doctrines.md#F-087-04",
+      steps = [
+        "Given feedback from production shows a doctrine no longer describes what the product is for",
+        "When \"/aa-pd-iterate\" proposes an amendment",
+        "And \"/aa-pd-amend-doctrines\" makes it once the user agrees",
+        "Then a decision record states what changed in the doctrines and why",
+        "And a new doctrine takes the next free D-nn id",
+        "And a doctrine it replaces is marked retired and keeps its id"
+      ]
+    },
+    {
+      id = "F-087-05",
+      title = "No doctrines does not block a step",
+      status = "Approved",
+      tags = ["@T-03","@G-57"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/doctrines.md#F-087-05",
+      steps = [
+        "Given the product has no doctrines page",
+        "When \"/aa-ba-discover\" runs for a ticket",
+        "Then it produces its draft scenarios and question log",
+        "And it says the doctrine check was made against nothing"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-28-F-087-01", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-087#scenario/F-087-01" },
+    { id = "O-18-F-087-01", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-087#scenario/F-087-01" },
+    { id = "O-28-F-087-02", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-087#scenario/F-087-02" },
+    { id = "O-18-F-087-02", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-087#scenario/F-087-02" },
+    { id = "O-28-F-087-03", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-087#scenario/F-087-03" },
+    { id = "O-18-F-087-03", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-087#scenario/F-087-03" },
+    { id = "O-28-F-087-04", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-087#scenario/F-087-04" },
+    { id = "O-18-F-087-04", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-087#scenario/F-087-04" },
+    { id = "O-28-F-087-05", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-087#scenario/F-087-05" },
+    { id = "O-18-F-087-05", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-087#scenario/F-087-05" }
+  ]
+}

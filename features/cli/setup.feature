@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/cli/setup. Do not edit: change the page, then pull it.
-# Checksum: sha256:750ff5f501076ac4c570ac1db4c97a9edf94e83aae50a11e3aabcba2158712e6
 @cli @T-11 @F-008
 Feature: aa setup bootstraps the machine
   The main CLI verb. Run once per machine after installing the package globally. It prepares

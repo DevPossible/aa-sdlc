@@ -1,129 +1,172 @@
-# F-056 /aa-pm-retrospective turns the record of a period into a few improvements with owners
+<!-- Generated from ldl/requirements/project-management/retrospective.requirements.ton by scripts/Sync-Ldl.ps1 -->
 
-| Feature | F-056 |
-| --- | --- |
-| Name | /aa-pm-retrospective turns the record of a period into a few improvements with owners |
-| Tags | @agent @project-management @O-18 @T-07 @T-13 |
-| File | retrospective |
+# /aa-pm-retrospective turns the record of a period into a few improvements with owners · F-056
 
-Look at what actually happened in an iteration, release, or quarter, using the record rather
-than recollection, and turn it into a small number of concrete improvements, each a decision
-record and a ticket with an owner and a way to tell whether it worked.
+**Source**  `ldl-requirements-draft/1` · LDL 1.0 · SHA-256 `0792f5a53fc3ce725d2c6a8bebb05c374b6bcd030bbf3320ad02474e7c4204cc`
 
-## Background
+## Feature
 
-| Step | Text |
-| --- | --- |
-| Given | a project bootstrapped with "aa init" |
-| And | a completed iteration with ticket history and a previous retrospective in the knowledge base |
+<a id="ldl:F-056:feature:F-056"></a>
 
-## F-056-01 The last retrospective's changes are checked first
+### F-056
 
-| Scenario | F-056-01 |
-| --- | --- |
-| Name | The last retrospective's changes are checked first |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Output path**  project-management/retrospective.feature
 
-| Step | Text |
-| --- | --- |
-| Given | the previous retrospective raised improvement tickets |
-| When | "/aa-pm-retrospective" starts |
-| Then | the state of each of those tickets is read |
-| And | any that was not done is recorded as the first finding |
+**Tags**  @agent · @project-management · @O-18 · @T-07 · @T-13
 
-## F-056-02 The numbers come before the opinions
+**Description**  Look at what actually happened in an iteration, release, or quarter, using the record rather<br>than recollection, and turn it into a small number of concrete improvements, each a decision<br>record and a ticket with an owner and a way to tell whether it worked.
 
-| Scenario | F-056-02 |
-| --- | --- |
-| Name | The numbers come before the opinions |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Background**
 
-| Step | Text |
-| --- | --- |
-| When | "/aa-pm-retrospective" measures the period |
-| Then | cycle times, carry-over, reopened tickets, and blockers are computed from the ticket history with a tool |
-| And | the report states what the data shows before what people felt |
-| And | the two are kept distinct |
+- Given a project bootstrapped with "aa init"
+- And a completed iteration with ticket history and a previous retrospective in the knowledge base
 
-## F-056-03 Input from people is recorded as what people felt
+## Scenarios
 
-| Scenario | F-056-03 |
-| --- | --- |
-| Name | Input from people is recorded as what people felt |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-056:scenario:F-056-01"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | the user provides input from the people involved |
-| When | "/aa-pm-retrospective" records it |
-| Then | it appears after the numbers, marked as what people felt |
-| And | a disagreement between the data and the input is recorded as a finding |
+### F-056-01 · The last retrospective's changes are checked first
 
-## F-056-04 Three to keep and three to change
+**Status**  Approved
 
-| Scenario | F-056-04 |
-| --- | --- |
-| Name | Three to keep and three to change |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| When | "/aa-pm-retrospective" draws conclusions |
-| Then | the report names the top three things to keep and the top three to change |
-| And | each names the evidence that put it on the list |
-| And | no more than three changes become actions |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/retrospective.md#F-056-01
 
-## F-056-05 Each change is a decision record
+- Given the previous retrospective raised improvement tickets
+- When "/aa-pm-retrospective" starts
+- Then the state of each of those tickets is read
+- And any that was not done is recorded as the first finding
 
-| Scenario | F-056-05 |
-| --- | --- |
-| Name | Each change is a decision record |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-056:scenario:F-056-02"></a>
 
-| Step | Text |
-| --- | --- |
-| When | "/aa-pm-retrospective" records a change |
-| Then | a decision record is written, numbered next in the repository's sequence and dated |
-| And | it states the context, the options considered, the decision, and its consequences |
-| And | it is linked from the anchor ticket |
+### F-056-02 · The numbers come before the opinions
 
-## F-056-06 Each change is a ticket with an owner and a measure
+**Status**  Approved
 
-| Scenario | F-056-06 |
-| --- | --- |
-| Name | Each change is a ticket with an owner and a measure |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| When | "/aa-pm-retrospective" raises the improvement backlog |
-| Then | every change is a ticket in the configured ticket project with an owner |
-| And | each ticket says how the next retrospective will tell whether it worked |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/retrospective.md#F-056-02
 
-## F-056-07 Records in the repository are staged, not committed
+- When "/aa-pm-retrospective" measures the period
+- Then cycle times, carry-over, reopened tickets, and blockers are computed from the ticket history with a tool
+- And the report states what the data shows before what people felt
+- And the two are kept distinct
 
-| Scenario | F-056-07 |
-| --- | --- |
-| Name | Records in the repository are staged, not committed |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-056:scenario:F-056-03"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | the project keeps decision records in the documents folder |
-| When | "/aa-pm-retrospective" finishes |
-| Then | the new records are staged and presented with a Conventional Commit message |
-| And | no commit is made without explicit authorization covering the task |
+### F-056-03 · Input from people is recorded as what people felt
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/retrospective.md#F-056-03
+
+- Given the user provides input from the people involved
+- When "/aa-pm-retrospective" records it
+- Then it appears after the numbers, marked as what people felt
+- And a disagreement between the data and the input is recorded as a finding
+
+<a id="ldl:F-056:scenario:F-056-04"></a>
+
+### F-056-04 · Three to keep and three to change
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/retrospective.md#F-056-04
+
+- When "/aa-pm-retrospective" draws conclusions
+- Then the report names the top three things to keep and the top three to change
+- And each names the evidence that put it on the list
+- And no more than three changes become actions
+
+<a id="ldl:F-056:scenario:F-056-05"></a>
+
+### F-056-05 · Each change is a decision record
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/retrospective.md#F-056-05
+
+- When "/aa-pm-retrospective" records a change
+- Then a decision record is written, numbered next in the repository's sequence and dated
+- And it states the context, the options considered, the decision, and its consequences
+- And it is linked from the anchor ticket
+
+<a id="ldl:F-056:scenario:F-056-06"></a>
+
+### F-056-06 · Each change is a ticket with an owner and a measure
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/retrospective.md#F-056-06
+
+- When "/aa-pm-retrospective" raises the improvement backlog
+- Then every change is a ticket in the configured ticket project with an owner
+- And each ticket says how the next retrospective will tell whether it worked
+
+<a id="ldl:F-056:scenario:F-056-07"></a>
+
+### F-056-07 · Records in the repository are staged, not committed
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/retrospective.md#F-056-07
+
+- Given the project keeps decision records in the documents folder
+- When "/aa-pm-retrospective" finishes
+- Then the new records are staged and presented with a Conventional Commit message
+- And no commit is made without explicit authorization covering the task
+
+## Relationships
+
+<a id="ldl:F-056:relationship:O-18-F-056-01"></a>
+
+### O-18-F-056-01
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-056#scenario/F-056-01](#ldl:F-056:scenario:F-056-01)
+
+<a id="ldl:F-056:relationship:O-18-F-056-02"></a>
+
+### O-18-F-056-02
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-056#scenario/F-056-02](#ldl:F-056:scenario:F-056-02)
+
+<a id="ldl:F-056:relationship:O-18-F-056-03"></a>
+
+### O-18-F-056-03
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-056#scenario/F-056-03](#ldl:F-056:scenario:F-056-03)
+
+<a id="ldl:F-056:relationship:O-18-F-056-04"></a>
+
+### O-18-F-056-04
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-056#scenario/F-056-04](#ldl:F-056:scenario:F-056-04)
+
+<a id="ldl:F-056:relationship:O-18-F-056-05"></a>
+
+### O-18-F-056-05
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-056#scenario/F-056-05](#ldl:F-056:scenario:F-056-05)
+
+<a id="ldl:F-056:relationship:O-18-F-056-06"></a>
+
+### O-18-F-056-06
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-056#scenario/F-056-06](#ldl:F-056:scenario:F-056-06)
+
+<a id="ldl:F-056:relationship:O-18-F-056-07"></a>
+
+### O-18-F-056-07
+
+aa-sdlc/framework@1.0.0#policy/O-18 → governs → [F-056#scenario/F-056-07](#ldl:F-056:scenario:F-056-07)

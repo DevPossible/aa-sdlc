@@ -47,14 +47,14 @@ Reference projects the SDK is deliberately similar to:
 ## 2. Tenets and vocabulary
 
 The principles that govern the SDK's design are the **tenets**, kept in [tenets.md](tenets.md)
-and cited by ID (T-01 to T-11). The terms used throughout are defined in
+and cited by ID (T-01 to T-14). The terms used throughout are defined in
 [vocabulary.md](vocabulary.md). In one line: tenets govern everything; **disciplines** group
 skills by kind of work; a **process** is an ordered set of **steps** toward a goal; each step is
 delivered as a **skill** and invoked by a **command**; **guidance** is the specific advice
 attached to a step or process; a **requirement** is what a step or its guidance needs in order
 to be performed. Guidance not yet attached to a step is tracked in [guidance.md](guidance.md);
-requirements are registered in [requirements.md](requirements.md) and defined authoritatively
-as feature files under [`features/`](../features/).
+requirements are registered in [requirements.md](requirements.md). The SDK authors them
+in [LDL](../ldl/README.md) and generates its feature files and review pages.
 
 The framework is opinionated, and its **opinions** are stated up front in
 [opinions.md](opinions.md), in seven groups with the ids listed there and in the README. The

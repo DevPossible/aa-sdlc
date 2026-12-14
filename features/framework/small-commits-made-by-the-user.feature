@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/small-commits-made-by-the-user. Do not edit: change the page, then pull it.
-# Checksum: sha256:10eef1e6f876830ab2beb209c868718e6992d25dae8cf0844fc86e003136c274
 @framework @agent @O-17 @O-02 @T-06 @F-041
 Feature: Small, cohesive commits under explicit user authorization
   Every commit is one understandable change, small enough to review in one sitting. Commit

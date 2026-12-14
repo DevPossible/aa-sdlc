@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/requirements/tooling. Do not edit: change the page, then pull it.
-# Checksum: sha256:7bfad25bd4b1d86687270c2ebbcbacffe04ea51ec3956293761755d5e0c47b00
 @requirements @health @tooling @T-01 @F-066
 Feature: Tooling requirements
   What the project must supply. The framework names the category and the project, or a

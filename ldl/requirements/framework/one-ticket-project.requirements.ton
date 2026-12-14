@@ -1,0 +1,77 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-035",
+    title = "One repository, one ticket project",
+    path = "framework/one-ticket-project.feature",
+    tags = ["@framework","@agent","@O-09","@O-03"],
+    description = "Every repository maps to exactly one ticket system project. Many repositories may share it;\nnone manages tickets across two. The mapping lives in the project config and every anchored\nstep works within it.",
+    background = [
+      "Given a repository initialised with \"aa init\"",
+      "And its project config names one ticket project"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-035-01",
+      title = "Every step anchors within the configured project",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/one-ticket-project.md#F-035-01",
+      steps = [
+        "When any anchored step is run with a ticket id",
+        "Then the id is resolved within the configured project without a qualifier",
+        "And the step refuses an id from another project and explains why"
+      ]
+    },
+    {
+      id = "F-035-02",
+      title = "Two repositories share a project",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/one-ticket-project.md#F-035-02",
+      steps = [
+        "Given a second repository whose config names the same ticket project",
+        "When work in both repositories anchors on the same ticket",
+        "Then both record their branches and merge requests against that one ticket",
+        "And neither repository's config changes"
+      ]
+    },
+    {
+      id = "F-035-03",
+      title = "Cross-project work is linked, not shared",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/one-ticket-project.md#F-035-03",
+      steps = [
+        "Given work in this repository depends on a ticket in a different project",
+        "When a step needs to reference it",
+        "Then a ticket exists in this repository's project that links to the other",
+        "And the step anchors on the local ticket"
+      ]
+    },
+    {
+      id = "F-035-04",
+      title = "Health reports a repository drifting across projects",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/one-ticket-project.md#F-035-04",
+      steps = [
+        "Given branches or commits reference tickets from two projects",
+        "When \"/aa-fw-health\" runs",
+        "Then R-22 is reported as unmet with the foreign references listed"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-09-F-035-01", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-035#scenario/F-035-01" },
+    { id = "O-03-F-035-01", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-035#scenario/F-035-01" },
+    { id = "O-09-F-035-02", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-035#scenario/F-035-02" },
+    { id = "O-03-F-035-02", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-035#scenario/F-035-02" },
+    { id = "O-09-F-035-03", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-035#scenario/F-035-03" },
+    { id = "O-03-F-035-03", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-035#scenario/F-035-03" },
+    { id = "O-09-F-035-04", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-035#scenario/F-035-04" },
+    { id = "O-03-F-035-04", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-035#scenario/F-035-04" }
+  ]
+}

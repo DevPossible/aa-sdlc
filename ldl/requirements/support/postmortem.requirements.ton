@@ -1,0 +1,113 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-070",
+    title = "/aa-sup-postmortem finds contributing causes from the timeline and raises the tickets that prevent recurrence",
+    path = "support/postmortem.feature",
+    tags = ["@agent","@support","@O-18","@T-07"],
+    description = "After an incident is closed, review what happened using the timeline and the evidence, find\nthe contributing causes without blame, record each action as a decision record, and raise the\ntickets that will prevent recurrence or shorten the next response.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a closed incident ticket with a timeline and a mitigation record"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-070-01",
+      title = "Times are computed from the timeline, not estimated",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/postmortem.md#F-070-01",
+      steps = [
+        "When \"/aa-sup-postmortem\" states the times",
+        "Then time to detect, time to respond, time to restore, and the duration of impact are computed with a tool",
+        "And each quotes the timeline timestamps it was calculated from"
+      ]
+    },
+    {
+      id = "F-070-02",
+      title = "A gap in the timeline is said, not filled",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/postmortem.md#F-070-02",
+      steps = [
+        "Given the timeline has no timestamp for when the incident was detected",
+        "When \"/aa-sup-postmortem\" states the times",
+        "Then the review says the time to detect could not be computed",
+        "And no timeline entry is reconstructed"
+      ]
+    },
+    {
+      id = "F-070-03",
+      title = "Each decision is asked what made it reasonable at the time",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/postmortem.md#F-070-03",
+      steps = [
+        "When \"/aa-sup-postmortem\" walks the timeline",
+        "Then for each decision the review records what was known then and what was not"
+      ]
+    },
+    {
+      id = "F-070-04",
+      title = "Causes name systems and decisions, not people",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/postmortem.md#F-070-04",
+      steps = [
+        "When \"/aa-sup-postmortem\" lists the contributing causes",
+        "Then each cause names a system, a change, or a decision",
+        "And no cause names a person",
+        "And each cause cites the timeline entry or change that evidences it"
+      ]
+    },
+    {
+      id = "F-070-05",
+      title = "One action that removes the cause is preferred",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/postmortem.md#F-070-05",
+      steps = [
+        "Given a cause could be removed or surrounded by checks",
+        "When \"/aa-sup-postmortem\" chooses the actions",
+        "Then the action that removes the cause is preferred",
+        "And each choice is a decision record with its options and consequences, linked from the incident"
+      ]
+    },
+    {
+      id = "F-070-06",
+      title = "Every action is a ticket with an owner",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/postmortem.md#F-070-06",
+      steps = [
+        "When \"/aa-sup-postmortem\" raises the prevention tickets",
+        "Then every action item is a ticket in the configured ticket project with an owner",
+        "And the review links to each ticket"
+      ]
+    },
+    {
+      id = "F-070-07",
+      title = "The review is in the knowledge base and linked from the incident",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/postmortem.md#F-070-07",
+      steps = [
+        "When \"/aa-sup-postmortem\" finishes",
+        "Then the post-incident review is in the knowledge base",
+        "And the incident ticket links to it",
+        "And any decision records kept in the documents folder are staged and presented, not committed"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-18-F-070-01", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-070#scenario/F-070-01" },
+    { id = "O-18-F-070-02", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-070#scenario/F-070-02" },
+    { id = "O-18-F-070-03", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-070#scenario/F-070-03" },
+    { id = "O-18-F-070-04", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-070#scenario/F-070-04" },
+    { id = "O-18-F-070-05", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-070#scenario/F-070-05" },
+    { id = "O-18-F-070-06", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-070#scenario/F-070-06" },
+    { id = "O-18-F-070-07", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-070#scenario/F-070-07" }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-012",
+    title = "/aa-dev-implement builds a ticket with the tests that prove it",
+    path = "development/implement.feature",
+    tags = ["@agent","@development","@O-08","@O-13","@O-17","@O-19"],
+    description = "Build what the anchor ticket asks for, following the confirmed plan, on a branch that\nreferences the ticket, with tests at justified tiers. One approved brief covers the loop;\ncoherent checkpoints honor explicit task commit permission without stopping at every green.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ready ticket with linked scenarios and a confirmed implementation plan"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-012-01",
+      title = "The repository is checked before any code is written",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/implement.md#F-012-01",
+      steps = [
+        "Given the ticket records the revision it was planned against",
+        "When \"/aa-dev-implement\" starts",
+        "Then it compares that revision with the head for the linked feature files and the planned files",
+        "And it records the result on the ticket before writing code"
+      ]
+    },
+    {
+      id = "F-012-02",
+      title = "A changed scenario sends the ticket back",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/implement.md#F-012-02",
+      steps = [
+        "Given a linked scenario materially conflicts with the approved brief since the recorded revision",
+        "When \"/aa-dev-implement\" starts",
+        "Then it writes a question on the ticket naming the change",
+        "And it does not write code until the question is answered"
+      ]
+    },
+    {
+      id = "F-012-03",
+      title = "Tests come first and prove every scenario",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/implement.md#F-012-03",
+      steps = [
+        "When \"/aa-dev-implement\" builds a plan step",
+        "Then meaningful failing behavior is established and tests and implementation evolve together",
+        "And the named real collaborator is exercised after the first focused behavior before broad private test expansion",
+        "And every delivered scenario has passing tests at justified tiers and all promised cases remain required",
+        "And the affected build and relevant tiers were run with their actual output linked"
+      ]
+    },
+    {
+      id = "F-012-04",
+      title = "Coherent checkpoints respect existing authorization",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/implement.md#F-012-04",
+      steps = [
+        "When \"/aa-dev-implement\" reaches a coherent checkpoint",
+        "Then the changed files are formatted and the lint switch passes",
+        "And the change is staged with a Conventional Commit message naming the ticket",
+        "And only task-owned changes are committed under existing explicit permission, or presented without committing",
+        "And a focused green check alone does not stop implementation for another approval"
+      ]
+    },
+    {
+      id = "F-012-05",
+      title = "The change stays inside the ticket",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/implement.md#F-012-05",
+      steps = [
+        "Given the agent notices unrelated code it could improve",
+        "When \"/aa-dev-implement\" continues",
+        "Then the unrelated change is not made on this branch",
+        "And a ticket is raised for it or it is left alone"
+      ]
+    },
+    {
+      id = "F-012-06",
+      title = "A plan that meets reality and loses is updated first",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/implement.md#F-012-06",
+      steps = [
+        "Given a plan step cannot be done as written",
+        "When \"/aa-dev-implement\" discovers this",
+        "Then it updates the plan on the ticket with the reason before continuing",
+        "And it does not improvise silently"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-08-F-012-01", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-012#scenario/F-012-01" },
+    { id = "O-13-F-012-01", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-012#scenario/F-012-01" },
+    { id = "O-17-F-012-01", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-012#scenario/F-012-01" },
+    { id = "O-19-F-012-01", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-012#scenario/F-012-01" },
+    { id = "O-08-F-012-02", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-012#scenario/F-012-02" },
+    { id = "O-13-F-012-02", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-012#scenario/F-012-02" },
+    { id = "O-17-F-012-02", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-012#scenario/F-012-02" },
+    { id = "O-19-F-012-02", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-012#scenario/F-012-02" },
+    { id = "O-08-F-012-03", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-012#scenario/F-012-03" },
+    { id = "O-13-F-012-03", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-012#scenario/F-012-03" },
+    { id = "O-17-F-012-03", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-012#scenario/F-012-03" },
+    { id = "O-19-F-012-03", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-012#scenario/F-012-03" },
+    { id = "O-08-F-012-04", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-012#scenario/F-012-04" },
+    { id = "O-13-F-012-04", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-012#scenario/F-012-04" },
+    { id = "O-17-F-012-04", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-012#scenario/F-012-04" },
+    { id = "O-19-F-012-04", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-012#scenario/F-012-04" },
+    { id = "O-08-F-012-05", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-012#scenario/F-012-05" },
+    { id = "O-13-F-012-05", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-012#scenario/F-012-05" },
+    { id = "O-17-F-012-05", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-012#scenario/F-012-05" },
+    { id = "O-19-F-012-05", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-012#scenario/F-012-05" },
+    { id = "O-08-F-012-06", from = "aa-sdlc/framework@1.0.0#policy/O-08", relation = "governs", to = "F-012#scenario/F-012-06" },
+    { id = "O-13-F-012-06", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-012#scenario/F-012-06" },
+    { id = "O-17-F-012-06", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-012#scenario/F-012-06" },
+    { id = "O-19-F-012-06", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-012#scenario/F-012-06" }
+  ]
+}

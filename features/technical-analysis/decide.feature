@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/technical-analysis/decide. Do not edit: change the page, then pull it.
-# Checksum: sha256:e9b93612eb0606a860319655e018cad22ff4170c74345709ace6b636a09d0b44
 @agent @technical-analysis @O-04 @O-18 @O-20 @F-074
 Feature: /aa-ta-decide records one significant decision as a decision record
   Capture one technical decision, made in an architecture session or in the middle of a

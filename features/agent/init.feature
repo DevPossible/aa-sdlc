@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/agent/init. Do not edit: change the page, then pull it.
-# Checksum: sha256:3c4d491530218134842375f6cd2caa4dbda106d7c22094051d12c25328ab3d9f
 @agent @T-06 @T-11 @F-002
 Feature: /aa-fw-init bootstraps what needs judgement
   aa init on the CLI lays down files. /aa-fw-init in the agent works through the unmet

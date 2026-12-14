@@ -1,0 +1,155 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-018",
+    title = "Build once; promote the same artifact",
+    path = "framework/build-once-promote.feature",
+    tags = ["@framework","@agent","@O-24","@O-06","@O-11","@T-07"],
+    description = "A release artifact is built once, from one commit, and given an immutable identity. That\nsame identity is what every successive environment deploys. Nothing is rebuilt for a later\nenvironment; environment configuration is supplied at deploy time from committed templates.\nThe release records the identity and validation confirms it is what is running.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a pipeline written by \"/aa-ops-setup-pipeline\""
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-018-01",
+      title = "The pipeline builds once and promotes",
+      status = "Approved",
+      tags = ["@G-47"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/build-once-promote.md#F-018-01",
+      steps = [
+        "When a commit is merged to the default branch",
+        "Then the pipeline runs the root pack script once",
+        "And the artifact is given an immutable identity tied to the commit",
+        "And each deploy stage deploys that identity",
+        "And no deploy stage runs a build"
+      ]
+    },
+    {
+      id = "F-018-02",
+      title = "Configuration is supplied at deploy time",
+      status = "Approved",
+      tags = ["@G-47"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/build-once-promote.md#F-018-02",
+      steps = [
+        "Given the artifact has been deployed to a test environment",
+        "When the same artifact is deployed to production",
+        "Then the production configuration comes from the committed template for that environment",
+        "And the artifact's identity is unchanged",
+        "And no environment value is baked into the artifact"
+      ]
+    },
+    {
+      id = "F-018-03",
+      title = "The release records the identity",
+      status = "Approved",
+      tags = ["@G-47"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/build-once-promote.md#F-018-03",
+      steps = [
+        "When \"/aa-rel-prepare-release\" assembles the release",
+        "Then the release names the artifact identity that was tested",
+        "And \"/aa-rel-release\" deploys that identity and records it",
+        "And the deployment record names the identity, not a tag that could be rebuilt"
+      ]
+    },
+    {
+      id = "F-018-04",
+      title = "Validation confirms what is running",
+      status = "Approved",
+      tags = ["@G-47"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/build-once-promote.md#F-018-04",
+      steps = [
+        "When \"/aa-ops-validate-production\" runs after a release",
+        "Then it reads the identity of the running artifact",
+        "And it confirms the identity matches the one the release named",
+        "And a mismatch is an incident, not a note"
+      ]
+    },
+    {
+      id = "F-018-05",
+      title = "Rollback returns to a previous identity",
+      status = "Approved",
+      tags = ["@G-47"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/build-once-promote.md#F-018-05",
+      steps = [
+        "Given a release that failed verification in production",
+        "When \"/aa-rel-rollback\" runs",
+        "Then it deploys the previous known-good identity",
+        "And it does not rebuild the previous tag",
+        "And the rollback record names the identity restored"
+      ]
+    },
+    {
+      id = "F-018-06",
+      title = "A pipeline that rebuilds per environment is corrected",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/build-once-promote.md#F-018-06",
+      steps = [
+        "Given a pipeline with a build stage for each environment",
+        "When \"/aa-ops-setup-pipeline\" reviews it",
+        "Then it restructures the pipeline to one build stage and promoting deploy stages",
+        "And the deployment strategy documentation explains the change"
+      ]
+    },
+    {
+      id = "F-018-07",
+      title = "A platform that forces a rebuild is a recorded exception",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/build-once-promote.md#F-018-07",
+      steps = [
+        "Given a deployment platform that can only deploy from a build it performs",
+        "When \"/aa-ops-setup-pipeline\" configures it",
+        "Then a decision record explains the constraint and how the built output is verified to match",
+        "And the exception is limited to that platform"
+      ]
+    },
+    {
+      id = "F-018-08",
+      title = "Health reports a rebuild in the promotion path",
+      status = "Approved",
+      tags = ["@R-38"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/build-once-promote.md#F-018-08",
+      steps = [
+        "Given a deploy stage for a later environment runs a build",
+        "When \"/aa-fw-health\" runs",
+        "Then R-38 is reported as unmet with the stage named"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-24-F-018-01", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-018#scenario/F-018-01" },
+    { id = "O-06-F-018-01", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-018#scenario/F-018-01" },
+    { id = "O-11-F-018-01", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-018#scenario/F-018-01" },
+    { id = "O-24-F-018-02", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-018#scenario/F-018-02" },
+    { id = "O-06-F-018-02", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-018#scenario/F-018-02" },
+    { id = "O-11-F-018-02", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-018#scenario/F-018-02" },
+    { id = "O-24-F-018-03", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-018#scenario/F-018-03" },
+    { id = "O-06-F-018-03", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-018#scenario/F-018-03" },
+    { id = "O-11-F-018-03", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-018#scenario/F-018-03" },
+    { id = "O-24-F-018-04", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-018#scenario/F-018-04" },
+    { id = "O-06-F-018-04", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-018#scenario/F-018-04" },
+    { id = "O-11-F-018-04", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-018#scenario/F-018-04" },
+    { id = "O-24-F-018-05", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-018#scenario/F-018-05" },
+    { id = "O-06-F-018-05", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-018#scenario/F-018-05" },
+    { id = "O-11-F-018-05", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-018#scenario/F-018-05" },
+    { id = "O-24-F-018-06", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-018#scenario/F-018-06" },
+    { id = "O-06-F-018-06", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-018#scenario/F-018-06" },
+    { id = "O-11-F-018-06", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-018#scenario/F-018-06" },
+    { id = "O-24-F-018-07", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-018#scenario/F-018-07" },
+    { id = "O-06-F-018-07", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-018#scenario/F-018-07" },
+    { id = "O-11-F-018-07", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-018#scenario/F-018-07" },
+    { id = "O-24-F-018-08", from = "aa-sdlc/framework@1.0.0#policy/O-24", relation = "governs", to = "F-018#scenario/F-018-08" },
+    { id = "O-06-F-018-08", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-018#scenario/F-018-08" },
+    { id = "O-11-F-018-08", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-018#scenario/F-018-08" }
+  ]
+}

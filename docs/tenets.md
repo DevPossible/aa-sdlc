@@ -1,6 +1,7 @@
 # AA-SDLC Tenets
 
-**Status:** working draft, under active brainstorming. Last updated 2026-09-28.
+**Status:** working draft. Edit [the governance source](../ldl/framework.governance.ton)
+and run `./scripts/Sync-Ldl.ps1` to refresh this page.
 
 Tenets are the principles that govern how the SDK and everything in it is designed. They are
 few and stable. Every discipline, process, step, and piece of guidance must be consistent with
@@ -72,8 +73,8 @@ requirement, the framework aggregates those declarations, health checks them, an
 gaps it can. Bootstrapping a project to meet its requirements is part of the framework's job,
 not something the agent works out the first time a step runs.
 
-**T-12 The knowledge base holds the requirements, in structured Gherkin, and they are the source of truth.**
-Every project using the framework, and the framework itself, captures its requirements as
+**T-12 Keep one editable source for each requirement and generate the approved scenarios.**
+Projects using the page workflow capture their requirements as
 feature pages in its knowledge base: one page per feature, in structured tables that a business
 analyst, a product manager, and an agent can all read and edit, under the project's
 Requirements section by topic. The repository's feature files are generated from those pages,
@@ -85,7 +86,9 @@ found necessary while building is proposed back to the page, never made only in 
 Where a project has no knowledge base, its documents folder holds the pages in the same format,
 so moving to a knowledge base later is an upload, not a rewrite (decision record 0019). The
 ticket system remains the truth for work state; the pages are the truth for what the software
-must do; the feature files at a commit are the truth for what was built there.
+must do. In the SDK repository, versioned requirements records hold the scenarios.
+The same records produce the review pages and approved feature files. The build checks
+both against the source and its digest. A ticket still owns the state of the work.
 
 **T-13 One person or fifteen: the same framework.**
 A discipline is a kind of work, not a headcount. A solo developer on a personal project and a

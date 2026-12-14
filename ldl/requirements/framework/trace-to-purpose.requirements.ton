@@ -1,0 +1,152 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-043",
+    title = "Every change traces back to its purpose",
+    path = "framework/trace-to-purpose.feature",
+    tags = ["@framework","@agent","@O-19","@O-03","@T-12"],
+    description = "Every change to the repository can be followed back to why it was made. The commit names a\nticket, the ticket links to the scenarios it satisfies or to the decision record or page that\nexplains it, and the scenario is tagged with the ticket. The chain runs in both directions.\nA change that cannot name its purpose is a ticket to create first or work not to do.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket linked to scenarios in a feature file"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-043-01",
+      title = "A change carries its purpose with it",
+      status = "Approved",
+      tags = ["@G-42"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/trace-to-purpose.md#F-043-01",
+      steps = [
+        "When \"/aa-dev-implement\" makes a change for the ticket",
+        "Then the branch name references the ticket",
+        "And every commit message footer references the ticket",
+        "And the merge request references the ticket",
+        "And the ticket links back to the merge request"
+      ]
+    },
+    {
+      id = "F-043-02",
+      title = "From a line of code to the requirement and back",
+      status = "Approved",
+      tags = ["@G-42"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/trace-to-purpose.md#F-043-02",
+      steps = [
+        "Given a merged change for the ticket",
+        "When someone follows the chain from a changed line",
+        "Then the commit names the ticket",
+        "And the ticket names the scenario the change satisfies",
+        "And the scenario carries the ticket tag",
+        "And from the scenario the same commit can be reached"
+      ]
+    },
+    {
+      id = "F-043-03",
+      title = "A change with no purpose is stopped before it is made",
+      status = "Approved",
+      tags = ["@G-42"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/trace-to-purpose.md#F-043-03",
+      steps = [
+        "Given the agent notices unrelated code it would like to tidy while implementing the ticket",
+        "When it considers making the change",
+        "Then it does not make it on this branch",
+        "And it raises a ticket for the tidy-up, or leaves it",
+        "And the ticket's change stays within its own purpose"
+      ]
+    },
+    {
+      id = "F-043-04",
+      title = "Work with no scenario names a documented explanation",
+      status = "Approved",
+      tags = ["@G-42"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/trace-to-purpose.md#F-043-04",
+      steps = [
+        "Given a change that no scenario states, such as a dependency upgrade",
+        "When \"/aa-dev-implement\" makes it",
+        "Then the ticket links to the decision record or page that explains why",
+        "And the commit references the ticket"
+      ]
+    },
+    {
+      id = "F-043-05",
+      title = "Review finds a hunk that traces to nothing",
+      status = "Approved",
+      tags = ["@G-42"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/trace-to-purpose.md#F-043-05",
+      steps = [
+        "Given a merge request whose diff includes a change unrelated to the ticket's scenarios or stated reason",
+        "When \"/aa-dev-review\" reviews it",
+        "Then a finding names the hunk and says what purpose it lacks",
+        "And the finding asks for a ticket or for the hunk to be removed"
+      ]
+    },
+    {
+      id = "F-043-06",
+      title = "An incident fix is traced like any other change",
+      status = "Approved",
+      tags = ["@G-42"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/trace-to-purpose.md#F-043-06",
+      steps = [
+        "Given a change made during an incident to restore service",
+        "When \"/aa-sup-respond-incident\" records the mitigation",
+        "Then the change references the incident ticket",
+        "And the incident ticket links to the change",
+        "And the post-incident review links the permanent fix to its own ticket"
+      ]
+    },
+    {
+      id = "F-043-07",
+      title = "A release with an untraced commit is not ready",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/trace-to-purpose.md#F-043-07",
+      steps = [
+        "Given a commit since the last release tag references no ticket",
+        "When \"/aa-rel-prepare-release\" runs",
+        "Then the commit is a finding on the release ticket",
+        "And the release is not marked ready until it traces to a ticket or gets one"
+      ]
+    },
+    {
+      id = "F-043-08",
+      title = "Health reports a broken chain",
+      status = "Approved",
+      tags = ["@R-33"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/trace-to-purpose.md#F-043-08",
+      steps = [
+        "Given a recent commit references no ticket",
+        "And a ticket referenced by recent commits links to no scenario, record, or page",
+        "When \"/aa-fw-health\" runs",
+        "Then R-33 is reported as unmet",
+        "And the report lists the commit and the ticket"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-19-F-043-01", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-043#scenario/F-043-01" },
+    { id = "O-03-F-043-01", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-043#scenario/F-043-01" },
+    { id = "O-19-F-043-02", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-043#scenario/F-043-02" },
+    { id = "O-03-F-043-02", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-043#scenario/F-043-02" },
+    { id = "O-19-F-043-03", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-043#scenario/F-043-03" },
+    { id = "O-03-F-043-03", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-043#scenario/F-043-03" },
+    { id = "O-19-F-043-04", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-043#scenario/F-043-04" },
+    { id = "O-03-F-043-04", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-043#scenario/F-043-04" },
+    { id = "O-19-F-043-05", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-043#scenario/F-043-05" },
+    { id = "O-03-F-043-05", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-043#scenario/F-043-05" },
+    { id = "O-19-F-043-06", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-043#scenario/F-043-06" },
+    { id = "O-03-F-043-06", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-043#scenario/F-043-06" },
+    { id = "O-19-F-043-07", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-043#scenario/F-043-07" },
+    { id = "O-03-F-043-07", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-043#scenario/F-043-07" },
+    { id = "O-19-F-043-08", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-043#scenario/F-043-08" },
+    { id = "O-03-F-043-08", from = "aa-sdlc/framework@1.0.0#policy/O-03", relation = "governs", to = "F-043#scenario/F-043-08" }
+  ]
+}

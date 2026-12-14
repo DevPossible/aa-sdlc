@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/checkpoint-full-suite. Do not edit: change the page, then pull it.
-# Checksum: sha256:2f913ad9179d8a24ed1305d1878fad9d0eb388f8055f4d72940d1f7d59d670c4
 @framework @agent @O-29 @G-04 @G-59 @AP-413 @F-094
 Feature: Checkpoint full-suite policy
   The default is a full suite at every branch finish. A project may explicitly choose scoped

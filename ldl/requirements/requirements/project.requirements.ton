@@ -1,0 +1,1290 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-065",
+    title = "Project requirements",
+    path = "requirements/project.feature",
+    tags = ["@requirements","@health","@project"],
+    description = "What the repository must contain. aa init lays most of these down; /aa-fw-health reports them.",
+    background = [
+      "Given I am in a project directory"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-065-01",
+      title = "The project is under source control with a remote",
+      status = "Approved",
+      tags = ["@R-05","@required"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-01",
+      steps = [
+        "Given a repository is initialised at the project root",
+        "And it has at least one remote",
+        "When \"/aa-fw-health\" probes R-05",
+        "Then R-05 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-02",
+      title = "The project is not under source control",
+      status = "Approved",
+      tags = ["@R-05","@required"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-02",
+      steps = [
+        "Given no repository is initialised at the project root",
+        "When \"/aa-fw-health\" probes R-05",
+        "Then R-05 is reported as unmet",
+        "And the remedy is for \"aa init\" or \"/aa-fw-init\" to initialise a repository with consent",
+        "And the user supplies the remote"
+      ]
+    },
+    {
+      id = "F-065-03",
+      title = "A documents folder exists",
+      status = "Approved",
+      tags = ["@R-06","@required"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-03",
+      steps = [
+        "Given a documents folder exists at the conventional location or the project config names one",
+        "When \"/aa-fw-health\" probes R-06",
+        "Then R-06 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-04",
+      title = "No documents folder exists",
+      status = "Approved",
+      tags = ["@R-06","@required"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-04",
+      steps = [
+        "Given no documents folder exists",
+        "When \"/aa-fw-health\" probes R-06",
+        "Then R-06 is reported as unmet",
+        "And the remedy is for \"aa init\" or \"/aa-fw-init\" to create it"
+      ]
+    },
+    {
+      id = "F-065-05",
+      title = "A project config exists",
+      status = "Approved",
+      tags = ["@R-07","@required"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-05",
+      steps = [
+        "Given the config file exists at the project root and parses",
+        "When \"/aa-fw-health\" probes R-07",
+        "Then R-07 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-06",
+      title = "No project config exists",
+      status = "Approved",
+      tags = ["@R-07","@required"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-06",
+      steps = [
+        "Given no config file exists at the project root",
+        "When \"/aa-fw-health\" probes R-07",
+        "Then R-07 is reported as unmet",
+        "And the remedy is for \"aa init\" to create it from the merged scopes"
+      ]
+    },
+    {
+      id = "F-065-07",
+      title = "Ticket reference conventions are defined",
+      status = "Approved",
+      tags = ["@R-08","@recommended"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-07",
+      steps = [
+        "Given the project config or the ticket system defines a ticket reference pattern",
+        "When \"/aa-fw-health\" probes R-08",
+        "Then R-08 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-08",
+      title = "No ticket reference convention is defined",
+      status = "Approved",
+      tags = ["@R-08","@recommended"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-08",
+      steps = [
+        "Given neither the project config nor the ticket system defines a pattern",
+        "When \"/aa-fw-health\" probes R-08",
+        "Then R-08 is reported as unmet",
+        "And the remedy is for \"aa init\" to write a default pattern into the project config"
+      ]
+    },
+    {
+      id = "F-065-09",
+      title = "A features folder exists",
+      status = "Approved",
+      tags = ["@R-16","@required","@T-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-09",
+      steps = [
+        "Given a features folder exists at the conventional location or the project config names one",
+        "When \"/aa-fw-health\" probes R-16",
+        "Then R-16 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-10",
+      title = "No features folder exists",
+      status = "Approved",
+      tags = ["@R-16","@required","@T-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-10",
+      steps = [
+        "Given no features folder exists",
+        "When \"/aa-fw-health\" probes R-16",
+        "Then R-16 is reported as unmet",
+        "And the report says requirements cannot be captured as the source of truth until it exists",
+        "And the remedy is for \"aa init\" or \"/aa-fw-init\" to create it"
+      ]
+    },
+    {
+      id = "F-065-11",
+      title = "The repository maps to one ticket project",
+      status = "Approved",
+      tags = ["@R-22","@required","@O-09"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-11",
+      steps = [
+        "Given the merged config names exactly one ticket project",
+        "And the tickets referenced in recent branches and commits resolve within it",
+        "When \"/aa-fw-health\" probes R-22",
+        "Then R-22 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-12",
+      title = "The repository names no ticket project",
+      status = "Approved",
+      tags = ["@R-22","@required","@O-09"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-12",
+      steps = [
+        "Given the merged config has no ticket project",
+        "When \"/aa-fw-health\" probes R-22",
+        "Then R-22 is reported as unmet",
+        "And the remedy is for \"aa init\" to ask for the project and write it"
+      ]
+    },
+    {
+      id = "F-065-13",
+      title = "The repository references tickets in more than one project",
+      status = "Approved",
+      tags = ["@R-22","@required","@O-09"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-13",
+      steps = [
+        "Given the config names one ticket project",
+        "And branches or commits reference tickets in a different project",
+        "When \"/aa-fw-health\" probes R-22",
+        "Then R-22 is reported as unmet",
+        "And the report lists the foreign references",
+        "And the remedy is for \"/aa-fw-init\" to help relink them to tickets in the configured project"
+      ]
+    },
+    {
+      id = "F-065-14",
+      title = "Every sized ticket carries the thinking behind its size",
+      status = "Approved",
+      tags = ["@R-23","@required","@O-10"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-14",
+      steps = [
+        "Given a sample of sized tickets in the configured project",
+        "And each has written implementation thinking on the ticket at a depth that matches its stakes",
+        "And each size cites that reasoning as its basis",
+        "When \"/aa-fw-health\" probes R-23",
+        "Then R-23 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-15",
+      title = "A ticket carries a size but no implementation thinking",
+      status = "Approved",
+      tags = ["@R-23","@required","@O-10"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-15",
+      steps = [
+        "Given a sized ticket in the configured project has no written thought about how it will be built",
+        "When \"/aa-fw-health\" probes R-23",
+        "Then R-23 is reported as unmet",
+        "And the report lists the ticket",
+        "And the remedy is for the user to write down how it will be built and re-size it, or clear the size"
+      ]
+    },
+    {
+      id = "F-065-16",
+      title = "A size does not cite its reasoning",
+      status = "Approved",
+      tags = ["@R-23","@required","@O-10"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-16",
+      steps = [
+        "Given a sized ticket in the configured project has implementation thinking on it",
+        "But the size does not cite it",
+        "When \"/aa-fw-health\" probes R-23",
+        "Then R-23 is reported as unmet",
+        "And the report says the size is not linked to its basis",
+        "And the remedy is for the user to cite the reasoning from the size, or re-size from it"
+      ]
+    },
+    {
+      id = "F-065-17",
+      title = "The local end-to-end environment is defined as code",
+      status = "Approved",
+      tags = ["@R-26","@recommended","@O-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-17",
+      steps = [
+        "Given a container definition or composition for the system and its dependencies exists in the repository",
+        "And \"test\" with the e2e tier starts it",
+        "And the development environment configuration names any dependency reached outside it",
+        "When \"/aa-fw-health\" probes R-26",
+        "Then R-26 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-18",
+      title = "No local end-to-end environment is defined",
+      status = "Approved",
+      tags = ["@R-26","@recommended","@O-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-18",
+      steps = [
+        "Given no container definition for the system and its dependencies exists in the repository",
+        "When \"/aa-fw-health\" probes R-26",
+        "Then R-26 is reported as unmet",
+        "And the report says the e2e tier depends on an environment the repository does not describe",
+        "And the remedy is for \"/aa-dev-setup-environment\" to write one"
+      ]
+    },
+    {
+      id = "F-065-19",
+      title = "A dependency is reached outside the containers without being recorded",
+      status = "Approved",
+      tags = ["@R-26","@recommended","@O-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-19",
+      steps = [
+        "Given the e2e tier reaches a dependency that is not in the container definitions",
+        "And the development environment configuration does not name it",
+        "When \"/aa-fw-health\" probes R-26",
+        "Then R-26 is reported as unmet",
+        "And the report names the dependency",
+        "And the remedy is for the user to containerise it or record it as reached in a shared environment"
+      ]
+    },
+    {
+      id = "F-065-20",
+      title = "Refined tickets record their revision and started tickets record their check",
+      status = "Approved",
+      tags = ["@R-27","@required","@O-13"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-20",
+      steps = [
+        "Given a sample of ready tickets in the configured project each record a repository revision",
+        "And a sample of in-progress tickets each record a currency check made at or after work started",
+        "And each check names what changed and whether the scenarios and plan still hold",
+        "When \"/aa-fw-health\" probes R-27",
+        "Then R-27 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-21",
+      title = "A ready ticket records no revision",
+      status = "Approved",
+      tags = ["@R-27","@required","@O-13"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-21",
+      steps = [
+        "Given a ready ticket in the configured project records no repository revision",
+        "When \"/aa-fw-health\" probes R-27",
+        "Then R-27 is reported as unmet",
+        "And the report lists the ticket",
+        "And the remedy is for \"/aa-rf-refine-ticket\" or \"/aa-ip-plan-implementation\" to record the revision the next time it runs"
+      ]
+    },
+    {
+      id = "F-065-22",
+      title = "Work started on a ticket with no currency check",
+      status = "Approved",
+      tags = ["@R-27","@required","@O-13"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-22",
+      steps = [
+        "Given an in-progress ticket in the configured project records a revision",
+        "But it records no check of that revision against the head at the time work started",
+        "When \"/aa-fw-health\" probes R-27",
+        "Then R-27 is reported as unmet",
+        "And the report says the ticket may be building against a repository that has moved",
+        "And the remedy is for the user to run the check now and record it"
+      ]
+    },
+    {
+      id = "F-065-23",
+      title = "Commits follow the configured Conventional Commits format",
+      status = "Approved",
+      tags = ["@R-28","@required","@O-14"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-23",
+      steps = [
+        "Given the merged config has a commit pattern and a list of allowed types",
+        "And a sample of recent commits on the default branch parse against them",
+        "When \"/aa-fw-health\" probes R-28",
+        "Then R-28 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-24",
+      title = "The config names no commit format",
+      status = "Approved",
+      tags = ["@R-28","@required","@O-14"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-24",
+      steps = [
+        "Given the merged config has no commit pattern or no list of types",
+        "When \"/aa-fw-health\" probes R-28",
+        "Then R-28 is reported as unmet",
+        "And the remedy is for \"aa init\" to write the default pattern and types"
+      ]
+    },
+    {
+      id = "F-065-25",
+      title = "Commits on the default branch do not conform",
+      status = "Approved",
+      tags = ["@R-28","@required","@O-14"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-25",
+      steps = [
+        "Given the merged config names the commit format",
+        "And recent commits on the default branch do not parse against it",
+        "When \"/aa-fw-health\" probes R-28",
+        "Then R-28 is reported as unmet",
+        "And the report lists the non-conforming commits",
+        "And the report says prepare-release cannot derive notes or a version from them",
+        "And the remedy names a commit-message hook where the target supports hooks"
+      ]
+    },
+    {
+      id = "F-065-26",
+      title = "Every mock-up names the scenarios it renders",
+      status = "Approved",
+      tags = ["@R-29","@required","@O-15"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-26",
+      steps = [
+        "Given a sample of mock-ups linked from tickets and pages each name the scenarios they render",
+        "And those scenarios exist in the features folder",
+        "And no scenario in the feature files cites an image or design file as its source",
+        "When \"/aa-fw-health\" probes R-29",
+        "Then R-29 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-27",
+      title = "A mock-up names no scenario",
+      status = "Approved",
+      tags = ["@R-29","@required","@O-15"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-27",
+      steps = [
+        "Given a mock-up linked from a ticket names no scenario",
+        "When \"/aa-fw-health\" probes R-29",
+        "Then R-29 is reported as unmet",
+        "And the report lists the mock-up and the ticket",
+        "And the remedy is for \"/aa-ux-prototype\" to regenerate it from the ticket's scenarios or record the scenarios it renders"
+      ]
+    },
+    {
+      id = "F-065-28",
+      title = "A scenario was written from a picture",
+      status = "Approved",
+      tags = ["@R-29","@required","@O-15"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-28",
+      steps = [
+        "Given a scenario in the feature files cites a screenshot or design file as its source",
+        "When \"/aa-fw-health\" probes R-29",
+        "Then R-29 is reported as unmet",
+        "And the report names the scenario",
+        "And the remedy is for \"/aa-ba-discover\" to write the goals the picture implies and record what it does not show as questions"
+      ]
+    },
+    {
+      id = "F-065-29",
+      title = "The project has no user interface",
+      status = "Approved",
+      tags = ["@R-29","@required","@O-15"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-29",
+      steps = [
+        "Given the project has no user interface and no mock-ups",
+        "When \"/aa-fw-health\" probes R-29",
+        "Then R-29 is reported as not applicable"
+      ]
+    },
+    {
+      id = "F-065-30",
+      title = "The repository holds everything needed to build and operate the software",
+      status = "Approved",
+      tags = ["@R-30","@required","@O-16"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-30",
+      steps = [
+        "Given a configuration template exists for each environment the infrastructure names",
+        "And no template contains a secret value",
+        "And the migrations live in the repository and a script in it applies them",
+        "And the pipeline, infrastructure, container, and alert definitions are in the repository",
+        "And the documents folder holds a runbook for every manual operation",
+        "And the development environment configuration names how each secret is obtained",
+        "When \"/aa-fw-health\" probes R-30",
+        "Then R-30 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-31",
+      title = "An environment has no configuration template",
+      status = "Approved",
+      tags = ["@R-30","@required","@O-16"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-31",
+      steps = [
+        "Given the infrastructure names an environment that has no configuration template in the repository",
+        "When \"/aa-fw-health\" probes R-30",
+        "Then R-30 is reported as unmet",
+        "And the report names the environment",
+        "And the remedy is for the user to commit a template with every key named and no secret values"
+      ]
+    },
+    {
+      id = "F-065-32",
+      title = "Migrations are applied from outside the repository",
+      status = "Approved",
+      tags = ["@R-30","@required","@O-16"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-32",
+      steps = [
+        "Given the schema is changed by scripts that are not in the repository",
+        "When \"/aa-fw-health\" probes R-30",
+        "Then R-30 is reported as unmet",
+        "And the report says the schema cannot be reproduced from a fresh clone",
+        "And the remedy is for the user to commit the migrations and a script that applies them"
+      ]
+    },
+    {
+      id = "F-065-33",
+      title = "A manual operation has no runbook in the repository",
+      status = "Approved",
+      tags = ["@R-30","@required","@O-16"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-33",
+      steps = [
+        "Given a manual operation is documented only in the knowledge base or nowhere",
+        "When \"/aa-fw-health\" probes R-30",
+        "Then R-30 is reported as unmet",
+        "And the report names the operation",
+        "And the remedy is for \"/aa-ops-setup-infrastructure\" to write the runbook in the documents folder"
+      ]
+    },
+    {
+      id = "F-065-34",
+      title = "A secret value is committed",
+      status = "Approved",
+      tags = ["@R-30","@required","@O-16"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-34",
+      steps = [
+        "Given a file in the repository contains a secret value rather than a placeholder",
+        "When \"/aa-fw-health\" probes R-30",
+        "Then R-30 is reported as unmet",
+        "And the report names the file but never the value",
+        "And the remedy is for \"/aa-sec-maintain-security\" to rotate the secret and replace it with a placeholder"
+      ]
+    },
+    {
+      id = "F-065-35",
+      title = "Commits are the user's, one change each",
+      status = "Approved",
+      tags = ["@R-31","@required","@O-17"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-35",
+      steps = [
+        "Given no commit on the default branch has an agent identity as author or committer",
+        "And no commit carries a trailer or body line attributing it to an agent",
+        "And a sample of recent commits each touch one concern and reference one ticket",
+        "When \"/aa-fw-health\" probes R-31",
+        "Then R-31 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-36",
+      title = "A commit was made under an agent identity",
+      status = "Approved",
+      tags = ["@R-31","@required","@O-17"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-36",
+      steps = [
+        "Given a commit on the default branch has an agent as author or committer",
+        "When \"/aa-fw-health\" probes R-31",
+        "Then R-31 is reported as unmet",
+        "And the report lists the commit",
+        "And the remedy is for \"aa setup\" to configure the target to use the user's identity and never commit unasked"
+      ]
+    },
+    {
+      id = "F-065-37",
+      title = "A commit carries an agent attribution",
+      status = "Approved",
+      tags = ["@R-31","@required","@O-17"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-37",
+      steps = [
+        "Given a commit on the default branch has a trailer or body line naming an agent as author or generator",
+        "When \"/aa-fw-health\" probes R-31",
+        "Then R-31 is reported as unmet",
+        "And the report lists the commit",
+        "And the remedy names a commit-message hook where the target supports hooks"
+      ]
+    },
+    {
+      id = "F-065-38",
+      title = "A commit bundles several concerns",
+      status = "Approved",
+      tags = ["@R-31","@required","@O-17"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-38",
+      steps = [
+        "Given a recent commit touches two unrelated concerns or references two tickets",
+        "When \"/aa-fw-health\" probes R-31",
+        "Then R-31 is reported as unmet",
+        "And the report lists the commit and names guidance G-39"
+      ]
+    },
+    {
+      id = "F-065-39",
+      title = "Decision records form one numbered, immutable sequence",
+      status = "Approved",
+      tags = ["@R-32","@required","@O-18"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-39",
+      steps = [
+        "Given the decision record location the project config names exists",
+        "And it holds a contiguous numbered sequence of dated records",
+        "And a sample of records each state context, options, decision, and consequences",
+        "And history shows no content change to an accepted record other than a superseded-by link",
+        "When \"/aa-fw-health\" probes R-32",
+        "Then R-32 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-40",
+      title = "No decision record location exists",
+      status = "Approved",
+      tags = ["@R-32","@required","@O-18"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-40",
+      steps = [
+        "Given neither the documents folder nor the project config provides a decision record location",
+        "When \"/aa-fw-health\" probes R-32",
+        "Then R-32 is reported as unmet",
+        "And the remedy is for \"aa init\" to create the folder with a template and record 0001"
+      ]
+    },
+    {
+      id = "F-065-41",
+      title = "A record is missing a section or a number",
+      status = "Approved",
+      tags = ["@R-32","@required","@O-18"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-41",
+      steps = [
+        "Given a decision record has no options section or no number in the sequence",
+        "When \"/aa-fw-health\" probes R-32",
+        "Then R-32 is reported as unmet",
+        "And the report names the record and what it lacks"
+      ]
+    },
+    {
+      id = "F-065-42",
+      title = "An accepted record was edited",
+      status = "Approved",
+      tags = ["@R-32","@required","@O-18"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-42",
+      steps = [
+        "Given history shows the content of an accepted decision record changed after acceptance",
+        "And the change is not a superseded-by link",
+        "When \"/aa-fw-health\" probes R-32",
+        "Then R-32 is reported as unmet",
+        "And the report names the record and the change",
+        "And the remedy is to restore the record and write a new one that supersedes it"
+      ]
+    },
+    {
+      id = "F-065-43",
+      title = "Every change traces to its purpose in both directions",
+      status = "Approved",
+      tags = ["@R-33","@required","@O-19"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-43",
+      steps = [
+        "Given a sample of recent commits each reference a ticket that resolves in the configured project",
+        "And each such ticket links to at least one scenario, decision record, or page",
+        "And each linked scenario carries the ticket tag",
+        "And each ticket links back to its commits or merge request",
+        "When \"/aa-fw-health\" probes R-33",
+        "Then R-33 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-44",
+      title = "A commit references no ticket",
+      status = "Approved",
+      tags = ["@R-33","@required","@O-19"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-44",
+      steps = [
+        "Given a recent commit on the default branch references no ticket",
+        "When \"/aa-fw-health\" probes R-33",
+        "Then R-33 is reported as unmet",
+        "And the report lists the commit",
+        "And the remedy is for the user to create or name the ticket, and names a commit-message hook where the target supports hooks"
+      ]
+    },
+    {
+      id = "F-065-45",
+      title = "A ticket has no purpose behind it",
+      status = "Approved",
+      tags = ["@R-33","@required","@O-19"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-45",
+      steps = [
+        "Given a ticket referenced by recent commits links to no scenario, decision record, or page",
+        "When \"/aa-fw-health\" probes R-33",
+        "Then R-33 is reported as unmet",
+        "And the report lists the ticket",
+        "And the remedy is for the user to link the scenario it satisfies or write the decision record that explains it"
+      ]
+    },
+    {
+      id = "F-065-46",
+      title = "The chain is broken on the way back",
+      status = "Approved",
+      tags = ["@R-33","@required","@O-19"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-46",
+      steps = [
+        "Given a scenario is linked from a ticket but carries no ticket tag",
+        "When \"/aa-fw-health\" probes R-33",
+        "Then R-33 is reported as unmet",
+        "And the report names the scenario and cites guidance G-19"
+      ]
+    },
+    {
+      id = "F-065-47",
+      title = "Every component in the architecture is required by something",
+      status = "Approved",
+      tags = ["@R-34","@required","@O-20"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-47",
+      steps = [
+        "Given the system architecture document maps each component, boundary, and extension point to a scenario or a decision record",
+        "And no entry is unmapped",
+        "When \"/aa-fw-health\" probes R-34",
+        "Then R-34 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-48",
+      title = "A component serves no scenario",
+      status = "Approved",
+      tags = ["@R-34","@required","@O-20"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-48",
+      steps = [
+        "Given the architecture names an extension point that maps to no scenario and no decision record",
+        "When \"/aa-fw-health\" probes R-34",
+        "Then R-34 is reported as unmet",
+        "And the report names the entry",
+        "And the remedy is for \"/aa-ta-architect\" to remove it or for \"/aa-ta-decide\" to record why it stays"
+      ]
+    },
+    {
+      id = "F-065-49",
+      title = "The architecture has not been written yet",
+      status = "Approved",
+      tags = ["@R-34","@required","@O-20"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-49",
+      steps = [
+        "Given \"/aa-ta-architect\" has not run and no architecture document exists",
+        "When \"/aa-fw-health\" probes R-34",
+        "Then R-34 is reported as not applicable"
+      ]
+    },
+    {
+      id = "F-065-50",
+      title = "Environment and functional settings are kept apart",
+      status = "Approved",
+      tags = ["@R-39","@required","@O-25"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-50",
+      steps = [
+        "Given an environment template exists for each named environment and they share one key set",
+        "And every environment key differs in value between at least two environments or is a credential placeholder",
+        "And the application configuration contains no endpoint, connection string, resource name, or credential key",
+        "And no key appears in both places",
+        "When \"/aa-fw-health\" probes R-39",
+        "Then R-39 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-51",
+      title = "A functional setting is in an environment file",
+      status = "Approved",
+      tags = ["@R-39","@required","@O-25"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-51",
+      steps = [
+        "Given a timeout or limit appears in the environment templates with the same value in every environment",
+        "And no decision record explains it",
+        "When \"/aa-fw-health\" probes R-39",
+        "Then R-39 is reported as unmet",
+        "And the report names the key and says it belongs in the application configuration",
+        "And the remedy is for \"/aa-dev-setup-environment\" to move it"
+      ]
+    },
+    {
+      id = "F-065-52",
+      title = "An environment setting is in the application configuration",
+      status = "Approved",
+      tags = ["@R-39","@required","@O-25"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-52",
+      steps = [
+        "Given a connection string or endpoint appears in the committed application configuration",
+        "When \"/aa-fw-health\" probes R-39",
+        "Then R-39 is reported as unmet",
+        "And the report names the key and says it belongs in the environment file for each environment",
+        "And the remedy is to move it to the environment templates as a key with a placeholder"
+      ]
+    },
+    {
+      id = "F-065-53",
+      title = "A key lives in both places",
+      status = "Approved",
+      tags = ["@R-39","@required","@O-25"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-53",
+      steps = [
+        "Given the same key appears in the application configuration and in an environment template",
+        "When \"/aa-fw-health\" probes R-39",
+        "Then R-39 is reported as unmet",
+        "And the report names the key and asks which kind of setting it is"
+      ]
+    },
+    {
+      id = "F-065-54",
+      title = "The repository follows the conventional structure",
+      status = "Approved",
+      tags = ["@R-18","@required","@O-05"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-54",
+      steps = [
+        "Given the documents, features, scripts, source, and tests folders exist at the root",
+        "And the source folder has one subfolder per project",
+        "When \"/aa-fw-health\" probes R-18",
+        "Then R-18 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-55",
+      title = "The repository maps an existing layout to the convention",
+      status = "Approved",
+      tags = ["@R-18","@required","@O-05"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-55",
+      steps = [
+        "Given the repository predates the framework and uses different folder names",
+        "And the project config maps each conventional folder to its equivalent",
+        "When \"/aa-fw-health\" probes R-18",
+        "Then R-18 is reported as met",
+        "And the report shows the mapping"
+      ]
+    },
+    {
+      id = "F-065-56",
+      title = "The repository does not follow the conventional structure",
+      status = "Approved",
+      tags = ["@R-18","@required","@O-05"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-56",
+      steps = [
+        "Given a conventional folder is missing and the project config does not map it",
+        "When \"/aa-fw-health\" probes R-18",
+        "Then R-18 is reported as unmet",
+        "And the report names the missing folders",
+        "And the remedy is for \"aa init\" to create them or \"/aa-fw-init\" to propose a mapping"
+      ]
+    },
+    {
+      id = "F-065-57",
+      title = "Every scenario is named by a test",
+      status = "Approved",
+      tags = ["@R-40","@recommended","@O-01","@O-07"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-57",
+      steps = [
+        "Given every scenario id in the features folder appears in at least one automated test",
+        "When \"/aa-fw-health\" probes R-40",
+        "Then R-40 is reported as met",
+        "And the report gives the count of scenarios covered and the total"
+      ]
+    },
+    {
+      id = "F-065-58",
+      title = "Some scenarios are named by no test",
+      status = "Approved",
+      tags = ["@R-40","@recommended","@O-01","@O-07"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-58",
+      steps = [
+        "Given a scenario id in the features folder appears in no automated test",
+        "When \"/aa-fw-health\" probes R-40",
+        "Then R-40 is reported as unmet",
+        "And the report lists the uncovered scenario ids with their features",
+        "And the remedy is \"/aa-qa-generate-tests\" with those ids"
+      ]
+    },
+    {
+      id = "F-065-59",
+      title = "Scenarios proven another way are not counted as gaps",
+      status = "Approved",
+      tags = ["@R-40","@recommended"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-59",
+      steps = [
+        "Given the development environment configuration records that some features are executed directly or reviewed as contracts",
+        "When \"/aa-fw-health\" probes R-40",
+        "Then those scenarios are reported as not applicable, citing the configuration",
+        "And the remaining scenarios are counted as usual"
+      ]
+    },
+    {
+      id = "F-065-60",
+      title = "The ticket kinds and states are mapped to the ticket system",
+      status = "Approved",
+      tags = ["@R-41","@required","@O-26"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-60",
+      steps = [
+        "Given the project config maps every ticket kind and life-cycle state",
+        "And reading the ticket project finds each mapped issue type and workflow state",
+        "When \"/aa-fw-health\" probes R-41",
+        "Then R-41 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-61",
+      title = "A mapped state does not exist in the ticket system",
+      status = "Approved",
+      tags = ["@R-41","@required","@O-26"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-61",
+      steps = [
+        "Given the project config maps the state In review to a name the ticket project's workflow does not have",
+        "When \"/aa-fw-health\" probes R-41",
+        "Then R-41 is reported as unmet",
+        "And the report names the state and the missing name",
+        "And the remedy is \"/aa-fw-init\", which matches the mapping to the ticket system with the user"
+      ]
+    },
+    {
+      id = "F-065-62",
+      title = "The knowledge base has the six sections",
+      status = "Retired",
+      tags = ["@R-42","@recommended","@O-27"],
+      reason = "Not recorded",
+      source = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-62",
+      steps = [
+        "Given the project's knowledge base space has a top-level page for each section, by its own name or its mapped name",
+        "When \"/aa-fw-health\" probes R-42",
+        "Then R-42 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-63",
+      title = "A section is missing from the knowledge base",
+      status = "Retired",
+      tags = ["@R-42","@recommended","@O-27"],
+      reason = "Not recorded",
+      source = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-63",
+      steps = [
+        "Given the project's knowledge base space has no Operations section under any mapped name",
+        "When \"/aa-fw-health\" probes R-42",
+        "Then R-42 is reported as unmet",
+        "And the remedy is \"/aa-fw-init\", which offers to create the missing sections"
+      ]
+    },
+    {
+      id = "F-065-64",
+      title = "The ticket project can carry the life cycle",
+      status = "Approved",
+      tags = ["@R-43","@required","@O-26"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-64",
+      steps = [
+        "Given the project config maps every ticket kind and life-cycle state (R-41)",
+        "And reading the ticket project's workflow finds seven distinct states for the seven life-cycle states",
+        "And the workflow lets a ticket move from each state to the next, and back from In review to In progress",
+        "And an epic can be the parent of a story and a story the parent of a task",
+        "And where the ticket system shows the project on a board, every mapped state has a place on it",
+        "When \"/aa-fw-health\" probes R-43",
+        "Then R-43 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-65",
+      title = "Two life-cycle states share one workflow state",
+      status = "Approved",
+      tags = ["@R-43","@required","@O-26"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-65",
+      steps = [
+        "Given the ticket project's workflow has only three states, such as a new board's default",
+        "And the project config maps Refined and Planned to the same state",
+        "When \"/aa-fw-health\" probes R-43",
+        "Then R-43 is reported as unmet",
+        "And the report names the life-cycle states that share a workflow state",
+        "And the remedy is \"/aa-fw-init\", which proposes the missing states for the ticket project"
+      ]
+    },
+    {
+      id = "F-065-66",
+      title = "The workflow cannot make a move a step makes",
+      status = "Approved",
+      tags = ["@R-43","@required","@O-26"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-66",
+      steps = [
+        "Given the ticket project's workflow has no way to move a ticket from Planned to In progress",
+        "When \"/aa-fw-health\" probes R-43",
+        "Then R-43 is reported as unmet",
+        "And the report names the move and the step that makes it",
+        "And the remedy is \"/aa-fw-init\""
+      ]
+    },
+    {
+      id = "F-065-67",
+      title = "A ticket kind cannot hold its children",
+      status = "Approved",
+      tags = ["@R-43","@required","@O-26"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-67",
+      steps = [
+        "Given the ticket project cannot make a story the child of an epic",
+        "When \"/aa-fw-health\" probes R-43",
+        "Then R-43 is reported as unmet",
+        "And the report names the kinds and the missing parent link"
+      ]
+    },
+    {
+      id = "F-065-68",
+      title = "The board hides a state",
+      status = "Approved",
+      tags = ["@R-43","@required","@O-26"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-68",
+      steps = [
+        "Given the ticket project's board has no place for the state In review is mapped to",
+        "When \"/aa-fw-health\" probes R-43",
+        "Then R-43 is reported as unmet",
+        "And the report names the state a ticket would disappear into"
+      ]
+    },
+    {
+      id = "F-065-69",
+      title = "The configuration can be read but not changed by this user",
+      status = "Approved",
+      tags = ["@R-43","@required","@O-26","@T-10"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-69",
+      steps = [
+        "Given the ticket project is misconfigured and the user cannot administer it",
+        "When \"/aa-fw-health\" probes R-43",
+        "Then R-43 is reported as unmet",
+        "And the remedy lists each change for the ticket project's administrator to make"
+      ]
+    },
+    {
+      id = "F-065-70",
+      title = "The project names a tool for every category it needs",
+      status = "Approved",
+      tags = ["@R-44","@required","@O-21"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-70",
+      steps = [
+        "Given the project config lists its tools, each with a category, a minimum version, and a command that checks it",
+        "And there is a shell for the root scripts, a source control client, and a connector for the ticket system and the knowledge base",
+        "And for each language in the project there is a build toolchain, a package manager, a formatter, and a static analyser",
+        "And there is a tool that runs the feature files",
+        "When \"/aa-fw-health\" probes R-44",
+        "Then R-44 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-71",
+      title = "A category has no tool",
+      status = "Approved",
+      tags = ["@R-44","@required","@O-21"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-71",
+      steps = [
+        "Given the project has C# code and the project config lists no formatter for C#",
+        "When \"/aa-fw-health\" probes R-44",
+        "Then R-44 is reported as unmet",
+        "And the report names the language and the category",
+        "And the remedy is \"/aa-fw-init\", which proposes tools for the user to choose from"
+      ]
+    },
+    {
+      id = "F-065-72",
+      title = "The project's root page has the six sections",
+      status = "Approved",
+      tags = ["@R-42","@recommended","@O-27","@T-14"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-72",
+      steps = [
+        "Given the project config names the project's root page in the knowledge base",
+        "And each of the six sections is a page under it, by its own name or its mapped name",
+        "When \"/aa-fw-health\" probes R-42",
+        "Then R-42 is reported as met",
+        "And no page outside the project's root is read"
+      ]
+    },
+    {
+      id = "F-065-73",
+      title = "A section is missing under the project's root",
+      status = "Approved",
+      tags = ["@R-42","@recommended","@O-27","@T-14"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-73",
+      steps = [
+        "Given the project's root page has no Operations section under any mapped name",
+        "When \"/aa-fw-health\" probes R-42",
+        "Then R-42 is reported as unmet",
+        "And the remedy is \"/aa-fw-init\", which offers to create the missing sections under the project's root and never restructures a shared space"
+      ]
+    },
+    {
+      id = "F-065-74",
+      title = "Every feature file was pulled from its page",
+      status = "Approved",
+      tags = ["@R-46","@required","@T-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-74",
+      steps = [
+        "Given every feature file carries a provenance header, matches its checksum, and is generated by a page",
+        "When \"/aa-fw-health\" probes R-46",
+        "Then R-46 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-75",
+      title = "A feature file was edited in the repository",
+      status = "Approved",
+      tags = ["@R-46","@required","@T-12"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-75",
+      steps = [
+        "Given a feature file whose body no longer matches its checksum, or that has no provenance header",
+        "When \"/aa-fw-health\" probes R-46",
+        "Then R-46 is reported as unmet",
+        "And the report names each file",
+        "And the remedy is to change the page and pull it, or to seed pages from feature files that predate the knowledge base"
+      ]
+    },
+    {
+      id = "F-065-76",
+      title = "A shared ticket workflow is changed only by its owner",
+      status = "Approved",
+      tags = ["@R-43","@required","@T-14"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-76",
+      steps = [
+        "Given the ticket project's workflow is shared with other projects",
+        "And it cannot carry the life cycle",
+        "When \"/aa-fw-init\" continues",
+        "Then it names each change for the workflow's owner and makes none of them itself unless the owner has consented"
+      ]
+    },
+    {
+      id = "F-065-77",
+      title = "The product has doctrines",
+      status = "Approved",
+      tags = ["@R-48","@required","@O-28"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-77",
+      steps = [
+        "Given the Overview section under the project's knowledge root has a doctrines page",
+        "And the page holds a mission, who the product is for, at least one D-nn doctrine, and a list of non-goals",
+        "When \"/aa-fw-health\" probes R-48",
+        "Then R-48 is reported as met"
+      ]
+    },
+    {
+      id = "F-065-78",
+      title = "The product has no doctrines",
+      status = "Approved",
+      tags = ["@R-48","@required","@O-28"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-78",
+      steps = [
+        "Given the Overview section under the project's knowledge root has no doctrines page, or one with no D-nn doctrine",
+        "When \"/aa-fw-health\" probes R-48",
+        "Then R-48 is reported as unmet",
+        "And the steps that check against the doctrines are listed as depending on it",
+        "And the remedy is \"/aa-fw-init\", which drafts the doctrines with the user"
+      ]
+    },
+    {
+      id = "F-065-79",
+      title = "The default full-suite policy is met",
+      status = "Approved",
+      tags = ["@R-49","@required","@O-29","@AP-413"],
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-79",
+      steps = [
+        "Given testing.fullSuite or its mode is absent, or mode is per-branch",
+        "When \"/aa-fw-health\" probes R-49",
+        "Then R-49 is reported as met with the per-branch default named"
+      ]
+    },
+    {
+      id = "F-065-80",
+      title = "A complete checkpoint policy is met",
+      status = "Approved",
+      tags = ["@R-49","@required","@O-29","@AP-413"],
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-80",
+      steps = [
+        "Given testing.fullSuite.mode is checkpoint",
+        "And the policy names an integration branch and at least one checkpointBefore event",
+        "And perMerge includes build, lint, smoke and changed-components and any backstop has positive integer bounds",
+        "When \"/aa-fw-health\" probes R-49",
+        "Then R-49 is reported as met with the configured policy named"
+      ]
+    },
+    {
+      id = "F-065-81",
+      title = "A checkpoint policy without events is unmet",
+      status = "Approved",
+      tags = ["@R-49","@required","@O-29","@AP-413"],
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-81",
+      steps = [
+        "Given testing.fullSuite.mode is checkpoint but checkpointBefore is missing or empty",
+        "When \"/aa-fw-health\" probes R-49",
+        "Then R-49 is reported as unmet with testing.fullSuite.checkpointBefore named",
+        "And the remedy is \"/aa-fw-init\", which offers to name the events with the user or restore per-branch",
+        "And health changes nothing and never silently treats the policy as per-branch"
+      ]
+    },
+    {
+      id = "F-065-82",
+      title = "A malformed checkpoint policy is unmet",
+      status = "Approved",
+      tags = ["@R-49","@required","@O-29","@AP-413"],
+      ticket = "AP-413",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-82",
+      steps = [
+        "Given a full-suite policy has an unknown mode, no integration branch, a missing mandatory perMerge gate or an invalid backstop",
+        "When \"/aa-fw-health\" probes R-49",
+        "Then R-49 is reported as unmet with the invalid keys named",
+        "And the remedy is \"/aa-fw-init\", which offers to correct the policy with the user"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-09-F-065-11", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-065#scenario/F-065-11" },
+    { id = "O-09-F-065-12", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-065#scenario/F-065-12" },
+    { id = "O-09-F-065-13", from = "aa-sdlc/framework@1.0.0#policy/O-09", relation = "governs", to = "F-065#scenario/F-065-13" },
+    { id = "O-10-F-065-14", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-065#scenario/F-065-14" },
+    { id = "O-10-F-065-15", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-065#scenario/F-065-15" },
+    { id = "O-10-F-065-16", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-065#scenario/F-065-16" },
+    { id = "O-12-F-065-17", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-065#scenario/F-065-17" },
+    { id = "O-12-F-065-18", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-065#scenario/F-065-18" },
+    { id = "O-12-F-065-19", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-065#scenario/F-065-19" },
+    { id = "O-13-F-065-20", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-065#scenario/F-065-20" },
+    { id = "O-13-F-065-21", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-065#scenario/F-065-21" },
+    { id = "O-13-F-065-22", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-065#scenario/F-065-22" },
+    { id = "O-14-F-065-23", from = "aa-sdlc/framework@1.0.0#policy/O-14", relation = "governs", to = "F-065#scenario/F-065-23" },
+    { id = "O-14-F-065-24", from = "aa-sdlc/framework@1.0.0#policy/O-14", relation = "governs", to = "F-065#scenario/F-065-24" },
+    { id = "O-14-F-065-25", from = "aa-sdlc/framework@1.0.0#policy/O-14", relation = "governs", to = "F-065#scenario/F-065-25" },
+    { id = "O-15-F-065-26", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-065#scenario/F-065-26" },
+    { id = "O-15-F-065-27", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-065#scenario/F-065-27" },
+    { id = "O-15-F-065-28", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-065#scenario/F-065-28" },
+    { id = "O-15-F-065-29", from = "aa-sdlc/framework@1.0.0#policy/O-15", relation = "governs", to = "F-065#scenario/F-065-29" },
+    { id = "O-16-F-065-30", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-065#scenario/F-065-30" },
+    { id = "O-16-F-065-31", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-065#scenario/F-065-31" },
+    { id = "O-16-F-065-32", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-065#scenario/F-065-32" },
+    { id = "O-16-F-065-33", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-065#scenario/F-065-33" },
+    { id = "O-16-F-065-34", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-065#scenario/F-065-34" },
+    { id = "O-17-F-065-35", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-065#scenario/F-065-35" },
+    { id = "O-17-F-065-36", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-065#scenario/F-065-36" },
+    { id = "O-17-F-065-37", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-065#scenario/F-065-37" },
+    { id = "O-17-F-065-38", from = "aa-sdlc/framework@1.0.0#policy/O-17", relation = "governs", to = "F-065#scenario/F-065-38" },
+    { id = "O-18-F-065-39", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-065#scenario/F-065-39" },
+    { id = "O-18-F-065-40", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-065#scenario/F-065-40" },
+    { id = "O-18-F-065-41", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-065#scenario/F-065-41" },
+    { id = "O-18-F-065-42", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-065#scenario/F-065-42" },
+    { id = "O-19-F-065-43", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-065#scenario/F-065-43" },
+    { id = "O-19-F-065-44", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-065#scenario/F-065-44" },
+    { id = "O-19-F-065-45", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-065#scenario/F-065-45" },
+    { id = "O-19-F-065-46", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-065#scenario/F-065-46" },
+    { id = "O-20-F-065-47", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-065#scenario/F-065-47" },
+    { id = "O-20-F-065-48", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-065#scenario/F-065-48" },
+    { id = "O-20-F-065-49", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-065#scenario/F-065-49" },
+    { id = "O-25-F-065-50", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-065#scenario/F-065-50" },
+    { id = "O-25-F-065-51", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-065#scenario/F-065-51" },
+    { id = "O-25-F-065-52", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-065#scenario/F-065-52" },
+    { id = "O-25-F-065-53", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-065#scenario/F-065-53" },
+    { id = "O-05-F-065-54", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-065#scenario/F-065-54" },
+    { id = "O-05-F-065-55", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-065#scenario/F-065-55" },
+    { id = "O-05-F-065-56", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-065#scenario/F-065-56" },
+    { id = "O-01-F-065-57", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-065#scenario/F-065-57" },
+    { id = "O-07-F-065-57", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-065#scenario/F-065-57" },
+    { id = "O-01-F-065-58", from = "aa-sdlc/framework@1.0.0#policy/O-01", relation = "governs", to = "F-065#scenario/F-065-58" },
+    { id = "O-07-F-065-58", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-065#scenario/F-065-58" },
+    { id = "O-26-F-065-60", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-065#scenario/F-065-60" },
+    { id = "O-26-F-065-61", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-065#scenario/F-065-61" },
+    { id = "O-26-F-065-64", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-065#scenario/F-065-64" },
+    { id = "O-26-F-065-65", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-065#scenario/F-065-65" },
+    { id = "O-26-F-065-66", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-065#scenario/F-065-66" },
+    { id = "O-26-F-065-67", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-065#scenario/F-065-67" },
+    { id = "O-26-F-065-68", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-065#scenario/F-065-68" },
+    { id = "O-26-F-065-69", from = "aa-sdlc/framework@1.0.0#policy/O-26", relation = "governs", to = "F-065#scenario/F-065-69" },
+    { id = "O-21-F-065-70", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-065#scenario/F-065-70" },
+    { id = "O-21-F-065-71", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-065#scenario/F-065-71" },
+    { id = "O-27-F-065-72", from = "aa-sdlc/framework@1.0.0#policy/O-27", relation = "governs", to = "F-065#scenario/F-065-72" },
+    { id = "O-27-F-065-73", from = "aa-sdlc/framework@1.0.0#policy/O-27", relation = "governs", to = "F-065#scenario/F-065-73" },
+    { id = "O-28-F-065-77", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-065#scenario/F-065-77" },
+    { id = "O-28-F-065-78", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-065#scenario/F-065-78" },
+    { id = "O-29-F-065-79", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-065#scenario/F-065-79" },
+    { id = "O-29-F-065-80", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-065#scenario/F-065-80" },
+    { id = "O-29-F-065-81", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-065#scenario/F-065-81" },
+    { id = "O-29-F-065-82", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-065#scenario/F-065-82" }
+  ]
+}

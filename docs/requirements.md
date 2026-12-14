@@ -8,9 +8,9 @@ category level ("format changed files before committing"), so the framework must
 guidance needs ("a formatter that can run on a list of files") and check for it, rather than
 leaving the agent to discover the gap the first time the step runs (tenet T-11).
 
-**This document is an index.** Per T-12 and O-01, the authoritative definition of each
-requirement is its scenarios in [`features/requirements/`](../features/requirements/). Where a
-table row and a feature file disagree, the feature file wins and the row is corrected.
+**This document is an index.** The [LDL capability records](../ldl/requirements/requirements/)
+define each requirement. The [generated features](../features/requirements/) carry the
+approved scenarios into the SDK. Correct this index if it disagrees with the records.
 
 Requirements are declared where they arise (in guidance, in a skill's frontmatter, in a plugin,
 in a process) and aggregated by `/aa-fw-health`, which probes each one and reports. `/aa-fw-init` brings

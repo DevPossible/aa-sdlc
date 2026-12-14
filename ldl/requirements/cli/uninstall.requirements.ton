@@ -1,0 +1,106 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-083",
+    title = "aa uninstall removes the framework from the harnesses the user picks",
+    path = "cli/uninstall.feature",
+    tags = ["@cli","@T-03"],
+    description = "The reverse of aa setup and aa init. It removes only what the framework installed: the aa-\nskills, the shared guidance sets, the aa- commands, and the AA-SDLC block in an instruction\nfile. Anything else in those folders and files is the user's and is left alone. Harnesses that\nare not picked keep working, even where they shared a folder with one that was removed.",
+    background = [
+      "Given \"aa setup\" has been run on this machine"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-083-01",
+      title = "Remove the framework from one harness",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/uninstall.md#F-083-01",
+      steps = [
+        "Given Claude Code and Codex are installed and set up",
+        "When I run \"aa uninstall -targets codex\"",
+        "Then the shared agents skills folder no longer holds any aa- skill",
+        "And Claude Code still has every skill and command",
+        "And the user config records only claude-code"
+      ]
+    },
+    {
+      id = "F-083-02",
+      title = "A harness that shared a folder keeps its skills",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/uninstall.md#F-083-02",
+      steps = [
+        "Given Claude Code and Cursor are installed and set up",
+        "When I run \"aa uninstall -targets claude-code\"",
+        "Then Cursor's skills are reinstalled in a folder it reads",
+        "And the Claude Code skills and commands are gone"
+      ]
+    },
+    {
+      id = "F-083-03",
+      title = "Remove the framework from every harness",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/uninstall.md#F-083-03",
+      steps = [
+        "Given Claude Code and Codex are installed and set up",
+        "When I run \"aa uninstall -all\"",
+        "Then no aa- skill, guidance set, or command remains in any harness folder at user scope",
+        "And the user config records no targets"
+      ]
+    },
+    {
+      id = "F-083-04",
+      title = "Only the framework's files are removed",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/uninstall.md#F-083-04",
+      steps = [
+        "Given a skill of the user's own sits beside the aa- skills",
+        "When I run \"aa uninstall -all\"",
+        "Then the user's own skill is still there"
+      ]
+    },
+    {
+      id = "F-083-05",
+      title = "Pick from a checklist",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/uninstall.md#F-083-05",
+      steps = [
+        "Given Claude Code and Codex are installed and set up",
+        "When I run \"aa uninstall\" interactively and tick Codex",
+        "Then only Codex's framework files are removed"
+      ]
+    },
+    {
+      id = "F-083-06",
+      title = "Nothing is removed without a choice",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/uninstall.md#F-083-06",
+      steps = [
+        "When I run \"aa uninstall\" with no targets named, no -all, and no terminal",
+        "Then it removes nothing",
+        "And it says to name the harnesses with -targets or use -all"
+      ]
+    },
+    {
+      id = "F-083-07",
+      title = "Remove the framework from a repository",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/uninstall.md#F-083-07",
+      steps = [
+        "Given I am in a repository initialised with \"aa init\"",
+        "When I run \"aa uninstall -all -scope project\"",
+        "Then no aa- skill or command remains in the repository",
+        "And the AA-SDLC block is gone from its instruction files",
+        "And the rest of each instruction file is left as it was"
+      ]
+    }
+  ]
+}

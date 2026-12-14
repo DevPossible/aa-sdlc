@@ -1,0 +1,89 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-089",
+    title = "/aa-pd-check-doctrines reports what conflicts with the doctrines",
+    path = "product-management/check-doctrines.feature",
+    tags = ["@agent","@product-management","@O-28","@T-03"],
+    description = "Read the doctrines and report every open ticket, approved scenario, and decision record that\nconflicts with a doctrine or non-goal, the doctrines nothing cites, and the epics that cite no\ndoctrine, with one recommended command per conflict. It changes nothing.",
+    background = [
+      "Given a project bootstrapped with \"aa init\" with a linked knowledge base"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-089-01",
+      title = "A conflict is reported as a specific pair",
+      status = "Approved",
+      tags = ["@G-57"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/check-doctrines.md#F-089-01",
+      steps = [
+        "Given an open ticket asks for a behaviour a non-goal excludes",
+        "When I run \"/aa-pd-check-doctrines\"",
+        "Then the report names the ticket, the non-goal, and the sentence in each that disagrees",
+        "And it recommends one command for the conflict with the ticket id"
+      ]
+    },
+    {
+      id = "F-089-02",
+      title = "What nothing cites is reported",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/check-doctrines.md#F-089-02",
+      steps = [
+        "Given no ticket, scenario, or decision record cites D-04",
+        "And an open epic cites no doctrine",
+        "When I run \"/aa-pd-check-doctrines\"",
+        "Then the report lists D-04 as cited by nothing",
+        "And it lists the epic as citing no doctrine"
+      ]
+    },
+    {
+      id = "F-089-03",
+      title = "It changes nothing",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/check-doctrines.md#F-089-03",
+      steps = [
+        "When \"/aa-pd-check-doctrines\" finishes with conflicts found",
+        "Then no ticket, page, or decision record was edited, commented on, or transitioned"
+      ]
+    },
+    {
+      id = "F-089-04",
+      title = "An unread source is not reported clean",
+      status = "Approved",
+      tags = ["@T-10"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/check-doctrines.md#F-089-04",
+      steps = [
+        "Given the ticket system is out of reach",
+        "When I run \"/aa-pd-check-doctrines\"",
+        "Then the report says the tickets could not be read and why",
+        "And it still checks the scenarios and decision records"
+      ]
+    },
+    {
+      id = "F-089-05",
+      title = "No doctrines to check against",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/product-management/check-doctrines.md#F-089-05",
+      steps = [
+        "Given the product has no doctrines page",
+        "When I run \"/aa-pd-check-doctrines\"",
+        "Then it reports that alone",
+        "And it recommends \"/aa-pd-discover-doctrines\" for a project with anything to read, or \"/aa-pd-define-doctrines\" for a new one"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-28-F-089-01", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-089#scenario/F-089-01" },
+    { id = "O-28-F-089-02", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-089#scenario/F-089-02" },
+    { id = "O-28-F-089-03", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-089#scenario/F-089-03" },
+    { id = "O-28-F-089-04", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-089#scenario/F-089-04" },
+    { id = "O-28-F-089-05", from = "aa-sdlc/framework@1.0.0#policy/O-28", relation = "governs", to = "F-089#scenario/F-089-05" }
+  ]
+}

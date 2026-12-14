@@ -1,0 +1,112 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-047",
+    title = "/aa-ip-plan-implementation writes down how before anyone builds",
+    path = "implementation-planning/plan-implementation.feature",
+    tags = ["@agent","@implementation-planning","@O-10","@O-13","@O-20"],
+    description = "Before building a ticket, write down which files and components change, in what order, what\ntests prove each step, what could go wrong, and what is still unknown. The plan lives on the\nticket and is confirmed before build starts.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a refined ticket with linked scenarios and the thinking behind its size"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-047-01",
+      title = "The plan is written from the real code",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/implementation-planning/plan-implementation.md#F-047-01",
+      steps = [
+        "When \"/aa-ip-plan-implementation\" runs",
+        "Then it reads the files it plans to change, not only the architecture",
+        "And the plan lists the changes in build order, each with the test that proves it",
+        "And the plan names the tiers the change touches and the risks and unknowns"
+      ]
+    },
+    {
+      id = "F-047-02",
+      title = "The repository is checked against the refined revision first",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/implementation-planning/plan-implementation.md#F-047-02",
+      steps = [
+        "Given a linked scenario changed since the ticket was refined",
+        "When \"/aa-ip-plan-implementation\" starts",
+        "Then it says what changed and whether the scenarios still hold before planning"
+      ]
+    },
+    {
+      id = "F-047-03",
+      title = "Nothing speculative enters the plan",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/implementation-planning/plan-implementation.md#F-047-03",
+      steps = [
+        "Given the scenarios describe one export format",
+        "When \"/aa-ip-plan-implementation\" plans",
+        "Then no step introduces a format registry or a second format",
+        "And every step serves a scenario of the ticket"
+      ]
+    },
+    {
+      id = "F-047-04",
+      title = "The plan checks the size",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/implementation-planning/plan-implementation.md#F-047-04",
+      steps = [
+        "Given the plan reveals more work than the sizing reasoning saw",
+        "When \"/aa-ip-plan-implementation\" finishes the plan",
+        "Then the size on the ticket is revised with the reason"
+      ]
+    },
+    {
+      id = "F-047-05",
+      title = "An over-specified plan is shortened before splitting",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/implementation-planning/plan-implementation.md#F-047-05",
+      steps = [
+        "Given the plan runs to more steps than the change it describes",
+        "When \"/aa-ip-plan-implementation\" reviews it",
+        "Then the plan is shortened to the scenarios, boundaries, risks, proof and next runnable join",
+        "And the ticket is split only if scope, risk or dependencies prevent coherent implementation and review"
+      ]
+    },
+    {
+      id = "F-047-06",
+      title = "Build waits for confirmation",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/implementation-planning/plan-implementation.md#F-047-06",
+      steps = [
+        "When \"/aa-ip-plan-implementation\" presents the plan",
+        "Then the plan is on the ticket with the revision it was written against",
+        "And implementation does not start until the user or the ticket owner confirms it"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-10-F-047-01", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-047#scenario/F-047-01" },
+    { id = "O-13-F-047-01", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-047#scenario/F-047-01" },
+    { id = "O-20-F-047-01", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-047#scenario/F-047-01" },
+    { id = "O-10-F-047-02", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-047#scenario/F-047-02" },
+    { id = "O-13-F-047-02", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-047#scenario/F-047-02" },
+    { id = "O-20-F-047-02", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-047#scenario/F-047-02" },
+    { id = "O-10-F-047-03", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-047#scenario/F-047-03" },
+    { id = "O-13-F-047-03", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-047#scenario/F-047-03" },
+    { id = "O-20-F-047-03", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-047#scenario/F-047-03" },
+    { id = "O-10-F-047-04", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-047#scenario/F-047-04" },
+    { id = "O-13-F-047-04", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-047#scenario/F-047-04" },
+    { id = "O-20-F-047-04", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-047#scenario/F-047-04" },
+    { id = "O-10-F-047-05", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-047#scenario/F-047-05" },
+    { id = "O-13-F-047-05", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-047#scenario/F-047-05" },
+    { id = "O-20-F-047-05", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-047#scenario/F-047-05" },
+    { id = "O-10-F-047-06", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-047#scenario/F-047-06" },
+    { id = "O-13-F-047-06", from = "aa-sdlc/framework@1.0.0#policy/O-13", relation = "governs", to = "F-047#scenario/F-047-06" },
+    { id = "O-20-F-047-06", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-047#scenario/F-047-06" }
+  ]
+}

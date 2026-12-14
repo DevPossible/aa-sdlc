@@ -43,10 +43,10 @@ fixes LF line endings for every text file so the convention check does not fight
 
 ## Knowledge base (R-03)
 
-The knowledge base for this repository's requirements is the documents folder's knowledge
-folder, `docs/knowledge/`, in the knowledge base page format (T-12, decision record 0019). The
-feature pages under `docs/knowledge/Requirements/` are the source of truth, and `features/` is
-pulled from them by `./scripts/Add-FeatureId.ps1`.
+The SDK authors its own requirements in `ldl/requirements/`. Install Node.js 22 or later
+and run `npm ci --prefix .config` or `./initialize.ps1` to install the lockfile version
+of LDL locally. Run `./scripts/Sync-Ldl.ps1` to refresh Gherkin and Markdown. Build and
+unit tests verify the checked-in outputs offline. See the [authoring guide](../ldl/README.md).
 
 ## Secrets (G-38)
 
@@ -111,7 +111,7 @@ Every unmet item below is addressed by a plan task or accepted here with a reaso
 | R-43 | unmet | added 2026-09-28, after this baseline: the ticket project's workflow, moves, parent links, and board cannot be read until the connector is authorised (R-02) | `/aa-fw-init` once the connector is authorised |
 | R-44 | unmet | added 2026-09-28, after this baseline: `aa.config.yaml` records no `stack` or `tools` yet | `/aa-fw-init` records them: PowerShell 7, Git, Go, Pester, powershell-yaml, and the Gherkin runner the tests use |
 | R-45 | unmet | added 2026-09-28, after this baseline: nothing to check until R-44 lists the tools; `./initialize.ps1` installs today's set | same |
-| R-46 | met | added 2026-09-28: every file under `features/` is pulled from `docs/knowledge/Requirements/` with a provenance header; the unit tier runs `Sync-FeatureFiles.ps1 -Check` | none |
+| R-46 | SDK variant | The LDL manifest binds source and output checksums. Build and unit tests run `Sync-Ldl.ps1 -Check`. | See [decision 0023](decisions/0023-ldl-requirements.md) |
 | R-47 | unmet (recommended) | added 2026-09-28: the unit tier and the release workflow run the check, but no local pre-commit hook does | `aa init` in a clone writes the hook |
 | R-48 | unmet | added 2026-10-23, after this baseline: the framework's own doctrines are its tenets in `docs/tenets.md`; no doctrines page exists in the Overview section, and the knowledge base cannot be read until the connector is authorised (R-03) | `/aa-fw-init` drafts the doctrines page from `docs/tenets.md` once the knowledge base is reachable |
 

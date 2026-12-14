@@ -58,6 +58,11 @@ try {
     Install-PSModuleIfMissing -Name 'powershell-yaml'
     Install-PSModuleIfMissing -Name 'PSScriptAnalyzer'
     Install-WingetPackageIfMissing -PackageId 'GoLang.Go' -Command 'go' -Display 'Go'
+    Install-WingetPackageIfMissing -PackageId 'OpenJS.NodeJS.LTS' -Command 'node' -Display 'Node.js'
+    if (-not $SkipTools) {
+        & npm ci --prefix .config --ignore-scripts --no-audit --no-fund
+        if ($LASTEXITCODE -ne 0) { throw 'Could not install the pinned LDL build tool.' }
+    }
 
     Write-Host 'Folders' -ForegroundColor Cyan
     foreach ($dir in '.aitemp', (Join-Path 'tests' 'integration'), (Join-Path 'tests' 'e2e')) {

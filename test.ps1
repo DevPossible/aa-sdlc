@@ -59,8 +59,7 @@ try {
         $problems = @()
         $problems += & (Join-Path 'scripts' 'Test-SkillStructure.ps1')
         $problems += & (Join-Path 'scripts' 'Test-FeatureStructure.ps1')
-        # The feature files are pulled from the knowledge base pages and never edited by hand (decision record 0019)
-        $problems += & (Join-Path 'src' 'aa-sdlc' 'scripts' 'Sync-FeatureFiles.ps1') -KnowledgeRoot (Join-Path 'docs' 'knowledge') -FeaturesRoot 'features' -Check
+        & ./scripts/Sync-Ldl.ps1 -Check
         $problems += & (Join-Path 'scripts' 'Test-WorkflowStructure.ps1')
         # Every skill carries its guidance verbatim from docs/guidance.md (decision record 0011)
         $problems += & (Join-Path 'scripts' 'Test-SkillGuidance.ps1')
@@ -80,7 +79,8 @@ try {
         Push-Location (Join-Path 'src' 'aa-sdlc-cli')
         try {
             & (Join-Path $PSScriptRoot 'scripts' 'Add-GitShellToPath.ps1')
-            $goArgs = @('test', './...')
+            # Exercise the freshly embedded package just as the integration tier does.
+            $goArgs = @('test', './...', '-count=1')
             if ($Filter) { $goArgs += @('-run', $Filter) }
             & go @goArgs
             if ($LASTEXITCODE -ne 0) { throw '[unit] go test failed.' }

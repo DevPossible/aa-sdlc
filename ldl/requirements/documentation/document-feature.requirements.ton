@@ -1,0 +1,114 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-016",
+    title = "/aa-doc-document-feature documents a ticket from its scenarios",
+    path = "documentation/document-feature.feature",
+    tags = ["@agent","@documentation","@O-16"],
+    description = "Write or update the user-facing and developer-facing documentation for a ticket, written\nfrom its scenarios and verified against the running software, in the places the project\nkeeps each kind, linked from the ticket and the feature's knowledge base page.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket whose change has merged, with scenarios and configured documentation locations"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-016-01",
+      title = "Documentation is written where the project keeps it",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/document-feature.md#F-016-01",
+      steps = [
+        "When \"/aa-doc-document-feature\" starts",
+        "Then it reads the documentation locations from the project config or the knowledge base",
+        "And developer documentation goes in the documents folder",
+        "And user documentation goes in the knowledge base or the configured user documentation location",
+        "And no new location is invented"
+      ]
+    },
+    {
+      id = "F-016-02",
+      title = "The feature is run before it is described",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/document-feature.md#F-016-02",
+      steps = [
+        "When \"/aa-doc-document-feature\" writes the user documentation",
+        "Then it has walked each scenario against the running software",
+        "And a user can do what each scenario describes by following the documentation"
+      ]
+    },
+    {
+      id = "F-016-03",
+      title = "The software and a scenario disagree",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/document-feature.md#F-016-03",
+      steps = [
+        "Given the running software does not do what a scenario says",
+        "When \"/aa-doc-document-feature\" finds this",
+        "Then a question naming the difference is on the ticket",
+        "And the documentation describes what the scenario says, not what the software does"
+      ]
+    },
+    {
+      id = "F-016-04",
+      title = "Scenarios are linked or embedded, never restated",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/document-feature.md#F-016-04",
+      steps = [
+        "When \"/aa-doc-document-feature\" refers to a scenario",
+        "Then the documentation links to or embeds the scenario",
+        "And no prose copy of the scenario exists"
+      ]
+    },
+    {
+      id = "F-016-05",
+      title = "The unhappy path is documented",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/document-feature.md#F-016-05",
+      steps = [
+        "Given a scenario describes what happens when the feature goes wrong",
+        "When \"/aa-doc-document-feature\" writes the user documentation",
+        "Then the documentation says what the user sees and what to do next"
+      ]
+    },
+    {
+      id = "F-016-06",
+      title = "A developer can find the feature and its tests",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/document-feature.md#F-016-06",
+      steps = [
+        "When \"/aa-doc-document-feature\" writes the developer documentation",
+        "Then it names where the feature lives, its configuration keys and environment templates, and any migration",
+        "And it names how the feature is tested at each tier and how to run those tests from the root test script"
+      ]
+    },
+    {
+      id = "F-016-07",
+      title = "The change is staged, linked, and presented, committed only with authorization",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/documentation/document-feature.md#F-016-07",
+      steps = [
+        "When \"/aa-doc-document-feature\" finishes",
+        "Then the documentation links to the ticket and the feature's knowledge base page and both link back",
+        "And the changes are staged as one change set with a docs-typed Conventional Commit message naming the ticket",
+        "And no commit is made without explicit authorization covering the task"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-16-F-016-01", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-016#scenario/F-016-01" },
+    { id = "O-16-F-016-02", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-016#scenario/F-016-02" },
+    { id = "O-16-F-016-03", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-016#scenario/F-016-03" },
+    { id = "O-16-F-016-04", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-016#scenario/F-016-04" },
+    { id = "O-16-F-016-05", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-016#scenario/F-016-05" },
+    { id = "O-16-F-016-06", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-016#scenario/F-016-06" },
+    { id = "O-16-F-016-07", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-016#scenario/F-016-07" }
+  ]
+}

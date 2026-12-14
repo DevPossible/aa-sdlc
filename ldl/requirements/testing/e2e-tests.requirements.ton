@@ -1,0 +1,148 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-076",
+    title = "/aa-qa-e2e-tests proves through the whole system what only it can prove",
+    path = "testing/e2e-tests.feature",
+    tags = ["@agent","@testing","@O-07","@O-12","@O-23"],
+    description = "Automate the scenarios the strategy assigns to the end-to-end tier by driving the system the\nway a user does, against the system and its dependencies started in containers from the\nrepository, with a visual regression suite where a user interface exists.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket with scenarios assigned to the end-to-end tier and container definitions in the repository"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-076-01",
+      title = "The environment comes from the repository, not from a shared server",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/e2e-tests.md#F-076-01",
+      steps = [
+        "When \"/aa-qa-e2e-tests\" starts the system",
+        "Then the system and its dependencies are started in containers from the committed definitions",
+        "And the revision under test is recorded on the ticket",
+        "And the environment is torn down after the run"
+      ]
+    },
+    {
+      id = "F-076-02",
+      title = "A dependency that cannot be containerised is marked",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/e2e-tests.md#F-076-02",
+      steps = [
+        "Given a dependency with no container definition and no faithful stand-in",
+        "When \"/aa-qa-e2e-tests\" writes a test that needs it",
+        "Then the test is marked as depending on a shared environment",
+        "And the reason is recorded on the ticket"
+      ]
+    },
+    {
+      id = "F-076-03",
+      title = "Development's happy-path tests are extended, not repeated",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/e2e-tests.md#F-076-03",
+      steps = [
+        "Given Development wrote a happy-path end-to-end test for a scenario",
+        "When \"/aa-qa-e2e-tests\" handles that scenario",
+        "Then it does not write the happy path again",
+        "And it adds what the strategy assigns that the happy path does not cover"
+      ]
+    },
+    {
+      id = "F-076-04",
+      title = "Tests drive the real entry points and own their data",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/e2e-tests.md#F-076-04",
+      steps = [
+        "When \"/aa-qa-e2e-tests\" writes a test",
+        "Then the test acts through the system's real entry points and not its internals",
+        "And the test creates the data it needs and removes it afterwards",
+        "And the test is tagged with the scenario it proves"
+      ]
+    },
+    {
+      id = "F-076-05",
+      title = "The tier runs from the root test script in any order",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/e2e-tests.md#F-076-05",
+      steps = [
+        "When \"/aa-qa-e2e-tests\" proves the suite",
+        "Then the end-to-end tier runs from the root test script with the tier selected",
+        "And each new test passes alone and the tier passes in shuffled order",
+        "And the output is quoted"
+      ]
+    },
+    {
+      id = "F-076-06",
+      title = "An intermittent failure is retained, never retried into acceptance",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/e2e-tests.md#F-076-06",
+      steps = [
+        "Given a new test passes on one run and fails on the next",
+        "When \"/aa-qa-e2e-tests\" sees this",
+        "Then its failure and affected claim are retained with a defect ticket and distinguishing experiment",
+        "And quarantine requires explicit authorization and leaves affected acceptance unresolved",
+        "And no retry is added around it"
+      ]
+    },
+    {
+      id = "F-076-07",
+      title = "Visual baselines are versioned and reviewed when they change",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/e2e-tests.md#F-076-07",
+      steps = [
+        "Given the system has a user interface",
+        "When \"/aa-qa-e2e-tests\" builds the visual regression suite",
+        "Then the baselines are versioned beside the tests",
+        "And a changed baseline appears in the staged diff rather than being accepted silently"
+      ]
+    },
+    {
+      id = "F-076-08",
+      title = "The suite is staged and presented, committed only with authorization",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/e2e-tests.md#F-076-08",
+      steps = [
+        "When \"/aa-qa-e2e-tests\" finishes",
+        "Then the tests, baselines, and feature file changes are staged as one change set with a Conventional Commit message naming the ticket",
+        "And no commit is made without explicit authorization covering the task",
+        "And the ticket records which scenarios now have end-to-end tests and what remains"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-07-F-076-01", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-076#scenario/F-076-01" },
+    { id = "O-12-F-076-01", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-076#scenario/F-076-01" },
+    { id = "O-23-F-076-01", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-076#scenario/F-076-01" },
+    { id = "O-07-F-076-02", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-076#scenario/F-076-02" },
+    { id = "O-12-F-076-02", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-076#scenario/F-076-02" },
+    { id = "O-23-F-076-02", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-076#scenario/F-076-02" },
+    { id = "O-07-F-076-03", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-076#scenario/F-076-03" },
+    { id = "O-12-F-076-03", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-076#scenario/F-076-03" },
+    { id = "O-23-F-076-03", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-076#scenario/F-076-03" },
+    { id = "O-07-F-076-04", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-076#scenario/F-076-04" },
+    { id = "O-12-F-076-04", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-076#scenario/F-076-04" },
+    { id = "O-23-F-076-04", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-076#scenario/F-076-04" },
+    { id = "O-07-F-076-05", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-076#scenario/F-076-05" },
+    { id = "O-12-F-076-05", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-076#scenario/F-076-05" },
+    { id = "O-23-F-076-05", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-076#scenario/F-076-05" },
+    { id = "O-07-F-076-06", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-076#scenario/F-076-06" },
+    { id = "O-12-F-076-06", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-076#scenario/F-076-06" },
+    { id = "O-23-F-076-06", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-076#scenario/F-076-06" },
+    { id = "O-07-F-076-07", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-076#scenario/F-076-07" },
+    { id = "O-12-F-076-07", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-076#scenario/F-076-07" },
+    { id = "O-23-F-076-07", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-076#scenario/F-076-07" },
+    { id = "O-07-F-076-08", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-076#scenario/F-076-08" },
+    { id = "O-12-F-076-08", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-076#scenario/F-076-08" },
+    { id = "O-23-F-076-08", from = "aa-sdlc/framework@1.0.0#policy/O-23", relation = "governs", to = "F-076#scenario/F-076-08" }
+  ]
+}

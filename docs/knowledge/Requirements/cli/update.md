@@ -1,95 +1,97 @@
-# F-009 aa update brings the install up to the package version
+<!-- Generated from ldl/requirements/cli/update.requirements.ton by scripts/Sync-Ldl.ps1 -->
 
-| Feature | F-009 |
-| --- | --- |
-| Name | aa update brings the install up to the package version |
-| Tags | @cli |
-| File | update |
+# aa update brings the install up to the package version · F-009
 
-Everything setup and init installed is updated together, so the CLI and the skills it
-installed never drift apart.
+**Source**  `ldl-requirements-draft/1` · LDL 1.0 · SHA-256 `b488c56acbb5eafb90644cc7ad0ae37c431e89053550f74d06b71a2df2b59a50`
 
-## Background
+## Feature
 
-| Step | Text |
-| --- | --- |
-| Given | "aa setup" has been run on this machine |
+<a id="ldl:F-009:feature:F-009"></a>
 
-## F-009-01 Update user scope
+### F-009
 
-| Scenario | F-009-01 |
-| --- | --- |
-| Name | Update user scope |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Output path**  cli/update.feature
 
-| Step | Text |
-| --- | --- |
-| Given | a newer aa-sdlc package is installed globally |
-| When | I run "aa update" |
-| Then | the skills and commands at user scope match the package version |
-| And | the user config records the new version |
+**Tags**  @cli
 
-## F-009-02 Update project scope from inside a repository
+**Description**  Everything setup and init installed is updated together, so the CLI and the skills it<br>installed never drift apart.
 
-| Scenario | F-009-02 |
-| --- | --- |
-| Name | Update project scope from inside a repository |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Background**
 
-| Step | Text |
-| --- | --- |
-| Given | I am in a repository initialised with "aa init" |
-| When | I run "aa update" |
-| Then | the project-scope skills and commands match the package version |
-| And | project config, documents, and feature files are left as they are |
+- Given "aa setup" has been run on this machine
 
-## F-009-03 Report what changed
+## Scenarios
 
-| Scenario | F-009-03 |
-| --- | --- |
-| Name | Report what changed |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-009:scenario:F-009-01"></a>
 
-| Step | Text |
-| --- | --- |
-| When | "aa update" completes |
-| Then | it names each root folder it installs into at each scope, such as USER .claude, with its number of files |
-| And | it counts the files added, changed, and removed in each, without listing them one by one |
+### F-009-01 · Update user scope
 
-## F-009-04 Update the plugins installed at each scope
+**Status**  Approved
 
-| Scenario | F-009-04 |
-| --- | --- |
-| Name | Update the plugins installed at each scope |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+**Ticket**  Not recorded
 
-| Step | Text |
-| --- | --- |
-| Given | a plugin is installed at a scope |
-| When | I run "aa update" |
-| Then | the plugin is reinstalled from the source the config records for it |
-| And | the plugin's files are not reported as stale core files |
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/update.md#F-009-01
 
-## F-009-05 A repository keeps its own harnesses
+- Given a newer aa-sdlc package is installed globally
+- When I run "aa update"
+- Then the skills and commands at user scope match the package version
+- And the user config records the new version
 
-| Scenario | F-009-05 |
-| --- | --- |
-| Name | A repository keeps its own harnesses |
-| Kind | Scenario |
-| Tags |  |
-| Status | Approved |
+<a id="ldl:F-009:scenario:F-009-02"></a>
 
-| Step | Text |
-| --- | --- |
-| Given | the project config names no targets |
-| And | "aa setup" installed into more harnesses on this machine than the repository has folders for |
-| When | I run "aa update" inside the repository |
-| Then | project scope is refreshed only for the harnesses the repository already has folders for |
+### F-009-02 · Update project scope from inside a repository
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/update.md#F-009-02
+
+- Given I am in a repository initialised with "aa init"
+- When I run "aa update"
+- Then the project-scope skills and commands match the package version
+- And project config, documents, and feature files are left as they are
+
+<a id="ldl:F-009:scenario:F-009-03"></a>
+
+### F-009-03 · Report what changed
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/update.md#F-009-03
+
+- When "aa update" completes
+- Then it names each root folder it installs into at each scope, such as USER .claude, with its number of files
+- And it counts the files added, changed, and removed in each, without listing them one by one
+
+<a id="ldl:F-009:scenario:F-009-04"></a>
+
+### F-009-04 · Update the plugins installed at each scope
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/update.md#F-009-04
+
+- Given a plugin is installed at a scope
+- When I run "aa update"
+- Then the plugin is reinstalled from the source the config records for it
+- And the plugin's files are not reported as stale core files
+
+<a id="ldl:F-009:scenario:F-009-05"></a>
+
+### F-009-05 · A repository keeps its own harnesses
+
+**Status**  Approved
+
+**Ticket**  Not recorded
+
+**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/cli/update.md#F-009-05
+
+- Given the project config names no targets
+- And "aa setup" installed into more harnesses on this machine than the repository has folders for
+- When I run "aa update" inside the repository
+- Then project scope is refreshed only for the harnesses the repository already has folders for

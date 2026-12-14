@@ -1,0 +1,115 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-055",
+    title = "/aa-pm-plan-iteration commits ready tickets to an iteration against computed capacity",
+    path = "project-management/plan-iteration.feature",
+    tags = ["@agent","@project-management","@O-10","@T-06","@T-13"],
+    description = "Commit a set of ready tickets to an iteration against known capacity, in priority order, and\nrecord the commitment and the risks in the ticket system. Capacity is computed from what was\nactually completed, and the commitment is a proposal until the people doing the work agree.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an ordered backlog in the ticket system with some tickets marked ready"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-055-01",
+      title = "Capacity is computed from recent completions",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/plan-iteration.md#F-055-01",
+      steps = [
+        "When \"/aa-pm-plan-iteration\" determines capacity",
+        "Then the completed size of recent iterations is read from the ticket system",
+        "And the capacity is calculated with a tool and quoted with the iterations it came from",
+        "And a capacity figure the user supplies is recorded beside the computed one as an assumption"
+      ]
+    },
+    {
+      id = "F-055-02",
+      title = "The iteration is filled in priority order and stops at capacity",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/plan-iteration.md#F-055-02",
+      steps = [
+        "When \"/aa-pm-plan-iteration\" selects tickets",
+        "Then tickets are added from the top of the ordered backlog with a running total computed with a tool",
+        "And selection stops when the next ticket would exceed capacity",
+        "And a lower ticket is not pulled over a higher one because it is smaller unless the higher one is blocked"
+      ]
+    },
+    {
+      id = "F-055-03",
+      title = "A ticket without grounded sizing is not committed",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/plan-iteration.md#F-055-03",
+      steps = [
+        "Given a ready ticket whose size does not cite implementation thinking",
+        "When \"/aa-pm-plan-iteration\" considers it",
+        "Then the ticket is not committed",
+        "And the ticket records that it needs refinement before it can be committed"
+      ]
+    },
+    {
+      id = "F-055-04",
+      title = "A dependency on an uncommitted ticket is resolved, not ignored",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/plan-iteration.md#F-055-04",
+      steps = [
+        "Given a candidate ticket depends on a ticket that is not in the iteration",
+        "When \"/aa-pm-plan-iteration\" selects tickets",
+        "Then both tickets are committed or neither is",
+        "And the iteration records which was chosen and why"
+      ]
+    },
+    {
+      id = "F-055-05",
+      title = "Risks and assumptions are recorded on the iteration",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/plan-iteration.md#F-055-05",
+      steps = [
+        "When \"/aa-pm-plan-iteration\" writes the plan",
+        "Then the iteration records the capacity figures and their source",
+        "And the iteration records carry-over with its reasons, blocked items, and any agreed overage"
+      ]
+    },
+    {
+      id = "F-055-06",
+      title = "The commitment is proposed, not imposed",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/plan-iteration.md#F-055-06",
+      steps = [
+        "When \"/aa-pm-plan-iteration\" has a candidate plan",
+        "Then the committed list, the total against capacity, and the risks are presented",
+        "And no tickets are moved into the iteration until the people doing the work agree"
+      ]
+    },
+    {
+      id = "F-055-07",
+      title = "Without a ticket system the plan is produced locally",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/project-management/plan-iteration.md#F-055-07",
+      steps = [
+        "Given no ticket system is in scope",
+        "When \"/aa-pm-plan-iteration\" runs",
+        "Then the plan is written locally and the report says so",
+        "And the local plan is staged and presented, not committed"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-10-F-055-01", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-055#scenario/F-055-01" },
+    { id = "O-10-F-055-02", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-055#scenario/F-055-02" },
+    { id = "O-10-F-055-03", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-055#scenario/F-055-03" },
+    { id = "O-10-F-055-04", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-055#scenario/F-055-04" },
+    { id = "O-10-F-055-05", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-055#scenario/F-055-05" },
+    { id = "O-10-F-055-06", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-055#scenario/F-055-06" },
+    { id = "O-10-F-055-07", from = "aa-sdlc/framework@1.0.0#policy/O-10", relation = "governs", to = "F-055#scenario/F-055-07" }
+  ]
+}

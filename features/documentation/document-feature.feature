@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/documentation/document-feature. Do not edit: change the page, then pull it.
-# Checksum: sha256:cb9c66e999acfa22cdcefcecb468627a982fc3feef20b38c86cc3c9ba4e2f40b
 @agent @documentation @O-16 @F-016
 Feature: /aa-doc-document-feature documents a ticket from its scenarios
   Write or update the user-facing and developer-facing documentation for a ticket, written

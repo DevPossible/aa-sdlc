@@ -1,0 +1,127 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-048",
+    title = "/aa-ops-observability makes the running system visible",
+    path = "operations/observability.feature",
+    tags = ["@agent","@operations","@O-16"],
+    description = "Every scenario maps to a signal production can show, the dashboards show the outcome metrics\nand the health of each component, every alert is code in the repository with a runbook, an\nowner, and a reasoned threshold, and a scenario the code cannot show becomes a ticket for the\nsignal.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an anchor epic with outcome metrics and scenarios linked to the ticket"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-048-01",
+      title = "Every scenario maps to a signal",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/observability.md#F-048-01",
+      steps = [
+        "When \"/aa-ops-observability\" runs",
+        "Then the ticket lists, for each scenario, the metric, log event, or trace that shows it being met and the component that emits it",
+        "And signals users feel, latency and error rate at the edge, come before machine measures"
+      ]
+    },
+    {
+      id = "F-048-02",
+      title = "A missing signal is a ticket on the code",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/observability.md#F-048-02",
+      steps = [
+        "Given a scenario that production cannot currently show",
+        "When \"/aa-ops-observability\" reaches it",
+        "Then a ticket for the code change that emits the signal is raised and linked from the anchor ticket",
+        "And no alert is defined on a signal that does not exist yet"
+      ]
+    },
+    {
+      id = "F-048-03",
+      title = "Dashboards show the outcome and the health of each component",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/observability.md#F-048-03",
+      steps = [
+        "When \"/aa-ops-observability\" builds the dashboards",
+        "Then the dashboards in the observability tool show the outcome metrics from define-outcome",
+        "And they show the health of each component in the architecture",
+        "And each dashboard is linked from the knowledge base page and the page from the dashboard"
+      ]
+    },
+    {
+      id = "F-048-04",
+      title = "The runbook comes before the alert",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/observability.md#F-048-04",
+      steps = [
+        "When \"/aa-ops-observability\" defines an alert",
+        "Then a runbook for it exists in the documents folder before the alert is enabled",
+        "And the alert names its owner and the reason for its threshold"
+      ]
+    },
+    {
+      id = "F-048-05",
+      title = "Alerts are code in the repository",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/observability.md#F-048-05",
+      steps = [
+        "Given the observability tool accepts alert definitions as code",
+        "When \"/aa-ops-observability\" defines the alerts",
+        "Then the definitions are in the repository and staged with the runbooks as one change set with a Conventional Commit message",
+        "And no commit is made unless the user asked for it"
+      ]
+    },
+    {
+      id = "F-048-06",
+      title = "Alerts the tool cannot hold as code are documented",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/observability.md#F-048-06",
+      steps = [
+        "Given the observability tool does not accept alert definitions as code",
+        "When \"/aa-ops-observability\" defines the alerts",
+        "Then each alert is documented in the documents folder with its runbook, owner, and threshold"
+      ]
+    },
+    {
+      id = "F-048-07",
+      title = "An alert nobody would act on is not added",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/observability.md#F-048-07",
+      steps = [
+        "Given a proposed alert has no action anyone would take when it fires",
+        "When \"/aa-ops-observability\" reviews the alerts",
+        "Then the alert is removed or not added",
+        "And the reason is recorded on the ticket"
+      ]
+    },
+    {
+      id = "F-048-08",
+      title = "The signals are proven to arrive",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/operations/observability.md#F-048-08",
+      steps = [
+        "When \"/aa-ops-observability\" finishes",
+        "Then the system was exercised or a known event replayed",
+        "And what the dashboard showed and which alerts fired is quoted in the report"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-16-F-048-01", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-048#scenario/F-048-01" },
+    { id = "O-16-F-048-02", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-048#scenario/F-048-02" },
+    { id = "O-16-F-048-03", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-048#scenario/F-048-03" },
+    { id = "O-16-F-048-04", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-048#scenario/F-048-04" },
+    { id = "O-16-F-048-05", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-048#scenario/F-048-05" },
+    { id = "O-16-F-048-06", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-048#scenario/F-048-06" },
+    { id = "O-16-F-048-07", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-048#scenario/F-048-07" },
+    { id = "O-16-F-048-08", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-048#scenario/F-048-08" }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-077",
+    title = "/aa-qa-explore finds what the scenarios did not think of",
+    path = "testing/explore.feature",
+    tags = ["@agent","@testing","@T-07"],
+    description = "A time-boxed session using the running system with a charter and a testing lens, recording\nwhat was tried and what surprised, and turning every surprise into a defect ticket, a\nquestion on the ticket, or a pending scenario in the feature file.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a ticket naming an area of the running system and its scenarios"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-077-01",
+      title = "No charter, no session",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/explore.md#F-077-01",
+      steps = [
+        "Given the ticket names an area but no lens and no time box",
+        "When \"/aa-qa-explore\" starts",
+        "Then it asks for the lens and the time box before touching the system",
+        "And the charter is written on the ticket before the session begins"
+      ]
+    },
+    {
+      id = "F-077-02",
+      title = "The environment under test is recorded",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/explore.md#F-077-02",
+      steps = [
+        "When \"/aa-qa-explore\" starts the system",
+        "Then it prefers the repository's container definitions",
+        "And the revision and configuration under test are at the top of the session notes"
+      ]
+    },
+    {
+      id = "F-077-03",
+      title = "Interruptions are tried and noted against the scenarios",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/explore.md#F-077-03",
+      steps = [
+        "When \"/aa-qa-explore\" works the charter",
+        "Then it cancels midway, drops the connection, submits twice, goes back, and changes role",
+        "And each attempt is noted with what happened and whether any scenario says what should have"
+      ]
+    },
+    {
+      id = "F-077-04",
+      title = "The time box is honoured",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/explore.md#F-077-04",
+      steps = [
+        "Given the time box has elapsed with the charter half covered",
+        "When \"/aa-qa-explore\" reaches it",
+        "Then it stops and records what the charter did and did not cover",
+        "And it continues only with a second stated time box"
+      ]
+    },
+    {
+      id = "F-077-05",
+      title = "A contradiction is a defect ticket",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/explore.md#F-077-05",
+      steps = [
+        "Given the system does something a scenario says it must not",
+        "When \"/aa-qa-explore\" records the surprise",
+        "Then a defect ticket in the configured project carries the steps to reproduce it",
+        "And the defect ticket and the anchor ticket link to each other"
+      ]
+    },
+    {
+      id = "F-077-06",
+      title = "Behaviour no scenario states is a pending scenario",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/explore.md#F-077-06",
+      steps = [
+        "Given the system does something no scenario mentions",
+        "When \"/aa-qa-explore\" records the surprise",
+        "Then a question is on the ticket",
+        "And a pending scenario tagged with the ticket is in the feature file",
+        "And the feature file change is staged and presented, not committed"
+      ]
+    },
+    {
+      id = "F-077-07",
+      title = "Session notes are on the ticket",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/explore.md#F-077-07",
+      steps = [
+        "When \"/aa-qa-explore\" finishes",
+        "Then the ticket holds the charter, the environment, what was tried, what surprised, and what was concluded",
+        "And every surprise links to a ticket, a question, or a pending scenario",
+        "And nothing remains only as a note"
+      ]
+    },
+    {
+      id = "F-077-08",
+      title = "The session is run by a separate mind where one is available",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/testing/explore.md#F-077-08",
+      steps = [
+        "Given the harness has explicit authorization to run the aa-qa subagent",
+        "When \"/aa-qa-explore\" runs",
+        "Then it hands the session, from starting the system to sorting the surprises, to the aa-qa subagent with the charter",
+        "And where no separate reviewer is authorized or available it runs the session itself"
+      ]
+    }
+  ]
+}

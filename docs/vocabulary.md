@@ -84,10 +84,9 @@ A named deliverable a step produces, with acceptance criteria defined in the wor
 artifact, same place, same name, every time.
 
 **Feature file**
-A Gherkin file in the project's features folder. The source of truth for requirements (T-12,
-O-01). Each scenario is tagged with its anchor ticket; each feature names its knowledge base
-page; the tooling keeps all three aligned. The framework's own requirements are feature files
-under `features/` in this repository.
+A generated Gherkin file in the project's features folder. Public feature and scenario
+IDs connect tests to approved requirements. The SDK generates these files from
+[LDL](../ldl/README.md). The installed page workflow pulls them from knowledge pages.
 
 **Anchor ticket**
 The ticket a step reads from and writes to. The ticket system is the state store; the SDK owns

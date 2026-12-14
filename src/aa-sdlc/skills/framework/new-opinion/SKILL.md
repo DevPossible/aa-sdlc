@@ -36,28 +36,17 @@ Ask for anything missing before writing:
    user until it does not. If it is really guidance or a tenet, say so and stop.
 2. **Take the next id.** Read `docs/opinions.md`, find the highest `O-nn`, use the next
    number. Never reuse or renumber.
-3. **Write the entry** in `docs/opinions.md`, at the end of the group it belongs to (the three
-   systems, the shape of a repository, requirements, tickets, commits and history, the delivery
-   path, practice). If none fits, propose a new group to the user and give it a lead sentence.
-   The entry has this exact shape:
-
-   ```
-   **O-nn <Short statement>.**
-   *The stance:* ...
-   *Why:* ...
-   *Rejected:* ...
-   *Would change our mind:* ...
-   *Requirements:* R-.. *Guidance:* G-..
-   ```
-
-   Then extend the group's lead sentence so it covers the new opinion in a few words.
+3. **Write the entry** as a policy in `ldl/framework.governance.ton`. Include the stance,
+   rationale, rejected alternatives and what would prompt review. Add the ID to the
+   opinions set. In `ldl/opinions.template.md` add a heading, `{{O-nn}}` and the references
+   in the relevant group. Update its lead sentence.
 4. **List it up front.** Add the new id and its few words to the group's line in the
    `README.md` opinions list and to the group's sentence in `docs/design.md` section 2.
 5. **Create implied requirements.** For each capability the stance assumes, add a row to the
    right table in `docs/requirements.md` with the next `R-nn`, then add a met scenario and an
-   unmet scenario to the matching page under `docs/knowledge/Requirements/requirements/`,
+   unmet scenario to the matching record under `ldl/requirements/requirements/`,
    tagged `@R-nn`, the level, and `@O-nn`. If `aa init` should lay it down, add a scenario to
-   `docs/knowledge/Requirements/cli/init.md`. Leave each new id cell empty.
+   `ldl/requirements/cli/init.requirements.ton`.
 6. **Create implied guidance.** For each practice the stance demands, add a row to
    `docs/guidance.md` with the next `G-nn`, then cite it from every step it applies to by
    editing that step's `guidance:` list in `src/aa-sdlc/workflow/steps/<step>.yaml`. Add the
@@ -65,11 +54,10 @@ Ask for anything missing before writing:
    so every affected skill carries the new text verbatim; the unit tier fails until it does.
 7. **Update the config format** in `docs/formats.md` if the stance needs a new
    `aa.config.yaml` key, with a comment citing `O-nn`.
-8. **Write the feature page** for the opinion in action:
-   `docs/knowledge/Requirements/framework/<slug>.md`, tagged `@O-nn`, at least three scenarios,
-   each with a Then step, in the format of `docs/formats.md` section 4. Leave the new id cells
-   empty and run `./scripts/Add-FeatureId.ps1`, which assigns the `F` ids and pulls `features/`
-   from the pages; never edit a feature file by hand (G-18).
+8. **Draft the feature** in `ldl/requirements/framework/<slug>.requirements.ton`.
+   Follow `ldl/README.md`, tag it `@framework @agent @O-nn` and give at least three
+   scenarios with observable results. Link the policy to the scenarios and run
+   `./scripts/Sync-Ldl.ps1`.
 9. **Log the decision.** Add the next row to the decision log in `docs/design.md`, citing
    `O-nn` and the ids it created.
 10. **Verify.** Run `./test.ps1 -Tier unit`; fix every problem it reports. Run

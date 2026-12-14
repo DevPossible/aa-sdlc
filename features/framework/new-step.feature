@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/new-step. Do not edit: change the page, then pull it.
-# Checksum: sha256:273440e485839bb97d16c1a3ced6842c50f4267f87aeaace6946c24bcbd333bd
 @framework @agent @fw @F-032
 Feature: /aa-internal-new-step adds a step with all of its plumbing
   A step is a definition, a command, a skill, scenarios, guidance, and requirements, listed by

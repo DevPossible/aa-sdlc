@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/requirements/project. Do not edit: change the page, then pull it.
-# Checksum: sha256:29ab3e4cdd6507f6c2598059d3550f0ed5b69c9f197381faf1a2c91e467f79ce
 @requirements @health @project @F-065
 Feature: Project requirements
   What the repository must contain. aa init lays most of these down; /aa-fw-health reports them.

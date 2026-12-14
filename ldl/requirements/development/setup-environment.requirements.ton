@@ -1,0 +1,211 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-015",
+    title = "/aa-dev-setup-environment makes a fresh clone buildable and testable",
+    path = "development/setup-environment.feature",
+    tags = ["@agent","@development","@O-05","@O-06","@O-07","@O-11","@O-12","@O-16","@O-21","@O-25"],
+    description = "Fill in the root scripts, configure the tools the stack needs, split the configuration, define\nthe end-to-end environment, and record anything a new developer must do by hand. Proven on a\nclean clone.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a technology stack document and the stub root scripts"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-015-01",
+      title = "The root scripts are filled in and proven on a clean clone",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/setup-environment.md#F-015-01",
+      steps = [
+        "When \"/aa-dev-setup-environment\" runs",
+        "Then initialize, build, test, and pack each run to completion on a fresh clone",
+        "And build accepts a lint switch and test accepts a tier",
+        "And the output of the clean-clone run is quoted"
+      ]
+    },
+    {
+      id = "F-015-02",
+      title = "Existing equivalents are mapped, not duplicated",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/setup-environment.md#F-015-02",
+      steps = [
+        "Given the repository already keeps its documents in a folder with another name",
+        "When \"/aa-dev-setup-environment\" runs",
+        "Then the project config maps that folder as the documents folder",
+        "And no second documents folder is created"
+      ]
+    },
+    {
+      id = "F-015-03",
+      title = "Tools are configured, never chosen for the project",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/setup-environment.md#F-015-03",
+      steps = [
+        "Given a language in the stack has no formatter configured",
+        "When \"/aa-dev-setup-environment\" reaches it",
+        "Then it lists what is available in the project's scope or as a plugin",
+        "And the user chooses",
+        "And a language with no known static analyser is recorded in the development environment configuration"
+      ]
+    },
+    {
+      id = "F-015-04",
+      title = "The conventions start from a published baseline",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/setup-environment.md#F-015-04",
+      steps = [
+        "Given a language in the stack has no static analyser rule set",
+        "When \"/aa-dev-setup-environment\" reaches it",
+        "Then it offers a published best-practice rule set matching the language, the framework version, and the kind of application",
+        "And it offers a short list of other widely used rule sets with what distinguishes each",
+        "And it offers to build a rule set from scratch by asking the user's preferences",
+        "And the user chooses"
+      ]
+    },
+    {
+      id = "F-015-05",
+      title = "The chosen rule set is tailored and recorded",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/setup-environment.md#F-015-05",
+      steps = [
+        "Given the user has chosen a baseline rule set",
+        "When \"/aa-dev-setup-environment\" configures it",
+        "Then the rule set is committed to the repository and the analyser runs from the root build's lint switch",
+        "And each rule the user changes from the baseline is changed in the rule set file, not suppressed in code",
+        "And a decision record names the baseline, its version, and every departure with the reason"
+      ]
+    },
+    {
+      id = "F-015-06",
+      title = "An existing codebase adopts a rule set without a big-bang change",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/setup-environment.md#F-015-06",
+      steps = [
+        "Given the chosen rule set reports findings in code the change did not touch",
+        "When \"/aa-dev-setup-environment\" configures it",
+        "Then the existing findings are recorded as a baseline the analyser accepts, or raised as tickets",
+        "And new and changed code is held to the full rule set"
+      ]
+    },
+    {
+      id = "F-015-07",
+      title = "Configuration is split by what varies",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/setup-environment.md#F-015-07",
+      steps = [
+        "When \"/aa-dev-setup-environment\" writes the configuration",
+        "Then one environment template per environment holds the settings that differ, with placeholders for secrets",
+        "And the application configuration holds the functional settings once",
+        "And the development environment configuration says where each secret comes from"
+      ]
+    },
+    {
+      id = "F-015-08",
+      title = "The end-to-end environment is code",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/setup-environment.md#F-015-08",
+      steps = [
+        "Given the stack can run in containers",
+        "When \"/aa-dev-setup-environment\" runs",
+        "Then container definitions for the system and its dependencies are committed",
+        "And test with the e2e tier starts them"
+      ]
+    },
+    {
+      id = "F-015-09",
+      title = "A manual step is a bug until proven otherwise",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/setup-environment.md#F-015-09",
+      steps = [
+        "Given a setup step could not be automated",
+        "When \"/aa-dev-setup-environment\" documents it",
+        "Then the development environment configuration records the step and the reason it is manual"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-05-F-015-01", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-015#scenario/F-015-01" },
+    { id = "O-06-F-015-01", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-015#scenario/F-015-01" },
+    { id = "O-07-F-015-01", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-015#scenario/F-015-01" },
+    { id = "O-11-F-015-01", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-015#scenario/F-015-01" },
+    { id = "O-12-F-015-01", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-015#scenario/F-015-01" },
+    { id = "O-16-F-015-01", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-015#scenario/F-015-01" },
+    { id = "O-21-F-015-01", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-015#scenario/F-015-01" },
+    { id = "O-25-F-015-01", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-015#scenario/F-015-01" },
+    { id = "O-05-F-015-02", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-015#scenario/F-015-02" },
+    { id = "O-06-F-015-02", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-015#scenario/F-015-02" },
+    { id = "O-07-F-015-02", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-015#scenario/F-015-02" },
+    { id = "O-11-F-015-02", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-015#scenario/F-015-02" },
+    { id = "O-12-F-015-02", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-015#scenario/F-015-02" },
+    { id = "O-16-F-015-02", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-015#scenario/F-015-02" },
+    { id = "O-21-F-015-02", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-015#scenario/F-015-02" },
+    { id = "O-25-F-015-02", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-015#scenario/F-015-02" },
+    { id = "O-05-F-015-03", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-015#scenario/F-015-03" },
+    { id = "O-06-F-015-03", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-015#scenario/F-015-03" },
+    { id = "O-07-F-015-03", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-015#scenario/F-015-03" },
+    { id = "O-11-F-015-03", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-015#scenario/F-015-03" },
+    { id = "O-12-F-015-03", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-015#scenario/F-015-03" },
+    { id = "O-16-F-015-03", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-015#scenario/F-015-03" },
+    { id = "O-21-F-015-03", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-015#scenario/F-015-03" },
+    { id = "O-25-F-015-03", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-015#scenario/F-015-03" },
+    { id = "O-05-F-015-04", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-015#scenario/F-015-04" },
+    { id = "O-06-F-015-04", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-015#scenario/F-015-04" },
+    { id = "O-07-F-015-04", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-015#scenario/F-015-04" },
+    { id = "O-11-F-015-04", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-015#scenario/F-015-04" },
+    { id = "O-12-F-015-04", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-015#scenario/F-015-04" },
+    { id = "O-16-F-015-04", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-015#scenario/F-015-04" },
+    { id = "O-21-F-015-04", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-015#scenario/F-015-04" },
+    { id = "O-25-F-015-04", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-015#scenario/F-015-04" },
+    { id = "O-05-F-015-05", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-015#scenario/F-015-05" },
+    { id = "O-06-F-015-05", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-015#scenario/F-015-05" },
+    { id = "O-07-F-015-05", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-015#scenario/F-015-05" },
+    { id = "O-11-F-015-05", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-015#scenario/F-015-05" },
+    { id = "O-12-F-015-05", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-015#scenario/F-015-05" },
+    { id = "O-16-F-015-05", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-015#scenario/F-015-05" },
+    { id = "O-21-F-015-05", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-015#scenario/F-015-05" },
+    { id = "O-25-F-015-05", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-015#scenario/F-015-05" },
+    { id = "O-05-F-015-06", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-015#scenario/F-015-06" },
+    { id = "O-06-F-015-06", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-015#scenario/F-015-06" },
+    { id = "O-07-F-015-06", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-015#scenario/F-015-06" },
+    { id = "O-11-F-015-06", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-015#scenario/F-015-06" },
+    { id = "O-12-F-015-06", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-015#scenario/F-015-06" },
+    { id = "O-16-F-015-06", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-015#scenario/F-015-06" },
+    { id = "O-21-F-015-06", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-015#scenario/F-015-06" },
+    { id = "O-25-F-015-06", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-015#scenario/F-015-06" },
+    { id = "O-05-F-015-07", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-015#scenario/F-015-07" },
+    { id = "O-06-F-015-07", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-015#scenario/F-015-07" },
+    { id = "O-07-F-015-07", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-015#scenario/F-015-07" },
+    { id = "O-11-F-015-07", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-015#scenario/F-015-07" },
+    { id = "O-12-F-015-07", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-015#scenario/F-015-07" },
+    { id = "O-16-F-015-07", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-015#scenario/F-015-07" },
+    { id = "O-21-F-015-07", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-015#scenario/F-015-07" },
+    { id = "O-25-F-015-07", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-015#scenario/F-015-07" },
+    { id = "O-05-F-015-08", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-015#scenario/F-015-08" },
+    { id = "O-06-F-015-08", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-015#scenario/F-015-08" },
+    { id = "O-07-F-015-08", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-015#scenario/F-015-08" },
+    { id = "O-11-F-015-08", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-015#scenario/F-015-08" },
+    { id = "O-12-F-015-08", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-015#scenario/F-015-08" },
+    { id = "O-16-F-015-08", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-015#scenario/F-015-08" },
+    { id = "O-21-F-015-08", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-015#scenario/F-015-08" },
+    { id = "O-25-F-015-08", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-015#scenario/F-015-08" },
+    { id = "O-05-F-015-09", from = "aa-sdlc/framework@1.0.0#policy/O-05", relation = "governs", to = "F-015#scenario/F-015-09" },
+    { id = "O-06-F-015-09", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-015#scenario/F-015-09" },
+    { id = "O-07-F-015-09", from = "aa-sdlc/framework@1.0.0#policy/O-07", relation = "governs", to = "F-015#scenario/F-015-09" },
+    { id = "O-11-F-015-09", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-015#scenario/F-015-09" },
+    { id = "O-12-F-015-09", from = "aa-sdlc/framework@1.0.0#policy/O-12", relation = "governs", to = "F-015#scenario/F-015-09" },
+    { id = "O-16-F-015-09", from = "aa-sdlc/framework@1.0.0#policy/O-16", relation = "governs", to = "F-015#scenario/F-015-09" },
+    { id = "O-21-F-015-09", from = "aa-sdlc/framework@1.0.0#policy/O-21", relation = "governs", to = "F-015#scenario/F-015-09" },
+    { id = "O-25-F-015-09", from = "aa-sdlc/framework@1.0.0#policy/O-25", relation = "governs", to = "F-015#scenario/F-015-09" }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-071",
+    title = "/aa-sup-respond-incident contains an incident and keeps the record as it happens",
+    path = "support/respond-incident.feature",
+    tags = ["@agent","@support","@O-19","@T-06","@T-07"],
+    description = "Coordinate an active incident: keep a timeline on the incident ticket, contain the impact\nbefore diagnosing it, communicate at a stated cadence, and close the incident only when\nrestoration is verified with evidence and a post-incident review is scheduled.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an incident ticket with a severity and a current impact"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-071-01",
+      title = "The timeline is written as it happens",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/respond-incident.md#F-071-01",
+      steps = [
+        "When \"/aa-sup-respond-incident\" takes an action or makes an observation",
+        "Then it is recorded on the incident ticket with a timestamp at the time it happens",
+        "And nothing is added to the timeline from memory afterwards"
+      ]
+    },
+    {
+      id = "F-071-02",
+      title = "Containment comes before diagnosis",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/respond-incident.md#F-071-02",
+      steps = [
+        "Given a rollback option exists for the last release",
+        "When \"/aa-sup-respond-incident\" begins",
+        "Then containment such as rollback, turning the feature off, or scaling is chosen before the cause is sought"
+      ]
+    },
+    {
+      id = "F-071-03",
+      title = "Irreversible actions wait for the user",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/respond-incident.md#F-071-03",
+      steps = [
+        "Given the user has not granted rollback in advance",
+        "When \"/aa-sup-respond-incident\" decides to roll back",
+        "Then it stops and asks before doing so",
+        "And the ask and the answer are recorded on the timeline"
+      ]
+    },
+    {
+      id = "F-071-04",
+      title = "Status goes out at a stated cadence",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/respond-incident.md#F-071-04",
+      steps = [
+        "When \"/aa-sup-respond-incident\" confirms the incident",
+        "Then a status is sent saying what is known, what is not, what is being done, and who is affected",
+        "And it says when the next status will come",
+        "And each communication is recorded on the ticket with its audience"
+      ]
+    },
+    {
+      id = "F-071-05",
+      title = "Every change made during the incident names the incident",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/respond-incident.md#F-071-05",
+      steps = [
+        "Given a fix is made while the incident is open",
+        "When the change is prepared",
+        "Then the branch, the commit message footer, and the merge request name the incident ticket"
+      ]
+    },
+    {
+      id = "F-071-06",
+      title = "Restoration is verified with evidence",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/respond-incident.md#F-071-06",
+      steps = [
+        "When \"/aa-sup-respond-incident\" declares service restored",
+        "Then the dashboards, the cleared alerts, and where possible the broken scenario passing are quoted on the ticket",
+        "And the time to restore is computed from the timeline with a tool"
+      ]
+    },
+    {
+      id = "F-071-07",
+      title = "Closing the incident schedules the review",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/support/respond-incident.md#F-071-07",
+      steps = [
+        "When \"/aa-sup-respond-incident\" closes the incident",
+        "Then the ticket records the mitigation with links to any rollback or change",
+        "And a post-incident review is scheduled and linked from the incident",
+        "And any change staged during the incident is presented, not committed"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-19-F-071-01", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-071#scenario/F-071-01" },
+    { id = "O-19-F-071-02", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-071#scenario/F-071-02" },
+    { id = "O-19-F-071-03", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-071#scenario/F-071-03" },
+    { id = "O-19-F-071-04", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-071#scenario/F-071-04" },
+    { id = "O-19-F-071-05", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-071#scenario/F-071-05" },
+    { id = "O-19-F-071-06", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-071#scenario/F-071-06" },
+    { id = "O-19-F-071-07", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-071#scenario/F-071-07" }
+  ]
+}

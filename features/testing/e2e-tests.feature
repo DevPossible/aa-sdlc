@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/testing/e2e-tests. Do not edit: change the page, then pull it.
-# Checksum: sha256:cd8d20d37cb3ba44f061c000e216a24b46e40d94266d46f7d7a845e6aa684717
 @agent @testing @O-07 @O-12 @O-23 @F-076
 Feature: /aa-qa-e2e-tests proves through the whole system what only it can prove
   Automate the scenarios the strategy assigns to the end-to-end tier by driving the system the

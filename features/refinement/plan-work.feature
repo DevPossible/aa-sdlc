@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/refinement/plan-work. Do not edit: change the page, then pull it.
-# Checksum: sha256:8616e284a73bd0c48285642750c13df2c54538c5ea1df4039ea1a1386155ec80
 @agent @refinement @F-058
 Feature: /aa-rf-plan-work turns an epic and its feature pages into stories
   Break an epic into stories and tasks in the ticket system, split by scenario rather than by

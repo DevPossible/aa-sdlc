@@ -1,0 +1,130 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-013",
+    title = "/aa-dev-optimize improves performance against a measured baseline",
+    path = "development/optimize.feature",
+    tags = ["@agent","@development","@O-19"],
+    description = "Reproduce the baseline, profile, change the one thing the profile says, measure again with\nthe same method, and keep the change only if the number improved and the full suite still\npasses, with every round recorded on the ticket.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And a performance ticket with a target metric and a baseline from performance-test"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-013-01",
+      title = "No baseline, no optimisation",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/optimize.md#F-013-01",
+      steps = [
+        "Given the ticket names a target but records no measured baseline or method",
+        "When \"/aa-dev-optimize\" starts",
+        "Then it asks for a baseline measured with a tool and the method that produced it",
+        "And no code is changed until one exists"
+      ]
+    },
+    {
+      id = "F-013-02",
+      title = "The baseline is reproduced before any change",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/optimize.md#F-013-02",
+      steps = [
+        "When \"/aa-dev-optimize\" starts",
+        "Then it runs the recorded method at the head with the same data volume and load profile",
+        "And the number and the environment are recorded on the ticket",
+        "And a baseline that does not reproduce is recorded as the first finding"
+      ]
+    },
+    {
+      id = "F-013-03",
+      title = "The profile decides what changes",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/optimize.md#F-013-03",
+      steps = [
+        "When \"/aa-dev-optimize\" chooses a change",
+        "Then the profile's top findings are on the ticket",
+        "And the change targets what the profile named"
+      ]
+    },
+    {
+      id = "F-013-04",
+      title = "One change per measurement",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/optimize.md#F-013-04",
+      steps = [
+        "When \"/aa-dev-optimize\" makes a change",
+        "Then exactly one thing changed since the previous measurement",
+        "And the before, after, and computed difference are recorded on the ticket"
+      ]
+    },
+    {
+      id = "F-013-05",
+      title = "A change that did not help is reverted and recorded",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/optimize.md#F-013-05",
+      steps = [
+        "Given a change whose measurement did not improve",
+        "When \"/aa-dev-optimize\" measures it",
+        "Then the change is reverted",
+        "And the attempt and its number are on the ticket"
+      ]
+    },
+    {
+      id = "F-013-06",
+      title = "A faster wrong answer is a defect",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/optimize.md#F-013-06",
+      steps = [
+        "Given a change that improved the metric and broke a test",
+        "When \"/aa-dev-optimize\" runs the full suite",
+        "Then the change is not kept",
+        "And no test is adjusted, skipped, or retried to keep it"
+      ]
+    },
+    {
+      id = "F-013-07",
+      title = "The change stays inside the ticket",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/optimize.md#F-013-07",
+      steps = [
+        "Given the agent notices unrelated code it could tidy while profiling",
+        "When \"/aa-dev-optimize\" continues",
+        "Then the unrelated change is not made on this branch",
+        "And a ticket is raised for it or it is left alone"
+      ]
+    },
+    {
+      id = "F-013-08",
+      title = "The change is staged and presented, committed only with authorization",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/development/optimize.md#F-013-08",
+      steps = [
+        "When \"/aa-dev-optimize\" finishes",
+        "Then the change is on a branch that references the ticket with the full suite passing and its output quoted",
+        "And it is staged with a perf-typed Conventional Commit message naming the ticket",
+        "And no commit is made without explicit authorization covering the task",
+        "And the ticket holds the baseline, each change, the after measurement, and the method"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-19-F-013-01", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-013#scenario/F-013-01" },
+    { id = "O-19-F-013-02", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-013#scenario/F-013-02" },
+    { id = "O-19-F-013-03", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-013#scenario/F-013-03" },
+    { id = "O-19-F-013-04", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-013#scenario/F-013-04" },
+    { id = "O-19-F-013-05", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-013#scenario/F-013-05" },
+    { id = "O-19-F-013-06", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-013#scenario/F-013-06" },
+    { id = "O-19-F-013-07", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-013#scenario/F-013-07" },
+    { id = "O-19-F-013-08", from = "aa-sdlc/framework@1.0.0#policy/O-19", relation = "governs", to = "F-013#scenario/F-013-08" }
+  ]
+}

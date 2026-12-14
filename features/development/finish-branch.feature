@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/development/finish-branch. Do not edit: change the page, then pull it.
-# Checksum: sha256:f363e5bfbc92347fb1c0967105d08b4b75aa1a288fddb92605159ab093139ce0
 @agent @development @O-14 @O-17 @O-21 @O-29 @F-010
 Feature: /aa-dev-finish-branch takes a branch from green to merged
   Format changed files, bring the branch up to date, run the configured verification gate, open or update the

@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/proportionate-delivery. Do not edit: change the page, then pull it.
-# Checksum: sha256:11b10fc8fa18e774d66a0e111194fb9e4bc64eebce688b4f6b104955aff450ff
 @framework @agent @O-08 @O-13 @O-17 @O-23 @O-26 @T-07 @F-092
 Feature: Proportionate delivery and early integration
   One approved boundary supports autonomous implementation, early real integration and

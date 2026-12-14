@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/framework/deterministic-tests. Do not edit: change the page, then pull it.
-# Checksum: sha256:e438a0fd6a09d5e07ee804bb6b90a48b180bb248eafb7d59130630e53f7b0de3
 @framework @agent @O-23 @O-07 @T-07 @F-025
 Feature: Tests are deterministic and independent
   Every test, at every tier, gives the same result every time, alone or with any other tests

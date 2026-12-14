@@ -1,0 +1,114 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-073",
+    title = "/aa-ta-architect decides the shape of the system with the reasons",
+    path = "technical-analysis/architect.feature",
+    tags = ["@agent","@technical-analysis","@O-04","@O-18","@O-20"],
+    description = "Decide the components, boundaries, integrations, data, and technology stack for an epic,\neach traced to the scenario that requires it or the decision record that justifies it, and\nrecord every significant choice as a numbered, dated, immutable decision record.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And an epic with feature files and a technical constraints document"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-073-01",
+      title = "Every scenario traces to the components that satisfy it",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/architect.md#F-073-01",
+      steps = [
+        "When \"/aa-ta-architect\" writes the system architecture",
+        "Then the architecture lists every scenario and the components that satisfy it",
+        "And it shows every integration boundary and the responsibility of each component"
+      ]
+    },
+    {
+      id = "F-073-02",
+      title = "Nothing enters the architecture without a scenario or a decision record",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/architect.md#F-073-02",
+      steps = [
+        "Given the feature files describe one consumer of a notification",
+        "When \"/aa-ta-architect\" designs the notification boundary",
+        "Then no extension point for further consumers is added",
+        "And every component, boundary, and extension point names the scenario or decision record behind it"
+      ]
+    },
+    {
+      id = "F-073-03",
+      title = "Each technology choice has a decision record",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/architect.md#F-073-03",
+      steps = [
+        "When \"/aa-ta-architect\" writes the technology stack document",
+        "Then every technology choice cites a decision record",
+        "And each record is numbered next in the repository sequence, dated, and lists the options rejected",
+        "And the constraints imposed on Development and Operations are stated explicitly"
+      ]
+    },
+    {
+      id = "F-073-04",
+      title = "A changed choice supersedes rather than edits",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/architect.md#F-073-04",
+      steps = [
+        "Given an accepted decision record chose a storage approach",
+        "When \"/aa-ta-architect\" reaches a different conclusion",
+        "Then a new decision record is written that supersedes the old one and links back to it",
+        "And the old record is not edited"
+      ]
+    },
+    {
+      id = "F-073-05",
+      title = "An unknown is time-boxed, not designed around",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/architect.md#F-073-05",
+      steps = [
+        "Given a scenario depends on behaviour nobody can confirm",
+        "When \"/aa-ta-architect\" meets it",
+        "Then a time box is stated before investigating",
+        "And an unknown that survives the box becomes a spike ticket and a labelled assumption on the epic"
+      ]
+    },
+    {
+      id = "F-073-06",
+      title = "The architecture is staged and presented, committed only with authorization",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/technical-analysis/architect.md#F-073-06",
+      steps = [
+        "When \"/aa-ta-architect\" finishes",
+        "Then the architecture and its decision records are linked from the epic and the knowledge base page",
+        "And the changed files are staged with a Conventional Commit message naming the epic",
+        "And no commit is made without explicit authorization covering the task"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-04-F-073-01", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-073#scenario/F-073-01" },
+    { id = "O-18-F-073-01", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-073#scenario/F-073-01" },
+    { id = "O-20-F-073-01", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-073#scenario/F-073-01" },
+    { id = "O-04-F-073-02", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-073#scenario/F-073-02" },
+    { id = "O-18-F-073-02", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-073#scenario/F-073-02" },
+    { id = "O-20-F-073-02", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-073#scenario/F-073-02" },
+    { id = "O-04-F-073-03", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-073#scenario/F-073-03" },
+    { id = "O-18-F-073-03", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-073#scenario/F-073-03" },
+    { id = "O-20-F-073-03", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-073#scenario/F-073-03" },
+    { id = "O-04-F-073-04", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-073#scenario/F-073-04" },
+    { id = "O-18-F-073-04", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-073#scenario/F-073-04" },
+    { id = "O-20-F-073-04", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-073#scenario/F-073-04" },
+    { id = "O-04-F-073-05", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-073#scenario/F-073-05" },
+    { id = "O-18-F-073-05", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-073#scenario/F-073-05" },
+    { id = "O-20-F-073-05", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-073#scenario/F-073-05" },
+    { id = "O-04-F-073-06", from = "aa-sdlc/framework@1.0.0#policy/O-04", relation = "governs", to = "F-073#scenario/F-073-06" },
+    { id = "O-18-F-073-06", from = "aa-sdlc/framework@1.0.0#policy/O-18", relation = "governs", to = "F-073#scenario/F-073-06" },
+    { id = "O-20-F-073-06", from = "aa-sdlc/framework@1.0.0#policy/O-20", relation = "governs", to = "F-073#scenario/F-073-06" }
+  ]
+}

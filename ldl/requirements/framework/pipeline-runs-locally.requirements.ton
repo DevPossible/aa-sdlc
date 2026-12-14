@@ -1,0 +1,100 @@
+{
+  specVersion = "1.0",
+  format = "ldl-requirements-draft/1",
+  feature = {
+    id = "F-036",
+    title = "Every pipeline step runs locally, exactly",
+    path = "framework/pipeline-runs-locally.feature",
+    tags = ["@framework","@agent","@O-11","@O-06","@T-07","@T-13"],
+    description = "Every step the delivery pipeline performs can be reproduced exactly on any machine, from the\ncommand line or a local tool, with the same script, the same arguments, and the same inputs.\nThe pipeline calls scripts that live in the repository and holds no logic of its own. A step\nthat exists only in the pipeline is a defect.",
+    background = [
+      "Given a project bootstrapped with \"aa init\"",
+      "And root scripts for initialize, build, test, and pack"
+    ]
+  },
+  scenarios = [
+    {
+      id = "F-036-01",
+      title = "The pipeline calls the root scripts",
+      status = "Approved",
+      tags = ["@G-29"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/pipeline-runs-locally.md#F-036-01",
+      steps = [
+        "When \"/aa-ops-setup-pipeline\" writes the pipeline configuration",
+        "Then every stage calls a root script or a command committed to the repository",
+        "And each call uses the same arguments a person would use locally",
+        "And no stage contains logic beyond the call"
+      ]
+    },
+    {
+      id = "F-036-02",
+      title = "A pipeline failure is reproduced locally before it is fixed",
+      status = "Approved",
+      tags = ["@G-29"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/pipeline-runs-locally.md#F-036-02",
+      steps = [
+        "Given a pipeline stage has failed",
+        "When \"/aa-dev-fix-bug\" or \"/aa-dev-finish-branch\" addresses the failure",
+        "Then the same script is run locally with the same arguments",
+        "And the local run shows the same failure",
+        "And the fix is proven by the local run before anything is pushed"
+      ]
+    },
+    {
+      id = "F-036-03",
+      title = "Logic found only in the pipeline is moved out",
+      status = "Approved",
+      tags = ["@G-29"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/pipeline-runs-locally.md#F-036-03",
+      steps = [
+        "Given a stage in the pipeline configuration contains logic that exists nowhere else",
+        "When \"/aa-ops-setup-pipeline\" or \"/aa-dev-setup-environment\" reviews the pipeline",
+        "Then the logic is moved into a script in the repository",
+        "And the stage is changed to call that script",
+        "And the script is run locally and its output quoted"
+      ]
+    },
+    {
+      id = "F-036-04",
+      title = "A step that truly cannot run locally is recorded, with a stand-in",
+      status = "Approved",
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/pipeline-runs-locally.md#F-036-04",
+      steps = [
+        "Given a stage depends on a signing key held only by the pipeline",
+        "When \"/aa-ops-setup-pipeline\" writes the configuration",
+        "Then the stage is recorded as pipeline-only with the reason",
+        "And a local stand-in exercises everything up to the point of difference",
+        "And the deployment strategy documentation names the stand-in"
+      ]
+    },
+    {
+      id = "F-036-05",
+      title = "Health reports steps that exist only in the pipeline",
+      status = "Approved",
+      tags = ["@R-24"],
+      ticket = "Not recorded",
+      approval = "git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/framework/pipeline-runs-locally.md#F-036-05",
+      steps = [
+        "Given a stage in the pipeline configuration holds logic of its own",
+        "When \"/aa-fw-health\" runs",
+        "Then R-24 is reported as unmet with the stage named"
+      ]
+    }
+  ],
+  relationships = [
+    { id = "O-11-F-036-01", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-036#scenario/F-036-01" },
+    { id = "O-06-F-036-01", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-036#scenario/F-036-01" },
+    { id = "O-11-F-036-02", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-036#scenario/F-036-02" },
+    { id = "O-06-F-036-02", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-036#scenario/F-036-02" },
+    { id = "O-11-F-036-03", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-036#scenario/F-036-03" },
+    { id = "O-06-F-036-03", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-036#scenario/F-036-03" },
+    { id = "O-11-F-036-04", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-036#scenario/F-036-04" },
+    { id = "O-06-F-036-04", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-036#scenario/F-036-04" },
+    { id = "O-11-F-036-05", from = "aa-sdlc/framework@1.0.0#policy/O-11", relation = "governs", to = "F-036#scenario/F-036-05" },
+    { id = "O-06-F-036-05", from = "aa-sdlc/framework@1.0.0#policy/O-06", relation = "governs", to = "F-036#scenario/F-036-05" }
+  ]
+}

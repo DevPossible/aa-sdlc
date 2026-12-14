@@ -1,5 +1,3 @@
-# Generated from the knowledge base page Requirements/business-analysis/refine-requirements. Do not edit: change the page, then pull it.
-# Checksum: sha256:6b3543e6da4da5d6e43b6147147492a0b11f45ddbfc54ed73a7dc1ad07d7cd11
 @agent @business-analysis @O-01 @O-15 @F-004
 Feature: /aa-ba-refine-requirements turns draft scenarios into testable ones
   Close the gaps in the Draft scenarios: apply stakeholder answers to the feature page first,
