@@ -37,7 +37,7 @@ function Sync-ReviewPage([string]$Path, [string]$Content) {
 
 function Format-Registry([string]$Name, $Records) {
     $template = Get-Content -LiteralPath "ldl/$Name.template.md" -Raw
-    $ids = @([regex]::Matches($template, '\{\{([OT]-\d+)\}\}') | ForEach-Object { $_.Groups[1].Value })
+    $ids = @([regex]::Matches($template, '\{\{([OTG]-\d+)\}\}') | ForEach-Object { $_.Groups[1].Value })
     if (Compare-Object -ReferenceObject @($Records.Keys) -DifferenceObject $ids -CaseSensitive) {
         throw "The $Name template must reference each record exactly once."
     }
@@ -45,6 +45,8 @@ function Format-Registry([string]$Name, $Records) {
         $record = $Records[$id]
         if ($Name -eq 'tenets') {
             $body = "**$id $($record.statement)**`n$($record.rationale)"
+        } elseif ($Name -eq 'guidance') {
+            $body = $record.recommendation
         } else {
             $body = @(
                 "*The stance:* $($record.requirement)"
@@ -66,6 +68,7 @@ try {
     $governance = Invoke-ProjectLdl read ldl/framework.governance.ton | ConvertFrom-Json -AsHashtable
     $tenets = Format-Registry tenets $governance.tenets
     $opinions = Format-Registry opinions $governance.policies
+    $guidance = Format-Registry guidance $governance.guidance
 
     $options = @('gherkin', '--strict', '--workspace', 'ldl/requirements.workspace.ton', '--out', 'features',
         '--executor-tag', '@cli', '--executor-tag', '@health', '--executor-tag', '@agent')
@@ -73,6 +76,7 @@ try {
     $index = Invoke-ProjectLdl @options | ConvertFrom-Json
     Sync-ReviewPage 'docs/tenets.md' $tenets
     Sync-ReviewPage 'docs/opinions.md' $opinions
+    Sync-ReviewPage 'docs/guidance.md' $guidance
 
     $expected = @{}
     foreach ($doc in $index.documents) {

@@ -13,9 +13,16 @@ aa:
 
 When a confirmed plan is too large to build as one change, split it into tasks on the ticket, each independently buildable and testable, with their order and dependencies.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Record public IDs, source revision, governance versions and manifest on the plan. Recheck dependencies before work starts.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
@@ -23,13 +30,10 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
 
 ## Procedure
 
-1. **Anchor and check currency.** Pull the feature pages the ticket links to (G-54): their
-   Approved scenarios into the features folder as feature files with their provenance header.
-   With a documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1
-   -KnowledgeRoot <folder> -FeaturesRoot <features>`; with a knowledge base, read each page and
-   convert it with `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the
-   ticket, its scenarios, and the confirmed implementation plan (G-22). Compare the page versions
-   the plan records with the pages' current versions, and the repository at the revision the
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the
+   ticket, its scenarios, and the confirmed implementation plan (G-22). Compare the source revisions
+   the plan records with the current source revisions, and the repository at the revision the
    plan records with the head, filtered to the linked feature files and the files the plan
    names, and record the result on the ticket. If a scenario or a planned file moved, the plan
    goes back to plan-implementation before it is split (O-13).

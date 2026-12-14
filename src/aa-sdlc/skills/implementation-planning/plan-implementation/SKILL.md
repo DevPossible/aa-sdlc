@@ -13,29 +13,33 @@ aa:
 
 Before building a ticket, write down how: which files and components change, in what order, what tests prove each step, what could go wrong, and what is still unknown. The plan lives on the ticket and is confirmed before build starts.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Record public IDs, source revision, governance versions and manifest on the plan. Recheck dependencies before work starts.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
 - The ready ticket, its scenarios, and the implementation thinking its size was based on
 - The architecture, decision records, and technical constraints
 - The current code, read, not remembered
-- What changed in the linked feature pages, their feature files, and the code since the ticket was refined (O-13)
+- What changed in the linked requirement sources, their feature files, and the code since the ticket was refined (O-13)
 
 ## Procedure
 
-1. **Anchor and check currency.** Pull the feature pages the ticket links to (G-54): their
-   Approved scenarios into the features folder as feature files with their provenance header.
-   With a documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1
-   -KnowledgeRoot <folder> -FeaturesRoot <features>`; with a knowledge base, read each page and
-   convert it with `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the
    ticket, its scenarios, and the implementation thinking its size was based on. Compare the
-   page versions recorded on the ticket with the pages' current versions, and the repository at
+   source revisions recorded on the ticket with the current source revisions, and the repository at
    the revision the ticket was refined against with the head, filtered to the linked feature
    files and the code the ticket touches; say what changed and whether the scenarios still hold
-   before planning against them, and record the current page versions on the ticket (O-13).
+   before planning against them, and record the current source revisions on the ticket (O-13).
 2. **Read the code you will change.** The actual files, the architecture, the decision records,
    and the technical constraints; a plan written from the diagram alone will meet the real code
    and lose.
@@ -50,7 +54,7 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
    revise the size on the ticket and say why (O-10). If the plan is longer than the change, the
    plan may be over-specified: shorten it first. Split only when scope, risk, or dependencies
    make the change too large to implement and review coherently.
-5. **Record the revision and the page versions** the plan was written against, on the ticket
+5. **Record the revision and the source revisions** the plan was written against, on the ticket
    (G-31, G-54).
 6. **Present the plan for confirmation** by the user or the ticket owner. Implementation does
    not start on an unconfirmed plan. One proportionate approved brief authorizes implementation
@@ -68,7 +72,7 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
 - Names the risks and unknowns, and how each will be resolved or accepted
 - Says which tiers of test the change touches (O-07)
 - Confirmed by the user or the ticket owner before implement runs
-- Records the repository revision and the feature page versions it was written against (O-13)
+- Records the repository revision and the requirement source versions it was written against (O-13)
 
 ## Guidance
 
@@ -88,7 +92,7 @@ Read these guidance sets before starting; each is one file, installed beside thi
 - **G-43** Design for the scenarios that exist, not the ones you expect: choose the simplest structure that satisfies them, and add an abstraction, extension point, configuration option, or feature only when a scenario requires it or a decision record justifies it, naming which. In review, code or structure that serves no scenario is a finding, and so is a fourth copy of the same code where one named thing would do.
 - **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names.
 - Read the code you will change before planning the change. A plan written from the architecture diagram alone will meet the real code and lose.
-- Check the ticket against the repository and the pages first. If the feature pages, the feature files, or the code moved since refinement, say what changed and whether the scenarios still hold before planning against them (O-13).
+- Check the ticket against the repository and its sources first. If the requirement sources, the feature files, or the code moved since refinement, say what changed and whether the scenarios still hold before planning against them (O-13).
 - Plan the tests with the steps. A step with no test is a step you cannot know is done.
 - Plan the smallest change that makes the scenarios pass. A step that adds an option, a generalisation, or a feature no scenario needs comes out of the plan (O-20).
 - Prefer the plan that can be abandoned halfway. Order changes so that stopping after any step leaves the system working.

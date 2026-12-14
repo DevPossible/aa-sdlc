@@ -13,9 +13,16 @@ aa:
 
 Test the built system for the weaknesses the threat model and common weakness classes predict, and produce evidence for the compliance report. Raises tickets for what it finds.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Check scope and access to source and evidence. Propose mitigations as Drafts without publishing sensitive details.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
@@ -34,12 +41,9 @@ what the code was meant to do.
 Installed agents alone grant no delegation authority. Label a fallback as self-review and
 never substitute it for independent acceptance that the project requires.
 
-1. **Anchor and pull.** Read the ticket and pull the feature pages it links to: their Approved
-   scenarios into the features folder, and the page versions recorded on the ticket (G-54). For
-   a documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1 -KnowledgeRoot
-   <folder> -FeaturesRoot <features>`; otherwise read each page and convert it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the threat model, the
-   security scenarios in the pulled feature files, and the controls the organisation requires or
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the threat model, the
+   security scenarios in the generated feature files, and the controls the organisation requires or
    the existing compliance report (G-22). Note which environment holds the built system. If it
    is production, stop: no security test runs there without written permission on the ticket
    (G-13); prefer a production-like environment and record which one was used.

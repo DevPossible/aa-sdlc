@@ -1,0 +1,14 @@
+{
+  specVersion = "1.1",
+  format = "ldl-requirements-draft/1",
+  feature = { id = "F-095", title = "Select the project requirements source", path = "framework/ldl-project.feature", tags = ["@agent"] },
+  entityKeys = { FE1 = "feature/F-095", SC1 = "scenario/F-095-01", SC2 = "scenario/F-095-02", SC3 = "scenario/F-095-03" },
+  scenarios = [
+    { id = "F-095-01", status = "Draft", title = "Publish only approved behavior",
+      steps = ["Given an empty project initialized with LDL", "When a stakeholder reviews a Draft", "Then its review page is available", "And only approval enables executable output"] },
+    { id = "F-095-02", status = "Draft", title = "Preserve existing page projects",
+      steps = ["Given an existing page project", "When I update the framework", "Then page authoring remains active"] },
+    { id = "F-095-03", status = "Draft", title = "Reject a stale approval",
+      steps = ["Given a previously approved scenario", "When someone changes its steps and keeps its approval", "Then comparing the candidate to its trusted base fails"] }
+  ]
+}

@@ -12,9 +12,16 @@ aa:
 
 Walk the user from a need the framework does not cover to a valid, installable extension: choose the kind, scaffold it, declare its requirements, write its feature files, validate it against the tenets, and install or share it.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+In this SDK edit requirements and governance under ldl/. Regenerate registries before skills, agents and website content.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-A ticket is optional here. When one is given, read it and its page and pull the feature pages it links to first (G-22, G-54) and write the outcome back to it; when none is, produce the artifacts locally and say so.
+A ticket is optional here. When one is given, read it and its page and verify the requirement sources it links to first (G-22, G-54) and write the outcome back to it; when none is, produce the artifacts locally and say so.
 
 ## Inputs
 
@@ -46,7 +53,7 @@ A ticket is optional here. When one is given, read it and its page and pull the 
    features folder, tagged with the framework ids they realise, before any skill text is
    written (T-12). The scenarios are what the skill is checked against. A pack or an adapter
    ships its feature files inside its package. A project skill is a requirement of this
-   project, so write its scenarios on a feature page under the project's knowledge root and
+   project, so write its scenarios on a requirement source under the project's knowledge root and
    pull the feature file from it (G-18).
 5. **Scaffold the extension** in the location its kind names: plugins/<name>/ for a pack, the
    project's skills location for a project skill, targets/<name>/ for an adapter. Write the

@@ -13,25 +13,32 @@ aa:
 
 Read the doctrines and report which open tickets, approved scenarios, and decision records conflict with which doctrine or non-goal, and which doctrines nothing cites. Change nothing.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Use the product governance library for doctrines and decisions. Link the Overview for narrative, inspect impact and preserve evidence and scoped amendment history.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
 No ticket anchor. This command runs against the install or the repository, not a unit of work.
 
 ## Inputs
 
-- The doctrines page
+- The doctrine source
 - The open tickets in the ticket project, through the project's ticket filter
-- The approved scenarios on the feature pages under the project's knowledge root
+- The approved scenarios on the requirement sources under the project's knowledge root
 - The decision records
 
 ## Procedure
 
-1. **Read the doctrines.** Read the doctrines page in the Overview section under the project's
+1. **Read the doctrines.** Read the doctrine source in the Overview section under the project's
    knowledge root. If there is none, report that alone and recommend
    `/aa-pd-discover-doctrines` for a project with anything to read, or
    `/aa-pd-define-doctrines` for a new one, and stop.
 2. **Read the work in scope.** The open tickets through the project's ticket filter, the
-   approved scenarios on the feature pages under the project's knowledge root, and the decision
+   approved scenarios on the requirement sources under the project's knowledge root, and the decision
    records (T-14). A source that cannot be reached is recorded as not read, with why.
 3. **Check each item against each doctrine and non-goal** (G-57). A conflict is a pair: the
    item and the doctrine or non-goal, with the sentence in each that disagrees. A vague tension

@@ -13,24 +13,27 @@ aa:
 
 Use the built software the way a user would and record where the interaction fails the scenario, the prototype, or plain sense. Raises tickets for what it finds.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Trace prototype decisions to reviewed scenarios. Propose changed expectations as Drafts.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
 - The deployed or locally running feature
-- The scenarios, freshly pulled from their feature pages, and the prototype
+- The scenarios, freshly generated from their requirement sources, and the prototype
 
 ## Procedure
 
-1. **Anchor and check currency.** Read the anchor ticket, its linked scenarios, its page, and
-   the prototype (G-22). Pull the feature pages the ticket links to: their Approved scenarios
-   into the features folder and the page versions onto the ticket (G-54), with
-   `scripts/aa-sdlc/Sync-FeatureFiles.ps1 -KnowledgeRoot <folder> -FeaturesRoot <features>` for a
-   documents-folder knowledge base, or by reading each page and converting it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Compare the pulled feature
-   files and page versions with the revision and versions the ticket records (O-13) and note on
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Compare the generated feature
+   files and source revisions with the revision and versions the ticket records (O-13) and note on
    the ticket any scenario that changed after the prototype was made, so a
    difference between them is not mistaken for a finding. Confirm the deployed or locally
    running feature is the build the ticket names.
@@ -44,7 +47,7 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
    what happened, and the severity, with a capture as evidence where it helps (T-07).
 5. **Distinguish defect from design.** "It does not do what the scenario says" is a defect for
    Development. "The scenario was wrong" is a requirement change for Business Analysis, raised
-   as a question on the ticket and proposed on the scenario's feature page for its owner to
+   as a question on the ticket and proposed on the scenario's requirement source for its owner to
    approve, then the mock-up (G-18, G-36); never edit a feature file.
    Behaviour the mock-up shows that no scenario states is a question, not a defect.
 6. **Raise the tickets.** Every finding with severity above cosmetic becomes a ticket in the

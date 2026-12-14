@@ -18,6 +18,13 @@ stages every change as one change set for the user to commit.
 Run only in the aa-sdlc repository. Confirm `src/aa-sdlc/workflow/` and `docs/opinions.md`
 exist; if not, stop and say this command applies to the framework repository only.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+In this SDK edit requirements and governance under ldl/. Regenerate registries before skills, agents and website content.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Inputs to gather
 
 Ask for anything missing before writing:

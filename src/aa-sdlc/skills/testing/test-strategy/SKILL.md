@@ -13,26 +13,30 @@ aa:
 
 For an epic or release, decide what will be tested at which tier, what will be automated, what needs exploratory or manual attention, what environments and data are needed, and what will not be tested and why.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Select Approved public IDs from the full manifest. Link actual runner evidence, distinguish omissions and propose gaps as Drafts.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
-- The feature pages for the scope, pulled as feature files, and the architecture
+- The requirement sources for the scope, exported as feature files, and the architecture
 - The risk view from Security and Technical Analysis
 - Existing suites and their coverage
 
 ## Procedure
 
-1. **Anchor and pull.** Read the epic or release ticket and pull the feature pages in its scope:
-   their Approved scenarios into the features folder, and the page versions recorded on the
-   ticket (G-54). For a documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1
-   -KnowledgeRoot <folder> -FeaturesRoot <features>`; otherwise read each page and convert it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read every pulled feature
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read every pulled feature
    file, the ticket's knowledge base page, and the architecture it will run on. Read the risk
    view from Security and Technical Analysis and the existing suites. Note the head revision and
-   the page versions the strategy is written against so a later run can tell what changed.
+   the source revisions the strategy is written against so a later run can tell what changed.
 2. **Inventory what is already proven.** For every scenario in scope, list the tests that exist
    for it and the tier each lives in; these are what Development owes for the requirement
    (O-08). Write the table down. The strategy starts where those tests stop (G-21).
@@ -76,7 +80,7 @@ Read these guidance sets before starting; each is one file, installed beside thi
 *For this step:*
 
 - **G-16** State assumptions and unverified claims explicitly, and put unresolved questions on the anchor ticket.
-- **G-21** Start from the scenarios pulled from the feature pages, then apply general testing strategies (boundaries, state transitions, error and recovery paths, concurrency, realistic user interaction sequences) to find what the requirement did not say. Record each gap as a question on the ticket and a Draft scenario proposed on its feature page, never in the feature file.
+- **G-21** Start from the approved scenarios from the configured source, then apply general testing strategies (boundaries, state transitions, error and recovery paths, concurrency, realistic user interaction sequences) to find what the requirement did not say. Record each gap as a question on the ticket and a Draft scenario proposed in its source, never in the feature file.
 - Push tests down. Prove it at the lowest tier that can observe it; end-to-end tests are for what only end-to-end can see.
 - Name the risks the requirement does not mention. Concurrency, data volume, partial failure, and permissions rarely appear in scenarios and usually appear in incidents.
 

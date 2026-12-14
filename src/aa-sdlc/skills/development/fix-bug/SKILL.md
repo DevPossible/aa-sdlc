@@ -13,25 +13,29 @@ aa:
 
 Reproduce a reported defect with a failing test, find the cause, fix the cause, and prove it with the test now passing, on a branch that references the ticket.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Reproduce against the approved revision. Request a Draft change and fresh review if expected behavior is missing or wrong.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
 - The defect ticket: symptoms, environment, steps to reproduce, severity
-- The scenario the defect violates, if one exists, pulled from its feature page (G-54)
+- The scenario the defect violates, if one exists, generated from its requirement source (G-54)
 
 ## Procedure
 
-1. **Anchor and check currency.** Pull the feature pages the ticket links to (G-54): their
-   Approved scenarios into the features folder as feature files with their provenance header.
-   With a documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1
-   -KnowledgeRoot <folder> -FeaturesRoot <features>`; with a knowledge base, read each page and
-   convert it with `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the defect
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the defect
    ticket: symptoms, environment, steps to reproduce, severity, and the scenario it violates if
    one is named. If the ticket records the revision it was triaged against, compare it with the
-   head for the scenario and the suspected location, and the page versions it records with the
+   head for the scenario and the suspected location, and the source revisions it records with the
    pages' current versions, and note what changed (O-13).
 2. **Reproduce before touching code.** Write a failing test at the tier where the defect is
    observable, or capture the observation exactly (G-05). If it cannot be reproduced, put what
@@ -42,8 +46,7 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
    dependency; control it. Never add a retry or lengthen a sleep (O-23).
 4. **Fix on a branch that references the ticket** (G-09). One concern: the fix and its test.
    If the defect violates no scenario, one is missing: propose it as a Draft scenario on its
-   feature page for its owner to approve, converting it with `ConvertTo-FeaturePage` from
-   `scripts/aa-sdlc/AaFeatures.psm1` if you wrote it as Gherkin, and name it on the ticket. The
+   requirement source for its owner to approve and name it on the ticket. The
    fix proceeds against it once it is Approved and pulled; until then the ticket records it as
    pending approval. Never add it to the feature file (G-18, T-12). If the fix changes a
    dependency, do it through the package manager, never by editing a version (O-22).
@@ -52,8 +55,7 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
    root script locally with the same arguments and show the same result (G-29). Quote the
    output (G-04).
 6. **Stage and present.** Format the changed files, run the build with the lint switch, run the
-   feature-file check (G-56): `scripts/aa-sdlc/Test-FeatureProvenance.ps1 -FeaturesRoot
-   <features>`, or `Sync-FeatureFiles.ps1 ... -Check` with a documents-folder knowledge base, and
+   feature-file check (G-56) for the project mode, and
    never stage a feature file that fails it. Stage, write a `fix(<scope>): ...` message with the
    ticket in the footer (G-33), present; honor existing explicit task commit authorization
    (O-17).
@@ -89,7 +91,7 @@ Read these guidance sets before starting; each is one file, installed beside thi
 - **G-32** Before starting work on a ticket, compare the repository at the revision recorded on the ticket with the current head, list the changes to the linked feature files and to the files the plan names, and record on the ticket whether the scenarios and plan still hold. A conflict goes back to refinement as a question on the ticket; never absorb it silently or start anyway without saying so.
 - No reproduction, no fix. If it cannot be reproduced, the ticket gets what was tried and goes back for more information.
 - Find the cause before touching code. Form a hypothesis, test it, and record the result on the ticket; three hypotheses without evidence means stop and reassess (G-17).
-- If the defect violates no scenario, one is missing. Propose it on its feature page for its owner to approve, never in the feature file; the fix proceeds against it once it is Approved, or the ticket names it as pending approval (G-18).
+- If the defect violates no scenario, one is missing. Propose it in its requirement source for its owner to approve, never in the feature file; the fix proceeds against it once it is Approved, or the ticket names it as pending approval (G-18).
 
 ## Report
 

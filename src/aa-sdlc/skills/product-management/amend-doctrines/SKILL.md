@@ -13,20 +13,27 @@ aa:
 
 Add, change, or retire one doctrine or non-goal, deliberately and from evidence, with a decision record that says what changed and why. Ids are permanent; a retired doctrine keeps its id and is marked retired.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Use the product governance library for doctrines and decisions. Link the Overview for narrative, inspect impact and preserve evidence and scoped amendment history.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-A ticket is optional here. When one is given, read it and its page and pull the feature pages it links to first (G-22, G-54) and write the outcome back to it; when none is, produce the artifacts locally and say so.
+A ticket is optional here. When one is given, read it and its page and verify the requirement sources it links to first (G-22, G-54) and write the outcome back to it; when none is, produce the artifacts locally and say so.
 
 ## Inputs
 
-- The doctrines page as it is now
+- The doctrine source as it is now
 - The evidence for the change: a conflict a step raised (G-57), a /aa-pd-check-doctrines report, or what users, support, or production showed
 - The open tickets, approved scenarios, and decision records that cite the doctrine being changed
 
 ## Procedure
 
 1. **Anchor.** When a ticket is given, read it and its page first (G-22); when none is, say so.
-   Read the doctrines page as it is now. If there is none, stop and recommend
+   Read the doctrine source as it is now. If there is none, stop and recommend
    `/aa-pd-discover-doctrines` or `/aa-pd-define-doctrines`.
 2. **Name the one change.** Add a doctrine, change one, retire one, or add, change, or remove a
    non-goal. One change per run; a second change is a second run with its own record.
@@ -51,7 +58,7 @@ A ticket is optional here. When one is given, read it and its page and pull the 
 
 ## Artifacts
 
-**Amended doctrines page** in the Overview section under the project's knowledge root. Done when:
+**Amended doctrine source** in the Overview section under the project's knowledge root. Done when:
 
 - A new doctrine takes the next free D-nn id; no id is reused or renumbered
 - A changed doctrine keeps its id, and the page shows its earlier wording or links the version that held it

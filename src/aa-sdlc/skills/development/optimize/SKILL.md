@@ -13,9 +13,16 @@ aa:
 
 Improve the performance of existing code against a measured baseline: profile, change the thing the profile says, measure again, and keep the change only if the measurement improved without breaking a test.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Verify staged sources and generated files together. Keep full-suite evidence tied to the candidate.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
@@ -24,15 +31,12 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
 
 ## Procedure
 
-1. **Anchor and check currency.** Pull the feature pages the ticket links to (G-54): their Approved
-   scenarios into the features folder as feature files with their provenance header. With a
-   documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1 -KnowledgeRoot
-   <folder> -FeaturesRoot <features>`; with a knowledge base, read each page and convert it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the ticket: the target
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the ticket: the target
    metric, the baseline from performance-test with the method and environment that produced it, the
    linked scenarios, and the knowledge base page. If the ticket records a revision, compare it with
    the head for the code the baseline was measured on and the linked feature files, and the page
-   versions it records with the pages' current versions, and record what changed (O-13). No numeric
+   versions it records with the current source revisions, and record what changed (O-13). No numeric
    baseline or target means stop and get one; "slow" is not a target.
 2. **Reproduce the baseline before changing anything.** Run the recorded method yourself at the
    head, with the same data volume and load profile, and record the number with the environment
@@ -53,9 +57,7 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
 7. **Repeat, one change per measurement,** until the target is met or the profile has nothing
    left worth its cost. Record every round on the ticket. If the target cannot be met, say so
    with the numbers and raise a ticket for what would be needed.
-8. **Stage and present.** Format the changed files (G-01), run the feature-file check (G-56):
-   `scripts/aa-sdlc/Test-FeatureProvenance.ps1 -FeaturesRoot <features>`, or `Sync-FeatureFiles.ps1
-   ... -Check` with a documents-folder knowledge base; an optimisation never changes a feature file.
+8. **Stage and present.** Format the changed files (G-01), run the feature-file check (G-56) for the project mode; an optimisation never changes a feature file.
    Stage the change, write a perf-typed Conventional Commit message with the ticket in the footer
    (G-33), present the staged diff and the message; honor existing explicit task commit authorization (O-17, G-40).
 9. **Write the optimisation implementation report on the ticket:** the baseline, each change

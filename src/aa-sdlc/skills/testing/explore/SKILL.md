@@ -13,9 +13,16 @@ aa:
 
 A time-boxed session using the system with a charter and a testing lens (boundaries, states, errors, interruptions, roles), recording every surprise as a defect, a question, or a new scenario.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Select Approved public IDs from the full manifest. Link actual runner evidence, distinguish omissions and propose gaps as Drafts.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
@@ -32,11 +39,8 @@ Otherwise do those steps yourself, keeping to the charter and the time box.
 Installed agents alone grant no delegation authority. Label a fallback as self-review and
 never substitute it for independent acceptance that the project requires.
 
-1. **Anchor, pull, and fix the charter.** Read the ticket and pull the feature pages it links
-   to: their Approved scenarios into the features folder, and the page versions recorded on the
-   ticket (G-54). For a documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1
-   -KnowledgeRoot <folder> -FeaturesRoot <features>`; otherwise read each page and convert it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the pulled scenarios
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the approved scenarios
    for the area. Write the charter on the ticket before touching the system: the area, the lens
    (boundaries, states, errors, interruptions, roles), and the time box (G-23). If any of the
    three is missing, ask. Read what the existing tests already prove for the area (O-08) so the
@@ -67,7 +71,7 @@ never substitute it for independent acceptance that the project requires.
 **Session notes** in the anchor ticket. Done when:
 
 - Records what was tried, what surprised, and what was concluded
-- Every surprise is a ticket, a question, or a Draft scenario on its feature page
+- Every surprise is a ticket, a question, or a Draft scenario in its requirement source
 
 ## Guidance
 
@@ -78,8 +82,8 @@ Read these guidance sets before starting; each is one file, installed beside thi
 
 *For this step:*
 
-- **G-18** Change a requirement on its feature page in the knowledge base, under the ticket that asks for it, then pull the page into the repository. Never edit a feature file by hand; a change found while building is converted to the page format and proposed on the page for its owner to approve.
-- **G-21** Start from the scenarios pulled from the feature pages, then apply general testing strategies (boundaries, state transitions, error and recovery paths, concurrency, realistic user interaction sequences) to find what the requirement did not say. Record each gap as a question on the ticket and a Draft scenario proposed on its feature page, never in the feature file.
+- **G-18** Change behavior in the configured source under its ticket. In LDL mode propose Draft scenarios in the requirements workspace, obtain review of the exact digest and regenerate. In pages mode propose the change on the feature page and pull it after approval. Never edit generated files.
+- **G-21** Start from the approved scenarios from the configured source, then apply general testing strategies (boundaries, state transitions, error and recovery paths, concurrency, realistic user interaction sequences) to find what the requirement did not say. Record each gap as a question on the ticket and a Draft scenario proposed in its source, never in the feature file.
 - **G-23** State a time box for any open-ended investigation before starting it, stop when it is reached, and report what was found either way.
 - Follow the charter until the time box, then follow the most interesting surprise. Both halves matter.
 - Interrupt things. Cancel midway, lose the connection, double-submit, go back; the scenarios almost never say what should happen.

@@ -8,7 +8,7 @@ summary: >
   architecture and the decision records that back it.
 anchor: required
 inputs:
-  - The feature pages the epic links to, pulled as feature files, and the technical constraints document
+  - The requirement sources the epic links to, exported as feature files, and the technical constraints document
   - The existing architecture and decision records
   - Organisational standards from the enterprise or team scope
 methodology:

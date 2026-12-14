@@ -58,6 +58,12 @@ foreach ($skillFile in Get-ChildItem -Path $skillsRoot -Recurse -Filter 'SKILL.m
     $content = Get-Content -Path $skillFile.FullName -Raw
     if ($content -notmatch '(?s)^---\r?\n(.*?)\r?\n---') { continue } # Test-SkillStructure reports this
     $front = ConvertFrom-Yaml $Matches[1]
+    if (!$content.Contains('## Requirements source') -or !$content.Contains('requirements: ldl')) {
+        $problems.Add("${label}: missing project requirements mode instructions")
+    }
+    if ($front.aa.step -and $content -match 'Sync-FeatureFiles\.ps1|Test-FeatureProvenance\.ps1|Convert(To|From)-FeaturePage|Add-FeatureId\.ps1') {
+        $problems.Add("${label}: keep page helpers in the shared pages workflow")
+    }
     if (-not $front.aa -or -not $front.aa.step) { continue }
 
     $covered = [System.Collections.Generic.List[string]]::new()

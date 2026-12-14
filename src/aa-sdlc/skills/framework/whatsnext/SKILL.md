@@ -13,6 +13,13 @@ aa:
 
 Review the working folder, and the ticket system and knowledge base it links to, against the framework's requirements, opinions, and processes in a fixed order of layers, stop at the first major gap, and name the one thing to do next, usually a command with its arguments. Change nothing.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Report broken links, stale outputs, pending Draft reviews, missing evidence and affected public IDs separately.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
 No ticket anchor. This command runs against the install or the repository, not a unit of work.
@@ -36,7 +43,7 @@ broken: there is no point choosing the next ticket while the last change broke t
 
 1. **Foundation.** Is the folder a repository with a remote, an AA-SDLC project config, and a
    linked ticket project that can carry the life cycle (R-41, R-43), a knowledge base, and
-   feature files that were all pulled from their pages (R-46)? Take this from `/aa-fw-health`: run it, or read its report if one was produced in this session,
+   generated features that match their configured source (R-46)? Take this from `/aa-fw-health`: run it, or read its report if one was produced in this session,
    and use its required-and-unmet findings. Do not probe requirements again. On an empty folder
    the gap is the project itself: recommend `aa init`, then `/aa-fw-init` to link the ticket
    project and the knowledge base. On a repository with a gap health names, recommend
@@ -58,10 +65,10 @@ broken: there is no point choosing the next ticket while the last change broke t
    - A scenario added or changed with no test naming its id (G-49) leaves it uncovered (R-40):
      recommend `/aa-qa-generate-tests` with the scenario id and the ticket id. Use the coverage
      finding from the health report; do not search again.
-   - Behaviour changed with no feature page changed breaks O-01 and T-12: recommend
+   - Behaviour changed with no requirement source changed breaks O-01 and T-12: recommend
      `/aa-ba-refine-requirements` with the ticket id.
-   - A feature file changed without its page, or without the provenance header that a pull
-     writes, breaks T-12 and G-18 (R-46): recommend `/aa-ba-refine-requirements` with the ticket
+   - A feature file that fails the configured provenance check breaks T-12 and G-18
+     (R-46). Recommend `/aa-ba-refine-requirements` with the ticket
      id to make the change on the page and pull it.
    - A significant decision (a new dependency, a new component, a changed boundary) with no
      decision record breaks O-18: recommend `/aa-ta-decide`.
@@ -110,7 +117,7 @@ Read these guidance sets before starting; each is one file, installed beside thi
 *For this step:*
 
 - **G-04** During development run focused checks; before review run the affected build, lint and relevant test tiers, retaining actual output and declaring the scope. At actual branch finish run full build, lint, provenance and every test tier; at release satisfy the release checks. Instruction-only changes use the framework's applicable structural validation rather than claiming product behavior. Under explicit checkpoint mode (O-29), use build, lint, smoke, changed-component and changed public API/schema/shared-kernel suites plus provenance at each integration-branch merge in place of the full branch-finish run, record the full run owed before each configured event or backstop, fix failures forward without retry-to-green, and preserve G-59 and all release and installed/exposure gates.
-- Check the layers in order and stop at the first major gap: foundation (a repository, the project config, the linked ticket project able to carry the life cycle, the knowledge base, the product's doctrines, and feature files all pulled from their pages), work in flight (uncommitted changes, an unfinished branch, a merge request awaiting review), recent changes held to the opinions (each commit traces to a ticket, code changes carry tests, significant decisions have records, behaviour changes have scenarios on their feature pages, no feature file changed by hand), the knowledge base in step with recent changes, then the next ticket. A later layer cannot be trusted while an earlier one has a gap.
+- Check the layers in order and stop at the first major gap: foundation (a repository, the project config, the linked ticket project able to carry the life cycle, the knowledge base, the product's doctrines, and feature files all pulled from their pages), work in flight (uncommitted changes, an unfinished branch, a merge request awaiting review), recent changes held to the opinions (each commit traces to a ticket, code changes carry tests, significant decisions have records, behaviour changes have scenarios on their requirement sources, no feature file changed by hand), the knowledge base in step with recent changes, then the next ticket. A later layer cannot be trusted while an earlier one has a gap.
 - A gap is major when it breaks a required requirement, an opinion on the default branch, or work already started. Anything smaller is not reported; the command answers one question, what to do next, not what could be better.
 - Take the foundation layer from /aa-fw-health's required-and-unmet findings rather than probing requirements again; health owns requirement checks, and this step owns choosing among them.
 - Recommend the step that closes the gap, named as its command with its arguments, such as /aa-qa-generate-tests with the ticket id. Where no command fits, say plainly what to do.

@@ -8,7 +8,7 @@ summary: >
   will not be tested and why.
 anchor: required
 inputs:
-  - The feature pages for the scope, pulled as feature files, and the architecture
+  - The requirement sources for the scope, exported as feature files, and the architecture
   - The risk view from Security and Technical Analysis
   - Existing suites and their coverage
 artifacts:

@@ -18,6 +18,13 @@ disciplines are listed.
 Run only in the aa-sdlc repository. Confirm `src/aa-sdlc/workflow/disciplines/` exists;
 otherwise stop and say so.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+In this SDK edit requirements and governance under ldl/. Regenerate registries before skills, agents and website content.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Inputs to gather
 
 1. The name and the kind of work it owns.
@@ -41,7 +48,7 @@ otherwise stop and say so.
    `opinions`. See any existing file for the shape.
 5. **Fix neighbouring boundaries.** For every item in `owns`, find the discipline that used
    to cover it and update its `owns`, `does_not_own`, or `hands_off_to` in the same change.
-6. **Create each step** by following `src/aa-sdlc/skills/fw/new-step/SKILL.md` in full, for
+6. **Create each step** by following `src/aa-sdlc/skills/framework/new-step/SKILL.md` in full, for
    every step in the list. A discipline with a stub step or an empty step list is not added.
 7. **Create the skills folder** `src/aa-sdlc/skills/<id>/README.md` naming the discipline and
    its code, and update the discipline list in `src/aa-sdlc/skills/README.md`.

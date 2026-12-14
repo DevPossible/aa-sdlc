@@ -13,9 +13,16 @@ aa:
 
 Turn what users, support, and production are saying into decisions: what to enhance, what to fix, what to stop. Produces a feedback analysis and a roadmap update, with new tickets where the answer is "build".
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Use the product governance library for doctrines and decisions. Link the Overview for narrative, inspect impact and preserve evidence and scoped amendment history.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-A ticket is optional here. When one is given, read it and its page and pull the feature pages it links to first (G-22, G-54) and write the outcome back to it; when none is, produce the artifacts locally and say so.
+A ticket is optional here. When one is given, read it and its page and verify the requirement sources it links to first (G-22, G-54) and write the outcome back to it; when none is, produce the artifacts locally and say so.
 
 ## Inputs
 

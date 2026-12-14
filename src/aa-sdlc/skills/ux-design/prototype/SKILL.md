@@ -13,30 +13,33 @@ aa:
 
 Make the requirement visible before it is built. Produces mockups and, where the interaction matters, an interactive prototype that stakeholders can react to, and feeds what they say back into the scenarios.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Trace prototype decisions to reviewed scenarios. Propose changed expectations as Drafts.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
-- The confirmed (Approved) scenarios for the ticket or epic, pulled from their feature pages; a mock-up is made from them, never before them (O-15)
+- The confirmed (Approved) scenarios for the ticket or epic, generated from their requirement sources; a mock-up is made from them, never before them (O-15)
 - Existing design system or conventions in the project, if any
 - The technical constraints document
 
 ## Procedure
 
-1. **Anchor and check currency.** Read the anchor ticket, its linked scenarios, and its page
-   (G-22). Pull the feature pages the ticket links to: their Approved scenarios into the
-   features folder and the page versions onto the ticket (G-54), with
-   `scripts/aa-sdlc/Sync-FeatureFiles.ps1 -KnowledgeRoot <folder> -FeaturesRoot <features>` for a
-   documents-folder knowledge base, or by reading each page and converting it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Compare the page versions
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Compare the source revisions
    with those the ticket records the scenarios were confirmed against (O-13); a scenario that
    changed since is noted on the ticket and the mock-up is made from the freshly pulled
    scenarios. Read the project's design system or conventions where they
    exist, and the technical constraints document.
 2. **Scenarios first, always.** If there are no Approved scenarios behind the request, write
-   them as Draft scenarios on the feature page or request them, and stop here. If the request
+   them as Draft scenarios on the requirement source or request them, and stop here. If the request
    arrived as a screenshot or mock-up, write the goals and scenarios it implies, log what it
    does not show as questions on the ticket, and wait for confirmation before drawing (G-35,
    O-15).
@@ -51,7 +54,7 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
    When without help. Polish hides the question the prototype exists to ask.
 6. **Check the mock-ups against the scenarios.** Behaviour a mockup shows that no scenario
    states is a question on the ticket, not a requirement (G-36). Where a stakeholder's reaction
-   changes what the user needs, propose the change to the scenario on its feature page first,
+   changes what the user needs, propose the change to the scenario in its requirement source first,
    under the project's own root, for its owner to approve, then change the prototype (G-18,
    G-55, T-12). Never edit a feature file.
 7. **Link and present.** Link every mockup and the prototype from the ticket and the page, and
@@ -62,7 +65,7 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
 
 ## Artifacts
 
-**Mockups** in the documents folder or the design tool the project uses, linked from the ticket and page. Done when:
+**Mockups** in the documents folder or the design tool the project uses, linked from the ticket and source. Done when:
 
 - Every scenario with a user interface has at least one mockup showing its When and Then
 - Every mockup names the scenarios it renders (O-15)
@@ -83,13 +86,13 @@ Read these guidance sets before starting; each is one file, installed beside thi
 *For this step:*
 
 - **G-13** Stop and ask before any irreversible action (deploy, delete, external message, merge to a protected branch) unless the user granted it in advance.
-- **G-18** Change a requirement on its feature page in the knowledge base, under the ticket that asks for it, then pull the page into the repository. Never edit a feature file by hand; a change found while building is converted to the page format and proposed on the page for its owner to approve.
+- **G-18** Change behavior in the configured source under its ticket. In LDL mode propose Draft scenarios in the requirements workspace, obtain review of the exact digest and regenerate. In pages mode propose the change on the feature page and pull it after approval. Never edit generated files.
 - **G-35** Start every requirement from written goals: the outcome, then the scenarios. When a screenshot or mock-up arrives first, treat it as evidence of what someone wants: write the goals and scenarios it implies, record what it does not show as questions on the ticket, get them confirmed, and only then produce a mock-up from them.
 - **G-36** Generate every mock-up from confirmed scenarios and name on it the scenarios it renders. Behaviour a mock-up shows that no scenario states is a question on the ticket, not a requirement; change the scenario first, then the mock-up (T-12).
 - Prototype the flow, not the pixels. The question a prototype answers is "is this the right interaction", and polish hides that question.
 - Scenarios first, always. If asked for a mock-up with no confirmed scenarios behind it, write or request them first; a mock-up that shows behaviour no scenario states is a question on the ticket, not a requirement (O-15).
 - Show the unhappy path. A mockup that only shows success leaves the error states to be invented at implementation time.
-- Feed changes back through the feature page. If the prototype review changes what the user needs, propose the change to the scenario on its page for its owner to approve, then change the prototype (T-12).
+- Feed changes back through the requirement source. If the prototype review changes what the user needs, propose the change to the scenario on its page for its owner to approve, then change the prototype (T-12).
 
 ## Report
 

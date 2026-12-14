@@ -191,10 +191,10 @@ O-01 describes the page workflow installed in downstream projects. In the SDK, [
 source. Both workflows generate approved scenarios and check them against product doctrines.
 
 **O-01 Requirements are written in Gherkin, on pages everyone can edit.**
-*The stance:* every requirement is a scenario on a feature page in the project's knowledge base,
-in structured tables of Given, When, and Then, and those pages are the source of truth for what
-the software must do (T-12). The repository's feature files are pulled from the pages, per
-ticket, with the approved scenarios only, and are never edited by hand.
+*The stance:* each project has one editable requirements source (T-12). The default is a feature
+page per feature. Projects opting into LDL use one versioned requirements document
+per feature, publish all statuses for review and verify the full manifest. Generate
+Gherkin only from Approved scenarios. Never edit generated files by hand.
 *Why:* Gherkin is structured natural language. Stakeholders can read it, agents process it
 without translation, and it executes as a test with no second artifact. One format serves the
 business analyst, the developer, the tester, and the model. Keeping it on pages rather than only
@@ -605,7 +605,7 @@ for user-visible flows. The scenario-to-test mapping and tier rationale are reco
 assertions are not automatically repeated at every tier. All promised acceptance cases and
 required coverage remain due before acceptance. Testing starts from those scenarios and tests,
 then applies broader strategies to find what the requirement did not say. Each gap becomes a
-question on the ticket and a proposed scenario on its feature page.
+question on the ticket and a proposed scenario in its authoring source.
 *Why:* the implementer must know the behavior works, and independent examination must challenge
 the assumptions. Early real collaborators expose mistaken boundaries and setup sooner than
 expanding private tests first. Test volume does not establish runnable progress.

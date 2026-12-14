@@ -8,11 +8,11 @@ summary: >
   its id and is marked retired.
 anchor: optional
 inputs:
-  - The doctrines page as it is now
+  - The doctrine source as it is now
   - "The evidence for the change: a conflict a step raised (G-57), a /aa-pd-check-doctrines report, or what users, support, or production showed"
   - The open tickets, approved scenarios, and decision records that cite the doctrine being changed
 artifacts:
-  - name: Amended doctrines page
+  - name: Amended doctrine source
     location: the Overview section under the project's knowledge root
     acceptance:
       - A new doctrine takes the next free D-nn id; no id is reused or renumbered

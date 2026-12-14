@@ -7,10 +7,10 @@ summary: >
   references the ticket, following the confirmed plan.
 anchor: required
 inputs:
-  - The anchor ticket and its scenarios, pulled from their feature pages into the feature files (G-54)
+  - The anchor ticket and its scenarios, generated from their requirement sources into the feature files (G-54)
   - The confirmed implementation plan and tasks
   - The current code, read before it is changed
-  - What changed in the linked feature pages, their feature files, and the files the plan names since the ticket was planned (O-13)
+  - What changed in the linked requirement sources, their feature files, and the files the plan names since the ticket was planned (O-13)
 methodology:
   phase: 2
   steps: ["2.2", "2.3", "2.4"]
@@ -34,12 +34,12 @@ artifacts:
 guidance_sets: [every-step, anchored-step, code-change, test-writing]
 guidance: [G-05, G-17, G-20, G-30, G-32, G-43, G-48, G-49, G-51]
 guidance_inline:
-  - Check the ticket against the repository and the pages before anything else. Compare the page versions recorded on the ticket with the pages' current versions, and diff from the recorded revision to the head, filtered to the feature files and the files the plan names; record the result on the ticket, and send a conflict back to refinement rather than building on it (O-13).
+  - Check the ticket against the repository and the sources before anything else. Compare the source revisions recorded on the ticket with the current source revisions, and diff from the recorded revision to the head, filtered to the feature files and the files the plan names; record the result on the ticket, and send a conflict back to refinement rather than building on it (O-13).
   - Establish meaningful failing behavior, then evolve tests and code together; exercise the named real collaborator after the first focused behavior before broad private test expansion (G-60).
   - Control what varies. Inject or freeze time, seed randomness, own the test data, and fake or containerise external dependencies; a test with a sleep or a live call in it is not finished (O-23).
   - Checkpoint coherent changes under existing explicit task commit authorization (G-40); a focused green test does not require another permission round.
   - Record routine adjustments within the approved brief and continue; renew approval before dependent work for material requirement, scope, public contract, schema/wire, dependency or authority changes (G-08).
-  - Never edit a feature file. A scenario found wrong or missing while building is converted to the page format with ConvertTo-FeaturePage and proposed on its feature page for its owner to approve; the repository gets it only by pulling the page once it is Approved (G-18).
+  - Never edit a feature file. Propose corrections as Drafts under the ticket and regenerate after approval (G-18).
   - Do not widen the change. Adjacent problems become tickets, not fixes on this branch; every hunk on the branch names the ticket, scenario, or decision it serves (O-19).
   - Change a dependency with the package manager, never by editing a version in a file. If the tool refuses, the refusal goes on the ticket; it is not bypassed (O-22).
   - "Ship the change with what it needs to run: the migration, the new configuration key in every template, the updated runbook. A change that works on your machine because of a file only you have is not done (O-16)."

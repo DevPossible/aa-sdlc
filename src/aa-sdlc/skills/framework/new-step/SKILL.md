@@ -18,6 +18,13 @@ creates all of it or none of it.
 Run only in the aa-sdlc repository. Confirm `src/aa-sdlc/workflow/steps/` exists; otherwise
 stop and say so.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+In this SDK edit requirements and governance under ldl/. Regenerate registries before skills, agents and website content.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Inputs to gather
 
 1. The discipline it belongs to (an id from `src/aa-sdlc/workflow/disciplines/`).
@@ -56,7 +63,7 @@ stop and say so.
    `name` equal to the id, a one-sentence `description`, and an `aa:` block whose `requires`
    equals the step's `requires` and whose `guidance` equals the step's `guidance`. Body: a
    heading with the command, the precondition, inputs to gather, a numbered procedure that
-   begins with reading the anchor ticket and pulling the feature pages it links to (G-54) when
+   begins with reading the anchor ticket and verifying the requirement sources it links to (G-54) when
    anchor is required and ends with updating it,
    the artifacts and their locations, and a report section. Cite guidance by id.
 8. **Draft the feature** in `ldl/requirements/<discipline>/<id>.requirements.ton`
@@ -84,7 +91,7 @@ Read these guidance sets before starting; each is one file, installed beside thi
 - Name the step by the work, in the imperative, unique across all disciplines: implement, not development-work; fix-bug, not bugfix. The id is the last segment of the command and the skill folder name, so it cannot change later.
 - Guidance names categories, never tools (T-01). If the step needs a tool category, declare the requirement and cite it; if it needs a specific tool, the step belongs in a plugin.
 - Promote guidance to an id only when a second step shares it; otherwise keep it inline on the step. Do not create G-nn ids speculatively.
-- Check every anchor: a step with anchor required must read the ticket and pull the feature pages it links to first (G-22, G-54) and update it last (G-12); write both into the skill body.
+- Check every anchor: a step with anchor required must read the ticket and verify the requirement sources it links to first (G-22, G-54) and update it last (G-12); write both into the skill body.
 - Run the validator before regenerating the review; a step the validator rejects is not added.
 
 ## Report

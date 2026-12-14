@@ -13,14 +13,21 @@ aa:
 
 Work through what could go wrong with the architecture from an attacker's view, decide which threats matter, and turn each mitigation into a security requirement as a scenario and a ticket.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Check scope and access to source and evidence. Propose mitigations as Drafts without publishing sensitive details.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
 - The system architecture and technology stack document
-- The feature pages the epic links to, pulled as feature files, for data flows and trust boundaries
+- The requirement sources the epic links to, exported as feature files, for data flows and trust boundaries
 - Organisational security standards from the enterprise scope, if any
 
 ## Procedure
@@ -33,12 +40,9 @@ yourself, treating every boundary as an attacker would.
 Installed agents alone grant no delegation authority. Label a fallback as self-review and
 never substitute it for independent acceptance that the project requires.
 
-1. **Anchor and pull.** Read the epic and pull the feature pages it links to: their Approved
-   scenarios into the features folder, and the page versions recorded on the epic (G-54). For a
-   documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1 -KnowledgeRoot
-   <folder> -FeaturesRoot <features>`; otherwise read each page and convert it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the epic's knowledge
-   base page, the system architecture, the technology stack document, and the pulled feature
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the epic's knowledge
+   base page, the system architecture, the technology stack document, and the generated feature
    files (G-22), and note any organisational security standards in scope. Where the architecture
    does not show a boundary or a data flow that the scenarios imply, record the gap as a question
    on the epic (G-16) and model what is known.
@@ -57,14 +61,12 @@ never substitute it for independent acceptance that the project requires.
 5. **Write the threat model** in the knowledge base: assets, boundaries and flows, threats with
    their rating and decision, and the decision records it cites. Link it from the epic and link
    back (G-26).
-6. **Turn every mitigation into a scenario on a feature page.** Write each as a testable Draft
-   scenario on the feature page it belongs to, under the project's own knowledge root, or on a
+6. **Turn every mitigation into a scenario on a requirement source.** Write each as a testable Draft
+   scenario on the requirement source it belongs to, under the project's own knowledge root, or on a
    new page in the Requirements section where none fits (G-53, G-55): a given, a hostile action,
    and an observable outcome such as a rejected request and a logged event. "Validate input" is
-   not a requirement. Leave the id cell empty and assign ids on the page (G-49); for a
-   documents-folder knowledge base run `scripts/aa-sdlc/Add-FeatureId.ps1 -KnowledgeRoot
-   <folder>`. Tag each scenario with its ticket and link the ticket to the page (G-19). Never
-   write the feature file by hand; the scenario reaches the repository when the page's owner
+   not a requirement. Assign unique public IDs (G-49). Tag each scenario with its ticket and link the ticket to the page (G-19). Never
+   write the feature file by hand; the scenario reaches the repository when the requirement owner
    approves it and the page is pulled (G-18).
 7. **Raise a ticket for each mitigation** in the configured ticket project, as a child of the
    epic, linked to its scenario (G-27, G-26). Each is something a person or an agent can build
@@ -82,7 +84,7 @@ never substitute it for independent acceptance that the project requires.
 - Every trust boundary and data flow in the architecture is considered
 - Every threat is rated and has a decision: mitigate, accept, or transfer, with a reason
 
-**Security requirements** in the feature pages in the knowledge base as scenarios, and the backlog as tickets. Done when:
+**Security requirements** in the configured requirements source as scenarios, and the backlog as tickets. Done when:
 
 - Every mitigation is a scenario a test can verify and a ticket someone can build
 
@@ -97,8 +99,8 @@ Read these guidance sets before starting; each is one file, installed beside thi
 *For this step:*
 
 - **G-16** State assumptions and unverified claims explicitly, and put unresolved questions on the anchor ticket.
-- **G-18** Change a requirement on its feature page in the knowledge base, under the ticket that asks for it, then pull the page into the repository. Never edit a feature file by hand; a change found while building is converted to the page format and proposed on the page for its owner to approve.
-- **G-19** Tag every Approved scenario on its feature page with the ticket that asked for it, and link the ticket to the page and the scenario ids.
+- **G-18** Change behavior in the configured source under its ticket. In LDL mode propose Draft scenarios in the requirements workspace, obtain review of the exact digest and regenerate. In pages mode propose the change on the feature page and pull it after approval. Never edit generated files.
+- **G-19** Record the real ticket and approval reference on each newly Approved scenario. Link the ticket to its public IDs and reviewed revision. In pages mode tag the scenario on the page.
 - **G-41** Write every significant decision, technical, product, or process, as a decision record the moment it is made: one screen, numbered next in the repository's sequence, dated, with context, options considered, decision, and consequences, linked from the anchor ticket. Never edit an accepted record; supersede it with a new one that links back.
 - Follow the data. Start from what is valuable and trace how it moves; threats appear at every boundary it crosses.
 - Accept explicitly. An accepted risk with a named owner and a reason is a decision; an unmentioned risk is a surprise.

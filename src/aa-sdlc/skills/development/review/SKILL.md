@@ -13,14 +13,21 @@ aa:
 
 Review an identified candidate against its ticket, scenarios, brief and conventions; record actionable findings on its authorized merge request or local review record.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Compare the trusted base with the candidate and independently reviewed snapshot. Flag changed behavior retaining its old approval even when generation passes.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
 - The identified candidate and diff, with its merge request or authorized local review record
-- The ticket, its scenarios pulled from their feature pages, and the implementation plan
+- The ticket, its scenarios generated from their requirement sources, and the implementation plan
 - The feature files on the branch
 - The build and test results for the branch
 
@@ -34,11 +41,8 @@ money, schema/wire parsing, lifetime/quiescence, and race invariants with concre
 cases where applicable; do not turn every private helper into another predevelopment approval.
 When remote review is outside scope, record findings against the local candidate and ticket.
 
-1. **Read the purpose before the diff.** Pull the feature pages the ticket links to (G-54): their
-   Approved scenarios into the features folder as feature files with their provenance header.
-   With a documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1
-   -KnowledgeRoot <folder> -FeaturesRoot <features>`; with a knowledge base, read each page and
-   convert it with `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the
    ticket, its scenarios, and its plan. A diff reviewed without its purpose is proofread, not
    reviewed. A scenario whose page moved on since the branch pulled it is a finding: the branch
    was built against a requirement that is no longer the one agreed.
@@ -46,12 +50,8 @@ When remote review is outside scope, record findings against the local candidate
    tiers, or validate a still-current independently executed combined-candidate run for the
    same scope (G-59). Record its executor and independence; author-only results do not replace
    required independent proof. Keep actual output and do not trust a green badge. Run the
-   feature-file check on the branch (G-56): `scripts/aa-sdlc/Test-FeatureProvenance.ps1
-   -FeaturesRoot <features>` for any knowledge base, or `scripts/aa-sdlc/Sync-FeatureFiles.ps1
-   -KnowledgeRoot <folder> -FeaturesRoot <features> -Check` for a documents-folder one, and
-   quote its output. A feature file that fails it, with no provenance header, a checksum that
-   does not match, or no page that generates it, is a blocking finding: the fix is to change the
-   page and pull it, never to edit the file.
+   feature-file check on the branch (G-56) for the project mode, and
+   quote its output. Any failed provenance check blocks the change. Review the source and regenerate.
    For local work-in-progress integration, run the affected build/lint and relevant tiers on
    the combined candidate with real collaborators. One independently executed candidate gate
    can serve both reviewer and integrator; record exact source/dependency identity and output.
@@ -93,7 +93,7 @@ When remote review is outside scope, record findings against the local candidate
 - A manifest changed without its lock file, or a lock file edited by hand, is a blocking finding (O-22)
 - A test that depends on order, real time, unseeded randomness, shared state, or a live dependency, or a retry added to a test, is a blocking finding (O-23)
 - A setting in the wrong place, an endpoint in the application configuration or a timeout in an environment file, is a finding (O-25)
-- A feature file that fails the feature-file check (no provenance header, a checksum mismatch, or no page that generates it) is a blocking finding; the fix is to change the page and pull it (G-56)
+- A failed provenance check blocks the change until the reviewed source and generated output agree (G-56)
 - The review says what it did not check
 
 ## Guidance
@@ -118,7 +118,7 @@ Read these guidance sets before starting; each is one file, installed beside thi
 - **G-59** Keep one proportionate evidence index on the ticket or its linked durable record: candidate and dependency identity, executor and independence, requirement/environment identity, commands and actual results, required coverage, findings and owned-resource cleanup. One independently executed combined-candidate gate may serve reviewer and integrator for its named scope; reference unchanged proof, rerun affected proof when relevant inputs or evidence validity changes, and never relabel scoped integration as full branch finish or release.
 - Read the ticket and scenarios before the diff. A diff reviewed without its purpose is proofread, not reviewed.
 - Independently execute the candidate's affected gate, or reference a still-valid independently observed combined-candidate run for that same scope (G-59); author-only results cannot replace required independent proof.
-- Run the feature-file check on the branch every time. A feature file with no provenance header, a checksum that does not match, or no page that generates it was not pulled from the knowledge base; it blocks the change until the page is changed and pulled (G-56).
+- Verify the configured provenance on the candidate and record the actual result.
 - Blocking findings are about correctness, security, and the requirement. Style is the formatter's and linter's job, never a review comment (O-21); if a style issue reached review, the finding is that the tools did not run.
 - Check the commit messages as well as the diff. A commit that does not follow the configured format is a non-blocking finding that names the pattern (O-14).
 - Report faithfully: "approved" means every scenario has a passing test that you saw run.

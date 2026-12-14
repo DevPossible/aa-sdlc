@@ -18,8 +18,8 @@ artifacts:
       - The ticket project was checked against R-41 and R-43 as soon as it was confirmed, before any other fix
       - Where the ticket project is shared, conventions.ticket.filter selects this project's tickets, and no shared workflow or board was changed without its owner's consent (T-14)
       - The project's own root page is recorded as conventions.knowledge.root, or the documents folder's knowledge folder is recorded as the knowledge base (R-03)
-      - Feature files that existed before the pages were offered for seeding as pages and pulled back with provenance headers, or R-46 is listed as unmet
-      - The product's doctrines are on a page in the Overview section, drafted from the project's code, documents, decision records, and tickets or asked for where there was nothing to read, holding only what the user confirmed; or R-48 is listed as unmet
+      - Existing behavior is reconciled against the configured authoring source or R-46 is listed as unmet
+      - The product's doctrines are linked from a page in the Overview section, drafted from the project's code, documents, decision records, and tickets or asked for where there was nothing to read, holding only what the user confirmed; or R-48 is listed as unmet
       - The stack is recorded in the project config, inferred from the repository or answered by the user in a survey
       - Every category the framework and the stack prescribe has a tool recorded under tools, chosen by the user, or is recorded as having none
       - Every recorded tool is installed on this machine at its minimum version, or its install was declined and is listed

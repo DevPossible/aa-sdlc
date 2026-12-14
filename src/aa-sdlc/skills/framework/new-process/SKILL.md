@@ -17,6 +17,13 @@ enforced (T-03): every step in it still runs alone.
 Run only in the aa-sdlc repository. Confirm `src/aa-sdlc/workflow/processes/` exists;
 otherwise stop and say so.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+In this SDK edit requirements and governance under ldl/. Regenerate registries before skills, agents and website content.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Inputs to gather
 
 1. The goal the process serves, and where it starts and ends.
@@ -30,7 +37,7 @@ otherwise stop and say so.
 2. **Reuse before inventing.** For each step in the list, check
    `src/aa-sdlc/workflow/steps/`. A process is an ordering, not an owner; use the existing
    step even if it belongs to another process.
-3. **Create missing steps first** by following `src/aa-sdlc/skills/fw/new-step/SKILL.md` in
+3. **Create missing steps first** by following `src/aa-sdlc/skills/framework/new-step/SKILL.md` in
    full for each. Do not write the process until every step exists.
 4. **Refuse gating steps.** If a proposed step exists only to check that an earlier step ran,
    remove it and cite T-03. The exit condition, not a gate, says what done looks like.

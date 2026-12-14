@@ -13,23 +13,27 @@ aa:
 
 Decide the shape of the system for an epic or initiative: components, boundaries, integrations, data, and the technology stack, each with the reason. Produces the architecture and the decision records that back it.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Trace impacted governance and public IDs before proposing a new decision or requirement. Preserve prior decisions.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
-- The feature pages the epic links to, pulled as feature files, and the technical constraints document
+- The requirement sources the epic links to, exported as feature files, and the technical constraints document
 - The existing architecture and decision records
 - Organisational standards from the enterprise or team scope
 
 ## Procedure
 
-1. **Anchor and pull.** Read the epic and pull the feature pages it links to: their Approved
-   scenarios into the features folder, and the page versions recorded on the epic (G-54). For a
-   documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1 -KnowledgeRoot
-   <folder> -FeaturesRoot <features>`; otherwise read each page and convert it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the pulled feature
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the generated feature
    files, the technical constraints document, the existing architecture and decision records,
    and any organisational standards in scope (G-22). Where the scenarios are thin or contradict
    each other, write the questions on the epic (G-16) rather than architecting around a guess.

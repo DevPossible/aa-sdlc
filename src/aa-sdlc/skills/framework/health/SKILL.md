@@ -17,6 +17,13 @@ blocks, and it changes nothing: no file, no ticket, no page, no install. If a pr
 to create or install something to succeed, the requirement is unmet and `/aa-fw-init` is the
 remedy.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+For R-46 and R-47 inspect the manifest, run the read-only check and verify staged and CI invocation. For R-48 inspect project governance and its linked Overview. Report drift without changing files.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Procedure
 
 1. **Find the install.** Locate the installed content package: the harnesses the project and
@@ -62,10 +69,7 @@ remedy.
    name that exists proves nothing if two life-cycle states share it or no move reaches it. To
    check the project's tools (R-44, R-45), read `stack` and `tools` in the project config, find a
    tool for every category each language needs, and run each tool's check command, comparing the
-   version it prints with the one listed. To check the feature files (R-46), run
-   `scripts/aa-sdlc/Test-FeatureProvenance.ps1` over the features folder, and where the
-   documents folder is the knowledge base, run `scripts/aa-sdlc/Sync-FeatureFiles.ps1` with
-   its check switch; neither changes anything. Every probe of the ticket system or the knowledge base reads only this project's:
+   version it prints with the one listed. For R-46 use the configured read-only check (G-56). Every probe of the ticket system or the knowledge base reads only this project's:
    its tickets through `conventions.ticket.filter` and its pages under
    `conventions.knowledge.root`, never the whole ticket project or space (T-14, G-55). A file
    that exists proves nothing on its own. Time-box any probe that could hang; a probe that cannot complete

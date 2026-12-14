@@ -7,9 +7,9 @@ summary: >
   conflict with which doctrine or non-goal, and which doctrines nothing cites. Change nothing.
 anchor: none
 inputs:
-  - The doctrines page
+  - The doctrine source
   - The open tickets in the ticket project, through the project's ticket filter
-  - The approved scenarios on the feature pages under the project's knowledge root
+  - The approved scenarios on the requirement sources under the project's knowledge root
   - The decision records
 artifacts:
   - name: Doctrine conflict report

@@ -13,25 +13,28 @@ aa:
 
 Capture what stakeholders need, as they say it and as they mean it. Produces the initial requirements as draft scenarios and a question log of everything not yet answered.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Capture needs as Draft scenarios with permanent public IDs and observable steps. Link open questions and the review page to the epic.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
 - The anchor epic and its outcome
 - Stakeholder input: a conversation, a transcript, a document, or a session with the user
-- Existing system documentation and the project's feature pages
+- Existing system documentation and the project's requirement sources
 - Any screenshot or mock-up offered as the request, treated as evidence rather than as the requirement (O-15)
 
 ## Procedure
 
-1. **Anchor.** Read the anchor epic and its outcome, its linked scenarios, and its knowledge
-   base page (G-22). Pull the feature pages the epic links to: their Approved scenarios into the
-   features folder and the page versions onto the epic (G-54), with
-   `scripts/aa-sdlc/Sync-FeatureFiles.ps1 -KnowledgeRoot <folder> -FeaturesRoot <features>` for a
-   documents-folder knowledge base, or by reading each page and converting it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the existing feature
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the existing feature
    pages under the project's own root and the system documentation for the area, so a need
    already stated is recognised rather than written twice; read nothing from another project's
    pages as this project's (G-55).
@@ -39,18 +42,8 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
    the user. If it arrives as a screenshot or mock-up, treat it as a witness, not a
    specification: write the goals and scenarios it implies and log what it does not show as
    questions (G-35, O-15). The mock-up is regenerated from the confirmed scenarios later.
-3. **Write it as Gherkin from the first pass.** Capture each stated need as a Draft scenario on
-   a feature page in the knowledge base, at `<project root>/Requirements/<topic>/<feature>`, in
-   the page format (O-01, T-12): the feature table, then a scenario table and step table per
-   scenario, tagged with the epic, with the business objectives and scope boundaries in the
-   feature's description. Where no knowledge base is in scope, the page is a markdown file at
-   `docs/knowledge/Requirements/<topic>/<feature>.md` in the same format. Create and change
-   pages only under the project's own root (G-55). Leave the id cell of a new feature or
-   scenario empty and assign the ids once the page is written: run
-   `scripts/aa-sdlc/Add-FeatureId.ps1 -KnowledgeRoot <folder>` for a documents-folder knowledge
-   base, or give each the next free id on the page yourself (G-49). Never write a feature file:
-   the repository gets a scenario by pulling its page once the scenario is Approved (G-18). A
-   need that is out of scope is recorded as an explicit non-requirement, not dropped.
+3. **Record Draft behavior.** Use the configured source and stable public IDs (G-49). Capture
+   observable Given, When and Then steps. Preserve exclusions and link questions to the epic.
 4. **Ask the confirming question, not the leading one.** Where the input is ambiguous, ask
    "What happens when X?" rather than "So when X happens you need Y?", and record the answer as
    a scenario or as a question.
@@ -58,21 +51,21 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
    question, not an assumption. Put every question in the question log on the anchor epic with
    its context and an owner (G-16).
 6. **Check where the truth lives.** Every stated need is now a scenario or an explicit
-   non-requirement on a feature page; nothing lives only in the ticket, a feature file, or the
+   non-requirement on a requirement source; nothing lives only in the ticket, a feature file, or the
    conversation. A requirement found only in the ticket, or in a feature file no page generates,
    is raised as a conflict, never absorbed (G-18).
-7. **Update the epic and present the change.** Link the epic to each feature page and its
-   scenario ids, and each page back (G-19, G-26). Update the epic with what was captured, the
+7. **Update the epic and present the change.** Link the epic to each requirement source and its
+   scenario ids, and each source back (G-19, G-26). Update the epic with what was captured, the
    question log, and what remains (G-12). Where the pages are in the documents folder, stage the
    new and changed pages and present the summary with a Conventional Commit message; honor existing explicit task commit authorization (O-17, G-40). Then report.
 
 ## Artifacts
 
-**Initial requirements** in the knowledge base, as Draft scenarios on feature pages under the project's Requirements section (in the documents folder where no knowledge base is in scope), tagged with the epic. Done when:
+**Initial requirements** in the configured requirements source as Draft scenarios, tagged with the epic. Done when:
 
 - Every stated need is a scenario or an explicit non-requirement
 - Business objectives and scope boundaries appear in the feature description
-- Every feature and scenario has its id, and the epic links to each page and its scenario ids
+- Every feature and scenario has its id, and the epic links to each source and its scenario ids
 
 **Question log** in the anchor epic, as open questions. Done when:
 
@@ -89,12 +82,12 @@ Read these guidance sets before starting; each is one file, installed beside thi
 *For this step:*
 
 - **G-16** State assumptions and unverified claims explicitly, and put unresolved questions on the anchor ticket.
-- **G-18** Change a requirement on its feature page in the knowledge base, under the ticket that asks for it, then pull the page into the repository. Never edit a feature file by hand; a change found while building is converted to the page format and proposed on the page for its owner to approve.
-- **G-19** Tag every Approved scenario on its feature page with the ticket that asked for it, and link the ticket to the page and the scenario ids.
+- **G-18** Change behavior in the configured source under its ticket. In LDL mode propose Draft scenarios in the requirements workspace, obtain review of the exact digest and regenerate. In pages mode propose the change on the feature page and pull it after approval. Never edit generated files.
+- **G-19** Record the real ticket and approval reference on each newly Approved scenario. Link the ticket to its public IDs and reviewed revision. In pages mode tag the scenario on the page.
 - **G-35** Start every requirement from written goals: the outcome, then the scenarios. When a screenshot or mock-up arrives first, treat it as evidence of what someone wants: write the goals and scenarios it implies, record what it does not show as questions on the ticket, get them confirmed, and only then produce a mock-up from them.
-- **G-49** Give every feature a stable id (F-nnn) and every scenario one derived from it (F-nnn-nn), assigned on its feature page once and never renumbered or reused; tag or name every automated test with the ids of the scenarios it proves, so coverage is the set of scenario ids that at least one test names.
+- **G-49** Give every feature a stable ID (F-nnn) and each scenario a derived ID (F-nnn-nn). Check retired IDs before allocation. Never renumber or reuse IDs. Name each scenario in the test that proves it and record the result for the tested revision.
 - **G-57** Before writing or approving an outcome, a scenario, an architecture, a decision record, an order of the backlog, or a merge request, read the product's doctrines and check the work against each doctrine and non-goal, and cite the doctrine it serves or is bounded by (`D-nn`). When the work conflicts with one, name the doctrine and the conflict and do not go on with that part until the user decides: change the work, or propose an amendment (G-58). Never absorb a conflict silently. Where there are no doctrines, say the check was made against nothing.
-- Write it as Gherkin from the first pass. A requirement captured in prose has to be translated later and loses something each time; a Draft scenario on a feature page can be wrong in a way everyone can see, and the repository gets it only once it is Approved.
+- Write it as Gherkin from the first pass. A requirement captured in prose has to be translated later and loses something each time; a Draft scenario on a requirement source can be wrong in a way everyone can see, and the repository gets it only once it is Approved.
 - Ask the confirming question, not the leading one. "So when X happens you need Y?" invites agreement; "What happens when X?" invites the truth.
 - Record what was not said. Silence on error cases, permissions, and edge conditions is a question, not an assumption.
 - A picture is a witness, not a specification. When the request arrives as a screenshot or mock-up, write the goals and scenarios it implies, log what it does not show as questions, and let the mock-up be regenerated from the confirmed scenarios later (O-15).

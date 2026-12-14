@@ -13,9 +13,16 @@ aa:
 
 Establish how the system behaves under expected and peak load against stated targets, record the baseline, and raise tickets where targets are missed.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Select Approved public IDs from the full manifest. Link actual runner evidence, distinguish omissions and propose gaps as Drafts.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
@@ -24,16 +31,13 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
 
 ## Procedure
 
-1. **Anchor, pull, and check the targets.** Read the ticket and pull the feature pages it links
-   to: their Approved scenarios into the features folder, and the page versions recorded on the
-   ticket (G-54). For a documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1
-   -KnowledgeRoot <folder> -FeaturesRoot <features>`; otherwise read each page and convert it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the pulled scenarios,
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the approved scenarios,
    the technical constraints, and the ticket's knowledge base page. Write down every performance
    target as a number with its condition: the load, the data volume, and the percentile it
    applies to. A target with no number is a question to the ticket owner on the ticket, and
    nothing is run against it until it has one; "fast" is not a target. If the ticket records a
-   revision or page versions, compare them with the head and the pages now, and record what
+   revision or source revisions, compare them with the head and the pages now, and record what
    changed (O-13).
 2. **Stand up the environment and record it before measuring.** Start the system and its
    dependencies from the repository's container definitions where the stack allows, otherwise

@@ -1,6 +1,6 @@
 ---
 name: generate-tests
-description: "Start from the scenarios and the tests Development wrote, then apply general testing strategies to find and test what the requirement did not say. Every gap becomes a question on the ticket and a Draft scenario on the feature page."
+description: "Start from the scenarios and the tests Development wrote, then apply general testing strategies to find and test what the requirement did not say. Every gap becomes a question on the ticket and a Draft scenario on the requirement source."
 aa:
   discipline: testing
   step: generate-tests
@@ -11,11 +11,18 @@ aa:
 
 # /aa-qa-generate-tests
 
-Start from the scenarios and the tests Development wrote, then apply general testing strategies to find and test what the requirement did not say. Every gap becomes a question on the ticket and a Draft scenario on the feature page.
+Start from the scenarios and the tests Development wrote, then apply general testing strategies to find and test what the requirement did not say. Every gap becomes a question on the ticket and a Draft scenario on the requirement source.
+
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Select Approved public IDs from the full manifest. Link actual runner evidence, distinguish omissions and propose gaps as Drafts.
+Page-specific instructions apply only to `pages` or an absent setting.
 
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
@@ -34,13 +41,10 @@ work.
 Installed agents alone grant no delegation authority. Label a fallback as self-review and
 never substitute it for independent acceptance that the project requires.
 
-1. **Anchor, pull, and check currency.** Read the ticket and pull the feature pages it links to:
-   their Approved scenarios into the features folder, and the page versions recorded on the
-   ticket (G-54). For a documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1
-   -KnowledgeRoot <folder> -FeaturesRoot <features>`; otherwise read each page and convert it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Then read the pulled
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Then read the generated
    scenarios and the test strategy for the epic. Confirm the change Development made for the
-   ticket is at the head; if the ticket records a revision or page versions, compare them with
+   ticket is at the head; if the ticket records a revision or source revisions, compare them with
    the head and the pages now, and record what changed on the ticket (O-13). Run the tiers the
    ticket touches from the root test script and keep the output as the starting point (G-04).
 2. **Read Development's tests and say what they cover.** For each scenario, list the unit,
@@ -53,9 +57,8 @@ never substitute it for independent acceptance that the project requires.
    interaction sequences (G-21).
 4. **Sort every finding before writing a test.** Behaviour a scenario states but no test proves
    is a test to write. Behaviour the code has that no scenario states is a question on the
-   ticket and a Draft scenario proposed on its feature page, tagged with the ticket, with its id
-   cell left empty for G-49 to fill (G-07, G-19); for a documents-folder knowledge base run
-   `scripts/aa-sdlc/Add-FeatureId.ps1 -KnowledgeRoot <folder>`. The feature file is never
+   ticket and a Draft scenario proposed in its requirement source, tagged with the ticket, with its id
+   cell left empty for G-49 to fill (G-07, G-19). The feature file is never
    edited; the scenario reaches the repository when its owner approves it and the page is pulled
    again (G-18). Propose it only on a page under the project's own knowledge root (G-55). A gap
    is never left as a comment in test code.
@@ -83,9 +86,9 @@ never substitute it for independent acceptance that the project requires.
 - Adds tests for boundaries, state transitions, error and recovery paths, concurrency, and realistic interaction sequences where relevant
 - Does not duplicate Development's tests
 
-**Gaps as scenarios and questions** in the feature pages in the knowledge base and the anchor ticket. Done when:
+**Gaps as scenarios and questions** in the configured requirements source and the anchor ticket. Done when:
 
-- Every behaviour found that the requirement did not specify is a question on the ticket and a Draft scenario proposed on its feature page
+- Every behaviour found that the requirement did not specify is a question on the ticket and a Draft scenario proposed in its requirement source
 
 ## Guidance
 
@@ -99,14 +102,14 @@ Read these guidance sets before starting; each is one file, installed beside thi
 *For this step:*
 
 - **G-07** Write business-facing behaviour as Gherkin scenarios in the features folder before the change, and technical behaviour as executable tests alongside it.
-- **G-18** Change a requirement on its feature page in the knowledge base, under the ticket that asks for it, then pull the page into the repository. Never edit a feature file by hand; a change found while building is converted to the page format and proposed on the page for its owner to approve.
-- **G-19** Tag every Approved scenario on its feature page with the ticket that asked for it, and link the ticket to the page and the scenario ids.
-- **G-21** Start from the scenarios pulled from the feature pages, then apply general testing strategies (boundaries, state transitions, error and recovery paths, concurrency, realistic user interaction sequences) to find what the requirement did not say. Record each gap as a question on the ticket and a Draft scenario proposed on its feature page, never in the feature file.
-- **G-49** Give every feature a stable id (F-nnn) and every scenario one derived from it (F-nnn-nn), assigned on its feature page once and never renumbered or reused; tag or name every automated test with the ids of the scenarios it proves, so coverage is the set of scenario ids that at least one test names.
+- **G-18** Change behavior in the configured source under its ticket. In LDL mode propose Draft scenarios in the requirements workspace, obtain review of the exact digest and regenerate. In pages mode propose the change on the feature page and pull it after approval. Never edit generated files.
+- **G-19** Record the real ticket and approval reference on each newly Approved scenario. Link the ticket to its public IDs and reviewed revision. In pages mode tag the scenario on the page.
+- **G-21** Start from the approved scenarios from the configured source, then apply general testing strategies (boundaries, state transitions, error and recovery paths, concurrency, realistic user interaction sequences) to find what the requirement did not say. Record each gap as a question on the ticket and a Draft scenario proposed in its source, never in the feature file.
+- **G-49** Give every feature a stable ID (F-nnn) and each scenario a derived ID (F-nnn-nn). Check retired IDs before allocation. Never renumber or reuse IDs. Name each scenario in the test that proves it and record the result for the tested revision.
 - Read Development's tests first and say what they cover. Your job starts where theirs stops.
 - Test the seams. The boundaries between components, between tiers, and between the system and its dependencies are where the requirement was vaguest.
 - Every test you add runs alone and in any order with the same result. Control time, randomness, state, and dependencies; never lean on another test having run first (O-23).
-- A Draft scenario on the feature page is a real scenario awaiting an answer; it reaches the repository only when its owner approves it. Do not leave gaps as comments in test code, and never add them to a feature file (G-18).
+- A Draft scenario on the requirement source is a real scenario awaiting an answer; it reaches the repository only when its owner approves it. Do not leave gaps as comments in test code, and never add them to a feature file (G-18).
 
 ## Report
 

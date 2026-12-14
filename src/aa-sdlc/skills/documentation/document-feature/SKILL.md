@@ -13,23 +13,27 @@ aa:
 
 Write or update the user-facing and developer-facing documentation for a ticket, from its scenarios and its implementation, in the places the project keeps each kind.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Link generated review pages and request corrections through the Draft workflow.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check requirement currency under G-54. Pull instructions below apply only when the snapshot changed or currency is unknown. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
+Read the ticket, linked scenarios and supporting context (G-22). Verify the source revision and evidence under G-54. If no ticket system is reachable, record the anchor and artifacts locally, say so, and continue (T-05, T-10).
 
 ## Inputs
 
-- The ticket, its feature pages and their scenarios, and the merged change
+- The ticket, its requirement sources and their scenarios, and the merged change
 - The project's documentation locations from the config or knowledge base
 
 ## Procedure
 
-1. **Anchor, pull, and check currency.** Read the ticket and pull the feature pages it links to:
-   their Approved scenarios into the features folder, and the page versions recorded on the
-   ticket (G-54). For a documents-folder knowledge base run `scripts/aa-sdlc/Sync-FeatureFiles.ps1
-   -KnowledgeRoot <folder> -FeaturesRoot <features>`; otherwise read each page and convert it with
-   `ConvertFrom-FeaturePage` from `scripts/aa-sdlc/AaFeatures.psm1`. Read the merged change and
-   confirm it is at the head; if the ticket records a revision or page versions, compare them
+1. **Check the source.** Read the anchor, linked scenarios and supporting context. Verify the
+   current snapshot using G-54. Read the merged change and
+   confirm it is at the head; if the ticket records a revision or source revisions, compare them
    with the head and the pages now (O-13). If a scenario changed on its page after the change
    merged, document what the page says now and put the difference on the ticket as a question
    (T-12).
@@ -45,7 +49,7 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
    scenarios say and never papers over the gap (T-12).
 4. **Write the user documentation from the scenarios,** for a reader with no context (G-24):
    what the user can now do, how, and what happens when it goes wrong, because that is when
-   documentation is read. The scenarios live on the feature page: link to it, and where the page
+   documentation is read. The scenarios live on the requirement source: link to it, and where the page
    needs explanation, write it as prose around its tables, which the conversion ignores. Never
    restate a scenario in prose, since two copies drift, and never edit a feature file (G-18).
 5. **Write the developer documentation** in the documents folder: where the feature lives, the
@@ -53,7 +57,7 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
    tested at each tier, and how to run those tests from the root test script. Anything a fresh
    clone needs to build and run the feature that is not in the repository is a gap to fix or
    ticket (O-16, G-37).
-6. **Link both ways.** Every page and document links to the ticket and the feature page, and the
+6. **Link both ways.** Every page and document links to the ticket and the requirement source, and the
    ticket and the page link back (G-26).
 7. **Stage and present, then update the ticket.** Stage the documentation changes as one change
    set on a branch that references the ticket, with a docs-typed Conventional Commit message
@@ -62,11 +66,11 @@ Anchor first (G-22). Read the ticket, linked scenarios and knowledge page; check
 
 ## Artifacts
 
-**Feature documentation** in the documents folder for developer docs; the knowledge base's Guides section, around the feature page, or the project's user documentation location for user docs. Done when:
+**Feature documentation** in the documents folder for developer docs; the knowledge base's Guides section, around the requirement source, or the project's user documentation location for user docs. Done when:
 
 - A user can do what the scenarios describe by following the user documentation
 - A developer can find where the feature lives and how it is tested from the developer documentation
-- Linked from the ticket and the feature page, and restates no scenario the page holds
+- Linked from the ticket and the requirement source, and restates no scenario the source holds
 
 ## Guidance
 
@@ -82,7 +86,7 @@ Read these guidance sets before starting; each is one file, installed beside thi
 - **G-53** Put each knowledge base page under the project's own root, in the section its content belongs to (Overview, Requirements, Architecture, Operations, Releases, Guides, or the names the project config maps them to), name a requirement page after its feature and its feature id, and when a page is superseded mark it and link to what replaced it rather than deleting it.
 - Write from the scenarios, verify against the software. The scenarios say what should happen; run the feature to confirm the documentation is describing what does.
 - Document the unhappy path. Users read documentation when something went wrong.
-- Never duplicate a scenario in prose. The feature page holds it; link to the page and write the explanation around it, since two copies drift.
+- Never duplicate a scenario in prose. The requirement source holds it; link to the review and write the explanation around it, since two copies drift.
 
 ## Report
 

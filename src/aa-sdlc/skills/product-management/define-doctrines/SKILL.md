@@ -13,9 +13,16 @@ aa:
 
 Write the product's first set of doctrines with the user: a one-sentence mission, who the product is for, a few doctrines with permanent D-nn ids, and its non-goals, on a page in the Overview section of the knowledge base, holding only what the user confirmed.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Use the product governance library for doctrines and decisions. Link the Overview for narrative, inspect impact and preserve evidence and scoped amendment history.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Anchor
 
-A ticket is optional here. When one is given, read it and its page and pull the feature pages it links to first (G-22, G-54) and write the outcome back to it; when none is, produce the artifacts locally and say so.
+A ticket is optional here. When one is given, read it and its page and verify the requirement sources it links to first (G-22, G-54) and write the outcome back to it; when none is, produce the artifacts locally and say so.
 
 ## Inputs
 
@@ -74,7 +81,7 @@ Read these guidance sets before starting; each is one file, installed beside thi
 - **G-41** Write every significant decision, technical, product, or process, as a decision record the moment it is made: one screen, numbered next in the repository's sequence, dated, with context, options considered, decision, and consequences, linked from the anchor ticket. Never edit an accepted record; supersede it with a new one that links back.
 - **G-53** Put each knowledge base page under the project's own root, in the section its content belongs to (Overview, Requirements, Architecture, Operations, Releases, Guides, or the names the project config maps them to), name a requirement page after its feature and its feature id, and when a page is superseded mark it and link to what replaced it rather than deleting it.
 - **G-58** Change the doctrines only deliberately and from evidence: a conflict G-57 raised, or what users, support, or production showed. Propose each doctrine with the evidence beside it, drawn from the project's code, documents, decision records, and tickets wherever there is anything to read, and write only what the user confirms. Record every amendment after the first set as a decision record that says what changed and why. Give a new doctrine the next `D-nn` id; never reuse or renumber one, and mark a retired doctrine retired rather than deleting it. Never edit a doctrine to fit the requirement in hand.
-- One page, one set. If a doctrines page already exists, stop and recommend /aa-pd-amend-doctrines; this step never overwrites a set.
+- One page, one set. If a doctrine source already exists, stop and recommend /aa-pd-amend-doctrines; this step never overwrites a set.
 - Where there is no proposal, ask one question at a time, in this order. What is the product for, who is it for, what must it always do, and what must it never become.
 - Few and checkable. Push back on a doctrine no requirement could violate, and on more doctrines than anyone will read before deciding; three to seven is usual.
 - Write each doctrine as one sentence a requirement can be checked against, followed by why it holds.

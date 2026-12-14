@@ -22,6 +22,13 @@ project (T-01, T-06).
 A repository. If `aa init` has not been run here, say so and run the equivalent of what it lays
 down as the first proposals (config, folders, root script stubs), with consent.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+Keep the chosen mode. Check LDL 0.9.0 and powershell-yaml, the workspace pair, staged hook and CI. Rehearse a conversion separately before switching an existing project.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Procedure
 
 1. **Run `/aa-fw-health` first** and work only from its report. Every unmet requirement it
@@ -111,16 +118,9 @@ down as the first proposals (config, folders, root script stubs), with consent.
    project's root, not the whole space, and offer to create any of the six sections that is
    missing beneath the root, or to map it to an existing page under the root (R-42); create
    nothing without consent, and never move, rename, or restructure a page outside the root.
-8. **Move requirements that exist only as feature files onto pages** (T-12, R-46). Where the
-   repository's requirements were written as feature files before this project used pages, the
-   files carry no provenance header and no page is their source. Offer, with consent, to seed
-   the pages from them with `scripts/aa-sdlc/ConvertTo-KnowledgePages.ps1`; to upload the
-   pages under the root's Requirements section, or keep them in the documents folder's
-   knowledge folder where that is the knowledge base; to link each story to the pages its
-   scenarios came from; and to pull the feature files back from the pages so each carries its
-   provenance header. Then run `scripts/aa-sdlc/Test-FeatureProvenance.ps1` over the features
-   folder and quote the result. If the user declines, leave the files as they are and list
-   R-46 as unmet.
+8. **Handle existing requirements.** In LDL mode rehearse the conversion offline, review
+   discrepancies and restore a matching snapshot if cutover fails. In pages mode use the legacy
+   page seeding procedure in aa-guidance. Report unresolved R-46 findings.
 9. **For a technology with no skill in scope**, name the technology and list the tech-stack
    plugins that would cover it; the user chooses (R-13).
 10. **Map before you create.** If the repository already has an equivalent of a conventional

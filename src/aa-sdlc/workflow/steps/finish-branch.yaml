@@ -18,7 +18,7 @@ artifacts:
       - Title and description reference the ticket and summarise the change and its tests; every commit on the branch references the ticket (O-19)
       - Changed files are formatted; unrelated files are untouched (G-01); the root build passes with the lint switch (O-21)
       - Full test suite passes on the branch as it will be merged by default; checkpoint mode passes the scoped gate into the integration branch and records the full run owed (O-29)
-      - The feature-file check passes on the branch as it will be merged; every feature file was pulled from its page (G-56)
+      - The feature-file check passes on the branch as it will be merged; each feature matches its authoritative source (G-56)
       - Every commit is a task-owned cohesive Conventional Commit made under explicit user authorization (O-17)
   - name: Ticket transition
     location: the ticket system

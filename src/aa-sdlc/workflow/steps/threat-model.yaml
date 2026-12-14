@@ -9,7 +9,7 @@ summary: >
 anchor: required
 inputs:
   - The system architecture and technology stack document
-  - The feature pages the epic links to, pulled as feature files, for data flows and trust boundaries
+  - The requirement sources the epic links to, exported as feature files, for data flows and trust boundaries
   - Organisational security standards from the enterprise scope, if any
 artifacts:
   - name: Threat model
@@ -18,7 +18,7 @@ artifacts:
       - Every trust boundary and data flow in the architecture is considered
       - "Every threat is rated and has a decision: mitigate, accept, or transfer, with a reason"
   - name: Security requirements
-    location: the feature pages in the knowledge base as scenarios, and the backlog as tickets
+    location: the configured requirements source as scenarios, and the backlog as tickets
     acceptance:
       - Every mitigation is a scenario a test can verify and a ticket someone can build
 guidance_sets: [every-step, anchored-step, repository-write]

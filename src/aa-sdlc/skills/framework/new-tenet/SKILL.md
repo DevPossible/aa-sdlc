@@ -17,6 +17,13 @@ action, citing it from what it governs, and proving nothing already written cont
 Run only in the aa-sdlc repository. Confirm `docs/tenets.md` and `src/aa-sdlc/workflow/`
 exist; otherwise stop and say so.
 
+## Requirements source
+
+Read this project's `aa.config.yaml` first. With `requirements: ldl`, follow the LDL workflow in
+`src/aa-sdlc/skills/aa-guidance/SKILL.md`. Skip page authoring, pulls and header checks.
+In this SDK edit requirements and governance under ldl/. Regenerate registries before skills, agents and website content.
+Page-specific instructions apply only to `pages` or an absent setting.
+
 ## Inputs to gather
 
 1. The principle, in one sentence.

@@ -1038,6 +1038,32 @@
       "outputSha256": "1c3d6b416eda0aac3404129a48b03761af8b1947f0d76c2aaa838746d50b6c01"
     },
     {
+      "feature": "F-095",
+      "path": "framework/ldl-project.feature",
+      "input": "requirements/framework/ldl-project.requirements.ton",
+      "sha256": "7f219d4d468c57377d1c5c9415721e49fc9095ba3782bf197f8a97b8611ead6e",
+      "source": [
+        "F-095-01",
+        "F-095-02",
+        "F-095-03"
+      ],
+      "generated": [],
+      "omitted": [
+        {
+          "id": "F-095-01",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-095-02",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-095-03",
+          "reason": "Draft"
+        }
+      ]
+    },
+    {
       "feature": "F-029",
       "path": "framework/new-discipline.feature",
       "input": "requirements/framework/new-discipline.requirements.ton",
