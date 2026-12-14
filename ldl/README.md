@@ -74,10 +74,15 @@ node $ldl gherkin --workspace ldl/requirements.workspace.ton --strict --out feat
 opinion policies. The two templates preserve section order, public headings
 and references for website generation. Add exactly one slot per new record.
 The governance library is a draft. Its version is independent of the CLI version.
+It holds the numbered decision records, 63 guidance rules, tenets and policies.
+Edit guidance recommendations there and place their slots in `guidance.template.md`.
+Run `./scripts/Sync-Ldl.ps1`, `./scripts/Sync-SkillGuidance.ps1`,
+`./scripts/Sync-Agents.ps1` and `./scripts/Build-DisciplineReview.ps1` in order.
 Existing decision records remain immutable. ADR19, ADR21 and ADR22 link back to
 the originals. ADR22 amends only the timing of full-suite checks in ADR21.
 [ADR23](../docs/decisions/0023-ldl-requirements.md) describes the SDK trial.
-The workflow YAML and guidance registry still own step membership and advice.
+Workflow YAML owns step membership. The guidance registry is a generated view.
+See [ADR24](../docs/decisions/0024-opt-in-ldl.md) for installed projects.
 
 The initial conversion used Git revision `2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f`.
 For example, `git show 2c4c073:docs/knowledge/Requirements/cli/init.md` shows the

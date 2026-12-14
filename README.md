@@ -23,9 +23,9 @@ in [docs/opinions.md](docs/opinions.md).
   every knowledge base has the same six sections.
 - **The shape of a repository** (O-05, O-06, O-07, O-16): one folder layout, four root scripts,
   three test tiers, and everything needed to build and operate the software, versioned.
-- **Requirements** (O-01, O-15, O-20, O-28): Gherkin on knowledge base pages everyone can edit is the
-  source of truth, pulled into the repository per ticket; goals before mock-ups; the simplest design that meets the scenarios;
-  every requirement checked against the product's doctrines.
+- **Requirements** (O-01, O-15, O-20, O-28) come from one project source. Choose editable pages
+  or versioned LDL records. Review behavior against product doctrines and generate Gherkin
+  from Approved scenarios.
 - **Tickets** (O-10, O-13, O-26): five kinds and one life cycle, moved by the steps that produce
   the evidence; a size is grounded in implementation thinking; a waiting ticket is checked
   against the repository before work starts.
@@ -40,7 +40,9 @@ in [docs/opinions.md](docs/opinions.md).
 This SDK authors its own requirements in [LDL](ldl/README.md). Edit the
 [records](ldl/requirements/) and run `./scripts/Sync-Ldl.ps1`. The same revision produces
 [review pages](docs/knowledge/Requirements/) and [approved Gherkin](features/).
-Projects using the installed page workflow can keep their existing authoring tools.
+For a new project, `aa init -requirements ldl` opts into the
+[LDL project workflow](docs/ldl-projects.md). Existing projects keep their current
+authoring tools. Rehearse conversion before changing a project's requirements mode.
 
 ## Install
 

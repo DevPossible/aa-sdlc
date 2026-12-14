@@ -1,5 +1,9 @@
 # Development Environment
 
+For an installed project see [LDL setup and verification](ldl-projects.md).
+The SDK's own generator uses the locked package even when a different global CLI is present.
+Set `AA_WEBSITE_PATH` to the matching website checkout before testing a methodology change.
+
 **Status:** current. Last updated 2026-09-22.
 
 What a fresh clone of this repository needs beyond what `./initialize.ps1` installs, which

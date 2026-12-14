@@ -1,5 +1,8 @@
 # Agent Possible feature-tooling backport
 
+This historical backport covers pages mode. See [project migration](ldl-projects.md)
+for opt-in LDL conversion and recovery.
+
 Local anchor for the eleven numbered changes approved by Richard on 2026-11-02.
 Framework baseline: `c4b36d0`; project helper baseline: `761cae17^`.
 The initial approval covered local implementation and validation, without a remote

@@ -1,5 +1,8 @@
 # Feature-page and snapshot tooling
 
+For `requirements: ldl`, follow the [LDL project guide](ldl-projects.md).
+Use `ConvertTo-Ldl.ps1` on a frozen legacy export to assess migration before cutover.
+
 This guide covers projects using the installed page workflow. SDK contributors use
 the [LDL workspace](../ldl/README.md). The SDK's rendered Markdown is for review
 and cannot be used as input to these table importers.

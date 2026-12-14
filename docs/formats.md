@@ -382,7 +382,30 @@ requires: [R-dotnet-sdlc-01, R-dotnet-sdlc-02] # defined in features/requirement
   same shape as core's.
 - A plugin cannot list a core id under `adds`; `/aa-fw-extend` and the build validator refuse it.
 
-## 4. Feature pages and the feature files pulled from them
+## 4. Requirements sources and generated files
+
+The project scope alone chooses the top-level `requirements` field. Omitting it
+selects `pages`. A project with `requirements: ldl` uses the following layout.
+
+```yaml
+version: 1
+scope: project
+requirements: ldl
+folders:
+  ldl: ldl
+  features: features
+  reviews: docs/knowledge/Requirements
+  scripts: scripts
+```
+
+Paths are relative to the project root. Keep sources, outputs and scripts disjoint.
+The LDL root holds `requirements.workspace.ton` for strict generation and
+`review.workspace.ton` for review and links. Each feature specifies a unique
+relative `.feature` path inside the output root. Review Markdown mirrors that path.
+The full export owns `ldl-gherkin.json`. The [project guide](ldl-projects.md)
+covers approval, hooks, evidence, supported imports and recovery.
+
+### Pages mode
 
 The requirements live in the knowledge base, one **feature page** per feature, under the
 project's own root: `<project root>/Requirements/<topic>/<feature>` (T-12, T-14, decision record

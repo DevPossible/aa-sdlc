@@ -1,5 +1,10 @@
 # AA-SDLC SDK: Design
 
+The [SDK trial](decisions/0023-ldl-requirements.md) and
+[installed project proposal](decisions/0024-opt-in-ldl.md) scope the page workflow
+below. Projects opting into LDL use one versioned authoring tree and two generated
+views. The delivery system owns work state and external review evidence.
+
 **Status:** working draft, under active brainstorming. Last updated 2026-09-21.
 
 This document captures the design decisions made so far for the AA-SDLC SDK. It is deliberately

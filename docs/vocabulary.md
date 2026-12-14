@@ -86,7 +86,8 @@ artifact, same place, same name, every time.
 **Feature file**
 A generated Gherkin file in the project's features folder. Public feature and scenario
 IDs connect tests to approved requirements. The SDK generates these files from
-[LDL](../ldl/README.md). The installed page workflow pulls them from knowledge pages.
+[LDL](../ldl/README.md). Installed projects can [opt into LDL](ldl-projects.md)
+or pull them from knowledge pages. The manifest binds generated outputs to the source.
 
 **Anchor ticket**
 The ticket a step reads from and writes to. The ticket system is the state store; the SDK owns
