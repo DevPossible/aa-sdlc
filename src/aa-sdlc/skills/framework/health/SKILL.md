@@ -66,7 +66,14 @@ Page-specific instructions apply only to `pages` or an absent setting.
    build, run the root build script; to check a linter, run the lint switch. To check the ticket
    project's configuration (R-41, R-43), read its issue types, its workflow states and the moves
    between them, the parent links it allows, and its board, and hold them to the life cycle: a
-   name that exists proves nothing if two life-cycle states share it or no move reaches it. To
+   name that exists proves nothing if two life-cycle states share it or no move reaches it.
+   Where `conventions.ticket.filter` is set and the workflow serves others (T-14, O-30), hold
+   it to the minimum (R-51), report an unmet R-43 as **recommended** with the changes its owner
+   would make, and check a board only if it is the project's own. Check that the mapping keeps
+   merged life-cycle states next to each other in order. For R-50, read
+   `conventions.ticket.mark`, check that every field it sets is a condition of the filter, and
+   check that the tickets referenced in recent branches and commits are among those the filter
+   selects; list any it misses. Never create a ticket to test the mark. To
    check the project's tools (R-44, R-45), read `stack` and `tools` in the project config, find a
    tool for every category each language needs, and run each tool's check command, comparing the
    version it prints with the one listed. For R-46 use the configured read-only check (G-56). Every probe of the ticket system or the knowledge base reads only this project's:
@@ -92,7 +99,7 @@ Read these guidance sets before starting; each is one file, installed beside thi
 
 - **G-04** During development run focused checks; before review run the affected build, lint and relevant test tiers, retaining actual output and declaring the scope. At actual branch finish run full build, lint, provenance and every test tier; at release satisfy the release checks. Instruction-only changes use the framework's applicable structural validation rather than claiming product behavior. Under explicit checkpoint mode (O-29), use build, lint, smoke, changed-component and changed public API/schema/shared-kernel suites plus provenance at each integration-branch merge in place of the full branch-finish run, record the full run owed before each configured event or backstop, fix failures forward without retry-to-green, and preserve G-59 and all release and installed/exposure gates.
 - Probe by doing, not by looking. To check the ticket system, read a ticket; to check source control, read the remote; to check the build, run the build script. A configuration file that exists proves nothing.
-- Probe the ticket project's configuration, not only its names. Read its workflow states, the moves between them, the parent links it allows, and its board; a mapping whose names all exist can still leave two life-cycle states on one workflow state or a step with no move to make (R-43).
+- Probe the ticket project's configuration, not only its names. Read its workflow states, the moves between them, the parent links it allows, and its board; a mapping whose names all exist can still leave two life-cycle states on one workflow state or a step with no move to make (R-43). Where the ticket filter is set and the workflow serves others, hold it to the minimum (R-51), report an unmet R-43 as recommended, check the board only if it is the project's own, and check the ticket mark against the filter (R-50, O-30).
 - Report not-applicable as its own status. A requirement that cannot apply here (hooks on a target with no hooks) is not a failure and must not look like one.
 - Change nothing. If a probe would need to create, write, or install anything to succeed, report it as unmet and name /aa-fw-init as the remedy.
 - Group the report by kind (environment, project, tooling, coverage) and lead with required-and-unmet.

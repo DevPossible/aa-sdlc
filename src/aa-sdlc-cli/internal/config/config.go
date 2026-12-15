@@ -48,6 +48,9 @@ type Ticket struct {
 	// Filter selects this project's tickets where the ticket project is shared with others
 	// (T-14): a query in the ticket system's own language, such as a component or label.
 	Filter string `yaml:"filter,omitempty"`
+	// Mark is what every ticket a step creates carries so the filter selects it, in the
+	// ticket system's own words, such as a component or label (O-30, R-50).
+	Mark string `yaml:"mark,omitempty"`
 	// Kinds and States map the framework's ticket kinds and life cycle to the ticket system's
 	// own names (O-26, R-41).
 	Kinds  map[string]string `yaml:"kinds,omitempty"`
@@ -345,6 +348,7 @@ func mergeConventions(a, b Conventions) Conventions {
 	a.Ticket.Pattern = pick(a.Ticket.Pattern, b.Ticket.Pattern)
 	a.Ticket.Tag = pick(a.Ticket.Tag, b.Ticket.Tag)
 	a.Ticket.Filter = pick(a.Ticket.Filter, b.Ticket.Filter)
+	a.Ticket.Mark = pick(a.Ticket.Mark, b.Ticket.Mark)
 	a.Knowledge.Root = pick(a.Knowledge.Root, b.Knowledge.Root)
 	a.Knowledge.Space = pick(a.Knowledge.Space, b.Knowledge.Space)
 	a.Knowledge.URL = pick(a.Knowledge.URL, b.Knowledge.URL)

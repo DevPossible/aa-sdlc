@@ -6,7 +6,7 @@ aa:
   step: whatsnext
   guidance_sets: [every-step]
   guidance: [G-04]
-  requires: [R-01, R-02, R-03, R-07, R-40, R-41, R-43, R-48]
+  requires: [R-01, R-02, R-03, R-07, R-40, R-41, R-43, R-51, R-48]
 ---
 
 # /aa-fw-whatsnext
@@ -42,7 +42,8 @@ and report it; do not look further. A later layer cannot be trusted while an ear
 broken: there is no point choosing the next ticket while the last change broke the build.
 
 1. **Foundation.** Is the folder a repository with a remote, an AA-SDLC project config, and a
-   linked ticket project that can carry the life cycle (R-41, R-43), a knowledge base, and
+   linked ticket project that can carry the life cycle (R-41, R-43), or its minimum where the
+   workflow is shared with others (R-51, O-30), a knowledge base, and
    generated features that match their configured source (R-46)? Take this from `/aa-fw-health`: run it, or read its report if one was produced in this session,
    and use its required-and-unmet findings. Do not probe requirements again. On an empty folder
    the gap is the project itself: recommend `aa init`, then `/aa-fw-init` to link the ticket
@@ -82,7 +83,10 @@ broken: there is no point choosing the next ticket while the last change broke t
    was not checked.
 5. **The next ticket.** Read the current iteration in the ticket system (O-03) and take the
    highest-priority ticket not done. Its life-cycle state (O-26), read through the project config's
-   mapping, chooses the command: New is `/aa-rf-refine-ticket`; Refined is
+   mapping, chooses the command. Where the mapping puts several life-cycle states on the ticket's
+   workflow state (O-30), read which one it is in from its evidence: linked scenarios make it
+   Refined, a confirmed plan Planned, a linked reviewable candidate In review, and a stakeholder
+   confirmation Accepted: New is `/aa-rf-refine-ticket`; Refined is
    `/aa-ip-plan-implementation`; Planned or active In progress is `/aa-dev-implement`;
    In review awaiting review is `/aa-dev-review`, reviewed but unmerged is
    `/aa-dev-finish-branch`, and merged is `/aa-ba-uat`; Accepted is `/aa-rel-prepare-release`. With no current
@@ -121,7 +125,7 @@ Read these guidance sets before starting; each is one file, installed beside thi
 - A gap is major when it breaks a required requirement, an opinion on the default branch, or work already started. Anything smaller is not reported; the command answers one question, what to do next, not what could be better.
 - Take the foundation layer from /aa-fw-health's required-and-unmet findings rather than probing requirements again; health owns requirement checks, and this step owns choosing among them.
 - Recommend the step that closes the gap, named as its command with its arguments, such as /aa-qa-generate-tests with the ticket id. Where no command fits, say plainly what to do.
-- Choose the next ticket from the current iteration in priority order using state and evidence (O-26). New is /aa-rf-refine-ticket; Refined is /aa-ip-plan-implementation; Planned or active In progress is /aa-dev-implement; In review awaiting review is /aa-dev-review, reviewed but unmerged is /aa-dev-finish-branch, merged is /aa-ba-uat; Accepted is /aa-rel-prepare-release. No iteration is /aa-pm-plan-iteration; an empty backlog is /aa-pd-prioritise.
+- Choose the next ticket from the current iteration in priority order using state and evidence (O-26); where several life-cycle states share the ticket's workflow state, the evidence alone decides which it is in (O-30). New is /aa-rf-refine-ticket; Refined is /aa-ip-plan-implementation; Planned or active In progress is /aa-dev-implement; In review awaiting review is /aa-dev-review, reviewed but unmerged is /aa-dev-finish-branch, merged is /aa-ba-uat; Accepted is /aa-rel-prepare-release. No iteration is /aa-pm-plan-iteration; an empty backlog is /aa-pd-prioritise.
 - Change nothing. Read the folder, the tickets, and the pages; do not create, edit, commit, transition, or install anything, even to make a check possible.
 - Read only what is this project's (T-14). Take its tickets through the ticket filter in the project config and its pages from under its knowledge root; in a shared ticket system or knowledge base, nothing outside them is this project's gap.
 - When a system is out of reach, say which layer could not be checked and why, and continue with the layers that can be; never report a layer as passed that was not checked.

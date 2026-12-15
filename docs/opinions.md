@@ -305,7 +305,8 @@ and a non-goal still has those, and they are its doctrines.
 
 Every ticket is one of five kinds and moves through one life cycle, moved by the steps that
 produce the evidence. A ticket carries the thinking behind its size, and a ticket that has waited
-is checked against the repository as it is now before work starts on it.
+is checked against the repository as it is now before work starts on it. A ticket project shared
+with others is held to a minimum, and the states its workflow merges are read from evidence.
 
 **O-10 A size is grounded in implementation thinking.**
 *The stance:* no unit of work carries a size or an effort estimate that is not backed by
@@ -365,6 +366,8 @@ it In review. The candidate links a merge request or, when remote review is outs
 an authorized local review record. Stakeholder confirmation makes it Accepted; release makes
 it Done. Record author verification, independent review, local integration and release
 separately. Ready-for-review coding is not left In progress merely while a reviewer waits.
+Where a workflow shared with others gives several states one place, O-30 says how they are
+read.
 *Why:* the state should identify the next work and its evidence rather than the location of
 a remote artifact. A local reviewable candidate can be real progress without establishing
 independent acceptance, merged completion or release.
@@ -373,6 +376,34 @@ candidate as merged or released, and interpreting a status-name mapping as actio
 *Would change our mind:* a real distinction the seven states cannot express would be added
 here with explicit evidence semantics and mapping.
 *Requirements:* R-02, R-41, R-43. *Guidance:* G-51, G-52.
+
+**O-30 A shared ticket project is held to a minimum; above it, merged states are read from evidence.**
+*The stance:* where the ticket project, its workflow, or its board serve others (T-14), the
+framework requires a minimum and reads the rest. The minimum: the project config names a
+ticket filter that selects this project's tickets and a ticket mark that every ticket a step
+creates carries, and the filter selects every ticket that carries the mark; New, In progress
+and Done map to three distinct workflow states, each workflow state holds only life-cycle
+states that are next to each other in order, the workflow can move a ticket between
+consecutive mapped states, and an epic can parent a story. Above the minimum, life-cycle
+states may share a workflow state. A step then reads which of them a ticket is in from the
+evidence O-26 names, moves the ticket only when the next state maps to a different workflow
+state, and records the evidence on the ticket either way. The project may keep a board of its
+own on its filter; a shared workflow or board changes only when its owner changes it. A
+workflow that is this project's alone still carries all seven states (R-43).
+*Why:* teams that share a ticket project already have a process, and its owner decides its
+workflow and board, not the framework. Refusing them would exclude the organisations most
+likely to share one, and letting each step guess what a merged state means would invent
+per-team meanings (O-26). The evidence for each state is already on the ticket, so a merged
+state can be read rather than guessed. Below the minimum nothing can be read: a ticket
+created without the mark drops out of the project's view, and without distinct New, In
+progress and Done no step can tell whether work has started or finished.
+*Rejected:* requiring seven workflow states in a ticket project shared with others; changing
+a shared workflow or board without its owner; each step deciding for itself what a merged state
+means; a filter with no mark, so tickets created by steps fall outside it; a mark the filter does
+not select; counting or tidying tickets outside the filter.
+*Would change our mind:* steps that read the same ticket's evidence and disagree about its state, or a
+shared ticket system that cannot give New, In progress and Done distinct states.
+*Requirements:* R-22, R-41, R-43, R-50, R-51. *Guidance:* G-51, G-55.
 
 ---
 

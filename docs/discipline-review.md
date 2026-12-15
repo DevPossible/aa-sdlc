@@ -90,16 +90,16 @@ Aggregate every requirement declared by the installed skills, plugins, and proce
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - **G-04** During development run focused checks; before review run the affected build, lint and relevant test tiers, retaining actual output and declaring the scope. At actual branch finish run full build, lint, provenance and every test tier; at release satisfy the release checks. Instruction-only changes use the framework's applicable structural validation rather than claiming product behavior. Under explicit checkpoint mode (O-29), use build, lint, smoke, changed-component and changed public API/schema/shared-kernel suites plus provenance at each integration-branch merge in place of the full branch-finish run, record the full run owed before each configured event or backstop, fix failures forward without retry-to-green, and preserve G-59 and all release and installed/exposure gates.
 - Probe by doing, not by looking. To check the ticket system, read a ticket; to check source control, read the remote; to check the build, run the build script. A configuration file that exists proves nothing.
-- Probe the ticket project's configuration, not only its names. Read its workflow states, the moves between them, the parent links it allows, and its board; a mapping whose names all exist can still leave two life-cycle states on one workflow state or a step with no move to make (R-43).
+- Probe the ticket project's configuration, not only its names. Read its workflow states, the moves between them, the parent links it allows, and its board; a mapping whose names all exist can still leave two life-cycle states on one workflow state or a step with no move to make (R-43). Where the ticket filter is set and the workflow serves others, hold it to the minimum (R-51), report an unmet R-43 as recommended, check the board only if it is the project's own, and check the ticket mark against the filter (R-50, O-30).
 - Report not-applicable as its own status. A requirement that cannot apply here (hooks on a target with no hooks) is not a failure and must not look like one.
 - Change nothing. If a probe would need to create, write, or install anything to succeed, report it as unmet and name /aa-fw-init as the remedy.
 - Group the report by kind (environment, project, tooling, coverage) and lead with required-and-unmet.
 
-*Requires: R-04, R-07, R-14, R-15, R-49 | Tenets: T-10, T-11, T-13*
+*Requires: R-04, R-50, R-07, R-14, R-15, R-49 | Tenets: T-10, T-11, T-13*
 
 ### `/aa-fw-init`
 
@@ -115,8 +115,9 @@ Run health, then work through the unmet requirements that need judgement, fixing
 **Artifacts**
 
 - **Bootstrapped project** in the repository root and the project config
-  - The ticket project was checked against R-41 and R-43 as soon as it was confirmed, before any other fix
-  - Where the ticket project is shared, conventions.ticket.filter selects this project's tickets, and no shared workflow or board was changed without its owner's consent (T-14)
+  - The ticket project was checked against R-41, R-43 and R-51 as soon as it was confirmed, before any other fix
+  - Where the ticket project is shared, conventions.ticket.filter selects this project's tickets, conventions.ticket.mark names what every created ticket carries and the filter selects it (R-50), and no shared workflow or board was changed without its owner's consent (T-14)
+  - Where a shared workflow merges life-cycle states, the merge is recorded in the state mapping and meets R-51, and the R-43 changes are listed for the workflow's owner (O-30)
   - The project's own root page is recorded as conventions.knowledge.root, or the documents folder's knowledge folder is recorded as the knowledge base (R-03)
   - Existing behavior is reconciled against the configured authoring source or R-46 is listed as unmet
   - The product's doctrines are linked from a page in the Overview section, drafted from the project's code, documents, decision records, and tickets or asked for where there was nothing to read, holding only what the user confirmed; or R-48 is listed as unmet
@@ -135,7 +136,7 @@ Run health, then work through the unmet requirements that need judgement, fixing
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - **G-13** Stop and ask before any irreversible action (deploy, delete, external message, merge to a protected branch) unless the user granted it in advance.
 - **G-50** Start each language's static analyser rule set from a published best-practice baseline for the language, framework version, and kind of application, or from a widely used alternative the user picks, or from the user's stated preferences; tailor it in the rule set file rather than with suppressions in code, and record the baseline, its version, and every departure with its reason in a decision record.
@@ -144,13 +145,13 @@ Run health, then work through the unmet requirements that need judgement, fixing
 - Never choose a tool for the project. When a language has no formatter or a technology has no skill, name the gap and list what is available in the project's scope or as plugins; the user chooses (T-01).
 - Map before you create. If the repository already has an equivalent of a conventional folder, propose the mapping in the project config rather than a second folder.
 - Leave stubs honest. A stub root script must say, in its first lines, exactly what it must do when filled in and must exit non-zero until it is.
-- The ticket project and knowledge base are a conversation, not a lookup. Ask the user; when they name a system and paste a URL, search the agent's own scope for a skill, MCP server, or CLI for that system (T-05), confirm the project through it, and record the mapping. If the connector is absent or unauthorised, say exactly that, record the mapping anyway, and let health report R-02 or R-03. Never name a system the user did not name (T-01). Record this project's ticket filter where the ticket project is shared and its own root page in the knowledge base (T-14); with no knowledge base in scope, offer the documents folder's knowledge folder in the same page format.
+- The ticket project and knowledge base are a conversation, not a lookup. Ask the user; when they name a system and paste a URL, search the agent's own scope for a skill, MCP server, or CLI for that system (T-05), confirm the project through it, and record the mapping. If the connector is absent or unauthorised, say exactly that, record the mapping anyway, and let health report R-02 or R-03. Never name a system the user did not name (T-01). Record this project's ticket filter and ticket mark where the ticket project is shared and its own root page in the knowledge base (T-14); with no knowledge base in scope, offer the documents folder's knowledge folder in the same page format.
 - Ask for the doctrines once the knowledge base is known (O-28). In a project that already has code, documents, decision records, or tickets, follow /aa-pd-discover-doctrines to propose a mission, who the product is for, candidate doctrines, and non-goals, each with the evidence it was drawn from; then follow /aa-pd-define-doctrines, which asks where there is nothing to read. Write only what the user confirms, numbered from D-01. A user who is not ready may skip it; R-48 is then listed as unmet, never guessed.
 - Survey only what the repository cannot answer. Infer the stack from what is there; when the repository is blank or leaves it open, ask what is being built, in which languages and frameworks at which versions, for which platforms, deployed where, and built by which pipeline, and record the answers so no one is asked twice.
 - Record every tool with the command that checks it and the command that installs it on each platform, and put the install in the root initialize script, so the next machine gets the same tools without this conversation.
-- Check the ticket project the moment it is confirmed, before anything else. Read its workflow, the moves between states, the parent links, and the board, and hold them to R-41 and R-43; propose each missing piece with the step that would stumble on it, make it with consent where the user may administer the project and the workflow is this project's alone, and otherwise list it for the administrator or the shared workflow's owner (T-14). A project that cannot carry the life cycle is found hours later, in the middle of other work, when it is not checked first.
+- Check the ticket project the moment it is confirmed, before anything else. Read its workflow, the moves between states, the parent links, and the board, and hold them to R-41 and R-43; propose each missing piece with the step that would stumble on it, make it with consent where the user may administer the project and the workflow is this project's alone, and otherwise list it for the administrator or the shared workflow's owner (T-14). A shared workflow the owner keeps is held to R-51 instead, its merged states recorded in the mapping, and steps read them from evidence (O-30). A project that cannot carry the life cycle is found hours later, in the middle of other work, when it is not checked first.
 
-*Requires: R-04, R-07, R-14, R-15, R-41, R-42, R-43, R-44, R-45, R-48 | Tenets: T-06, T-11 | Opinions: O-28*
+*Requires: R-04, R-50, R-07, R-14, R-15, R-41, R-42, R-43, R-51, R-44, R-45, R-48 | Tenets: T-06, T-11 | Opinions: O-28, O-30*
 
 ### `/aa-fw-whatsnext`
 
@@ -183,19 +184,19 @@ Review the working folder, and the ticket system and knowledge base it links to,
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - **G-04** During development run focused checks; before review run the affected build, lint and relevant test tiers, retaining actual output and declaring the scope. At actual branch finish run full build, lint, provenance and every test tier; at release satisfy the release checks. Instruction-only changes use the framework's applicable structural validation rather than claiming product behavior. Under explicit checkpoint mode (O-29), use build, lint, smoke, changed-component and changed public API/schema/shared-kernel suites plus provenance at each integration-branch merge in place of the full branch-finish run, record the full run owed before each configured event or backstop, fix failures forward without retry-to-green, and preserve G-59 and all release and installed/exposure gates.
 - Check the layers in order and stop at the first major gap: foundation (a repository, the project config, the linked ticket project able to carry the life cycle, the knowledge base, the product's doctrines, and feature files all pulled from their pages), work in flight (uncommitted changes, an unfinished branch, a merge request awaiting review), recent changes held to the opinions (each commit traces to a ticket, code changes carry tests, significant decisions have records, behaviour changes have scenarios on their requirement sources, no feature file changed by hand), the knowledge base in step with recent changes, then the next ticket. A later layer cannot be trusted while an earlier one has a gap.
 - A gap is major when it breaks a required requirement, an opinion on the default branch, or work already started. Anything smaller is not reported; the command answers one question, what to do next, not what could be better.
 - Take the foundation layer from /aa-fw-health's required-and-unmet findings rather than probing requirements again; health owns requirement checks, and this step owns choosing among them.
 - Recommend the step that closes the gap, named as its command with its arguments, such as /aa-qa-generate-tests with the ticket id. Where no command fits, say plainly what to do.
-- Choose the next ticket from the current iteration in priority order using state and evidence (O-26). New is /aa-rf-refine-ticket; Refined is /aa-ip-plan-implementation; Planned or active In progress is /aa-dev-implement; In review awaiting review is /aa-dev-review, reviewed but unmerged is /aa-dev-finish-branch, merged is /aa-ba-uat; Accepted is /aa-rel-prepare-release. No iteration is /aa-pm-plan-iteration; an empty backlog is /aa-pd-prioritise.
+- Choose the next ticket from the current iteration in priority order using state and evidence (O-26); where several life-cycle states share the ticket's workflow state, the evidence alone decides which it is in (O-30). New is /aa-rf-refine-ticket; Refined is /aa-ip-plan-implementation; Planned or active In progress is /aa-dev-implement; In review awaiting review is /aa-dev-review, reviewed but unmerged is /aa-dev-finish-branch, merged is /aa-ba-uat; Accepted is /aa-rel-prepare-release. No iteration is /aa-pm-plan-iteration; an empty backlog is /aa-pd-prioritise.
 - Change nothing. Read the folder, the tickets, and the pages; do not create, edit, commit, transition, or install anything, even to make a check possible.
 - Read only what is this project's (T-14). Take its tickets through the ticket filter in the project config and its pages from under its knowledge root; in a shared ticket system or knowledge base, nothing outside them is this project's gap.
 - When a system is out of reach, say which layer could not be checked and why, and continue with the layers that can be; never report a layer as passed that was not checked.
 
-*Requires: R-04, R-01, R-02, R-03, R-07, R-40, R-41, R-43, R-48 | Tenets: T-03, T-04, T-10 | Opinions: O-01, O-02, O-03, O-04, O-07, O-17, O-18, O-19, O-28*
+*Requires: R-04, R-50, R-01, R-02, R-03, R-07, R-40, R-41, R-43, R-51, R-48 | Tenets: T-03, T-04, T-10 | Opinions: O-01, O-02, O-03, O-04, O-07, O-17, O-18, O-19, O-28, O-30*
 
 ### `/aa-fw-extend`
 
@@ -222,7 +223,7 @@ Walk the user from a need the framework does not cover to a valid, installable e
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -237,7 +238,7 @@ Walk the user from a need the framework does not cover to a valid, installable e
 - Refuse politely and specifically. When an extension would change core, name the exact core item and offer the nearest allowed alternative.
 - Prefer adding to an existing pack over creating a second pack for the same technology or process.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-05 | Tenets: T-01, T-02, T-11, T-12*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-05 | Tenets: T-01, T-02, T-11, T-12*
 
 ### `/aa-internal-new-opinion`
 
@@ -269,7 +270,7 @@ Add a new opinion to the framework and put every piece of plumbing in place for 
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `framework-authoring` set:* What the framework authoring commands do in the aa-sdlc repository: prove with the unit tier, produce each artifact where the workflow names it, and honor explicit task commit authorization.
   - **G-04** During development run focused checks; before review run the affected build, lint and relevant test tiers, retaining actual output and declaring the scope. At actual branch finish run full build, lint, provenance and every test tier; at release satisfy the release checks. Instruction-only changes use the framework's applicable structural validation rather than claiming product behavior. Under explicit checkpoint mode (O-29), use build, lint, smoke, changed-component and changed public API/schema/shared-kernel suites plus provenance at each integration-branch merge in place of the full branch-finish run, record the full run owed before each configured event or backstop, fix failures forward without retry-to-green, and preserve G-59 and all release and installed/exposure gates.
@@ -281,7 +282,7 @@ Add a new opinion to the framework and put every piece of plumbing in place for 
 - Say what it rejects with the same care as what it holds. The rejected alternatives are what make the opinion reviewable.
 - Finish by running the unit tier and regenerating docs/discipline-review.md. Report what changed, file by file.
 
-*Requires: R-04, R-05, R-16, R-31, R-49 | Tenets: T-01, T-08, T-11, T-12, T-13*
+*Requires: R-04, R-50, R-05, R-16, R-31, R-49 | Tenets: T-01, T-08, T-11, T-12, T-13*
 
 ### `/aa-internal-new-tenet`
 
@@ -313,7 +314,7 @@ Add a new tenet to the framework: the principle itself, the scenarios that show 
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `framework-authoring` set:* What the framework authoring commands do in the aa-sdlc repository: prove with the unit tier, produce each artifact where the workflow names it, and honor explicit task commit authorization.
   - **G-04** During development run focused checks; before review run the affected build, lint and relevant test tiers, retaining actual output and declaring the scope. At actual branch finish run full build, lint, provenance and every test tier; at release satisfy the release checks. Instruction-only changes use the framework's applicable structural validation rather than claiming product behavior. Under explicit checkpoint mode (O-29), use build, lint, smoke, changed-component and changed public API/schema/shared-kernel suites plus provenance at each integration-branch merge in place of the full branch-finish run, record the full run owed before each configured event or backstop, fix failures forward without retry-to-green, and preserve G-59 and all release and installed/exposure gates.
@@ -325,7 +326,7 @@ Add a new tenet to the framework: the principle itself, the scenarios that show 
 - Read every opinion and every guidance item against the new tenet and fix what conflicts. A tenet that existing content contradicts is not yet true.
 - Ids are permanent. Take the next T-nn; never renumber.
 
-*Requires: R-04, R-05, R-16, R-31, R-49 | Tenets: T-08, T-12*
+*Requires: R-04, R-50, R-05, R-16, R-31, R-49 | Tenets: T-08, T-12*
 
 ### `/aa-internal-new-discipline`
 
@@ -357,7 +358,7 @@ Add a new discipline with everything it needs to be real: its definition with bo
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `framework-authoring` set:* What the framework authoring commands do in the aa-sdlc repository: prove with the unit tier, produce each artifact where the workflow names it, and honor explicit task commit authorization.
   - **G-04** During development run focused checks; before review run the affected build, lint and relevant test tiers, retaining actual output and declaring the scope. At actual branch finish run full build, lint, provenance and every test tier; at release satisfy the release checks. Instruction-only changes use the framework's applicable structural validation rather than claiming product behavior. Under explicit checkpoint mode (O-29), use build, lint, smoke, changed-component and changed public API/schema/shared-kernel suites plus provenance at each integration-branch merge in place of the full branch-finish run, record the full run owed before each configured event or backstop, fix failures forward without retry-to-green, and preserve G-59 and all release and installed/exposure gates.
@@ -369,7 +370,7 @@ Add a new discipline with everything it needs to be real: its definition with bo
 - Create each step with the full step plumbing, not a stub. A discipline with an empty steps list cannot be reviewed.
 - Ids are permanent; the review plan gets a new row at the right SDLC position, not at the end.
 
-*Requires: R-04, R-05, R-16, R-31, R-49 | Tenets: T-08, T-13*
+*Requires: R-04, R-50, R-05, R-16, R-31, R-49 | Tenets: T-08, T-13*
 
 ### `/aa-internal-new-process`
 
@@ -397,7 +398,7 @@ Add a new process: an ordered set of existing or new steps toward a goal, with i
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `framework-authoring` set:* What the framework authoring commands do in the aa-sdlc repository: prove with the unit tier, produce each artifact where the workflow names it, and honor explicit task commit authorization.
   - **G-04** During development run focused checks; before review run the affected build, lint and relevant test tiers, retaining actual output and declaring the scope. At actual branch finish run full build, lint, provenance and every test tier; at release satisfy the release checks. Instruction-only changes use the framework's applicable structural validation rather than claiming product behavior. Under explicit checkpoint mode (O-29), use build, lint, smoke, changed-component and changed public API/schema/shared-kernel suites plus provenance at each integration-branch merge in place of the full branch-finish run, record the full run owed before each configured event or backstop, fix failures forward without retry-to-green, and preserve G-59 and all release and installed/exposure gates.
@@ -408,7 +409,7 @@ Add a new process: an ordered set of existing or new steps toward a goal, with i
 - Write the exit condition as something /aa-fw-health or a person could check, not as a feeling.
 - If the process only makes sense for one organisation, it is a process pack; redirect to /aa-fw-extend.
 
-*Requires: R-04, R-05, R-16, R-31, R-49 | Tenets: T-03, T-08*
+*Requires: R-04, R-50, R-05, R-16, R-31, R-49 | Tenets: T-03, T-08*
 
 ### `/aa-internal-new-step`
 
@@ -442,7 +443,7 @@ Add a new step to an existing discipline with all of its plumbing: the step defi
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `framework-authoring` set:* What the framework authoring commands do in the aa-sdlc repository: prove with the unit tier, produce each artifact where the workflow names it, and honor explicit task commit authorization.
   - **G-04** During development run focused checks; before review run the affected build, lint and relevant test tiers, retaining actual output and declaring the scope. At actual branch finish run full build, lint, provenance and every test tier; at release satisfy the release checks. Instruction-only changes use the framework's applicable structural validation rather than claiming product behavior. Under explicit checkpoint mode (O-29), use build, lint, smoke, changed-component and changed public API/schema/shared-kernel suites plus provenance at each integration-branch merge in place of the full branch-finish run, record the full run owed before each configured event or backstop, fix failures forward without retry-to-green, and preserve G-59 and all release and installed/exposure gates.
@@ -454,7 +455,7 @@ Add a new step to an existing discipline with all of its plumbing: the step defi
 - Check every anchor: a step with anchor required must read the ticket and verify the requirement sources it links to first (G-22, G-54) and update it last (G-12); write both into the skill body.
 - Run the validator before regenerating the review; a step the validator rejects is not added.
 
-*Requires: R-04, R-05, R-16, R-31, R-49 | Tenets: T-01, T-08, T-11, T-12*
+*Requires: R-04, R-50, R-05, R-16, R-31, R-49 | Tenets: T-01, T-08, T-11, T-12*
 
 ## 1. Product Management
 
@@ -524,7 +525,7 @@ Read what an existing product already shows about what it is for, in its code, d
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -541,7 +542,7 @@ Read what an existing product already shows about what it is for, in its code, d
 - Where there is nothing to read, say so and recommend /aa-pd-define-doctrines, which asks the user instead.
 - Where doctrines already exist, propose only what they miss or what the project now contradicts, and recommend /aa-pd-amend-doctrines for each.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-48 | Tenets: T-04, T-06, T-07 | Opinions: O-28*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-48 | Tenets: T-04, T-06, T-07 | Opinions: O-28*
 
 ### `/aa-pd-define-doctrines`
 
@@ -571,7 +572,7 @@ Write the product's first set of doctrines with the user: a one-sentence mission
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -588,7 +589,7 @@ Write the product's first set of doctrines with the user: a one-sentence mission
 - Few and checkable. Push back on a doctrine no requirement could violate, and on more doctrines than anyone will read before deciding; three to seven is usual.
 - Write each doctrine as one sentence a requirement can be checked against, followed by why it holds.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-32, R-42, R-48 | Tenets: T-04, T-06 | Opinions: O-18, O-27, O-28*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-32, R-42, R-48 | Tenets: T-04, T-06 | Opinions: O-18, O-27, O-28*
 
 ### `/aa-pd-amend-doctrines`
 
@@ -619,7 +620,7 @@ Add, change, or retire one doctrine or non-goal, deliberately and from evidence,
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -636,7 +637,7 @@ Add, change, or retire one doctrine or non-goal, deliberately and from evidence,
 - Evidence, not convenience. If the only reason for the change is the requirement in hand, say so and recommend changing the requirement instead.
 - The user decides. Propose the wording and the record, and write them only once the user confirms.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-32, R-48 | Tenets: T-04, T-06, T-07 | Opinions: O-18, O-28*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-32, R-48 | Tenets: T-04, T-06, T-07 | Opinions: O-18, O-28*
 
 ### `/aa-pd-check-doctrines`
 
@@ -665,7 +666,7 @@ Read the doctrines and report which open tickets, approved scenarios, and decisi
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - **G-57** Before writing or approving an outcome, a scenario, an architecture, a decision record, an order of the backlog, or a merge request, read the product's doctrines and check the work against each doctrine and non-goal, and cite the doctrine it serves or is bounded by (`D-nn`). When the work conflicts with one, name the doctrine and the conflict and do not go on with that part until the user decides: change the work, or propose an amendment (G-58). Never absorb a conflict silently. Where there are no doctrines, say the check was made against nothing.
 - Change nothing. Read the doctrines, tickets, pages, and records; do not edit, comment, transition, or amend anything, even to record a finding.
@@ -673,7 +674,7 @@ Read the doctrines and report which open tickets, approved scenarios, and decisi
 - A conflict is specific. Name the doctrine, the item, and the sentence in each that disagree; a vague tension is not a finding.
 - Where there are no doctrines, report that alone and recommend /aa-pd-discover-doctrines for a project with anything to read, or /aa-pd-define-doctrines for a new one.
 
-*Requires: R-04, R-02, R-03, R-48 | Tenets: T-03, T-07, T-10 | Opinions: O-28*
+*Requires: R-04, R-50, R-02, R-03, R-48 | Tenets: T-03, T-07, T-10 | Opinions: O-28*
 
 ### `/aa-pd-define-outcome`
 
@@ -699,7 +700,7 @@ Write down what an initiative is meant to achieve and how we will know. Produces
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -717,7 +718,7 @@ Write down what an initiative is meant to achieve and how we will know. Produces
 - Put a number on it. A metric with no baseline is a wish; measure or estimate the current value and say which.
 - Say what is out of scope in the same place, so refinement does not have to guess.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-29, R-32, R-41, R-43, R-48 | Tenets: T-04, T-07 | Opinions: O-15, O-18, O-28*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-29, R-32, R-41, R-43, R-51, R-48 | Tenets: T-04, T-07 | Opinions: O-15, O-18, O-28*
 
 ### `/aa-pd-prioritise`
 
@@ -744,7 +745,7 @@ Order epics and stories by value against the outcome, risk, and dependency, and 
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -760,7 +761,7 @@ Order epics and stories by value against the outcome, risk, and dependency, and 
 - Never reorder silently. Every change of rank is a comment on the ticket saying what moved and why, and a demotion of committed work is a decision record (O-18).
 - Ask before demoting. If an item someone is working on drops out of the iteration, that is a conversation, not a rank change.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-23, R-32, R-48 | Tenets: T-04, T-06 | Opinions: O-18, O-28*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-23, R-32, R-48 | Tenets: T-04, T-06 | Opinions: O-18, O-28*
 
 ### `/aa-pd-iterate`
 
@@ -787,7 +788,7 @@ Turn what users, support, and production are saying into decisions: what to enha
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -803,7 +804,7 @@ Turn what users, support, and production are saying into decisions: what to enha
 - Close the loop. Where feedback came from a ticket, comment on it with the decision.
 - Where the feedback shows a doctrine no longer describes what the product is for, propose the amendment with that evidence and recommend /aa-pd-amend-doctrines; never decide against a doctrine without saying so.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-32, R-48 | Tenets: T-04, T-07 | Opinions: O-18, O-28 | Methodology: phase 6 step 6.3*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-32, R-48 | Tenets: T-04, T-07 | Opinions: O-18, O-28 | Methodology: phase 6 step 6.3*
 
 ## 2. Business Analysis
 
@@ -870,7 +871,7 @@ Capture what stakeholders need, as they say it and as they mean it. Produces the
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -896,7 +897,7 @@ Capture what stakeholders need, as they say it and as they mean it. Produces the
 - Record what was not said. Silence on error cases, permissions, and edge conditions is a question, not an assumption.
 - A picture is a witness, not a specification. When the request arrives as a screenshot or mock-up, write the goals and scenarios it implies, log what it does not show as questions, and let the mock-up be regenerated from the confirmed scenarios later (O-15).
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-16, R-29, R-48 | Tenets: T-04, T-06, T-12 | Opinions: O-01, O-15, O-28 | Methodology: phase 1 step 1.1*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-16, R-29, R-48 | Tenets: T-04, T-06, T-12 | Opinions: O-01, O-15, O-28 | Methodology: phase 1 step 1.1*
 
 ### `/aa-ba-refine-requirements`
 
@@ -925,7 +926,7 @@ Close the gaps. Turn draft scenarios into complete, unambiguous, testable ones; 
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -952,7 +953,7 @@ Close the gaps. Turn draft scenarios into complete, unambiguous, testable ones; 
 - Trace every change. Change the scenario in its requirement source first; the ticket's acceptance criteria follow the page and the repository gets the change by pulling it (T-12). Never edit the ticket first, and never edit a feature file.
 - A scenario is Approved when the stakeholder confirms it, not when it reads well. Until then it stays Draft on the page and never reaches the repository.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-16, R-29, R-42, R-48 | Tenets: T-07, T-12 | Opinions: O-01, O-15, O-28 | Methodology: phase 1 step 1.2*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-16, R-29, R-42, R-48 | Tenets: T-07, T-12 | Opinions: O-01, O-15, O-28 | Methodology: phase 1 step 1.2*
 
 ### `/aa-ba-uat`
 
@@ -980,7 +981,7 @@ Confirm with the people who asked for it that what was built is what they meant.
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -990,12 +991,12 @@ Confirm with the people who asked for it that what was built is what they meant.
   - **G-27** Create and anchor tickets only in the repository's one configured ticket project. If the work touches a ticket in another project, create or use a ticket in this project and link the two; never anchor a step on a ticket outside the configured project.
   - **G-54** Resolve the project requirements mode before following any page instructions. In LDL mode read the review workspace, check the full export and compare source, policy and manifest digests to the ticket snapshot. In pages mode pull Approved scenarios and record page versions. Refresh stale or unknown inputs before relying on them.
 - **G-18** Change behavior in the configured source under its ticket. In LDL mode propose Draft scenarios in the requirements workspace, obtain review of the exact digest and regenerate. In pages mode propose the change on the feature page and pull it after approval. Never edit generated files.
-- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names.
+- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names. Where several states share one workflow state (O-30), read the ticket's state from this evidence, move it only when the next state maps to a different workflow state, and record the evidence on the ticket either way.
 - Test the scenario, not the demo. Walk the stakeholder through the Given, When, Then as written; if they want something else, that is a requirement change, and it goes through the requirement source.
 - A gap is not a failure of the build if the scenario was met. Record it as a new requirement so Development is not blamed for a discovery miss.
 - Record acceptance by name. "Accepted by the product owner on this date" is evidence; "UAT passed" is not.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-16, R-17, R-41, R-43 | Tenets: T-06, T-07, T-12 | Methodology: phase 5 step 5.2*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-16, R-17, R-41, R-43, R-51 | Tenets: T-06, T-07, T-12 | Methodology: phase 5 step 5.2*
 
 ## 3. UX Design
 
@@ -1058,7 +1059,7 @@ Make the requirement visible before it is built. Produces mockups and, where the
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1082,7 +1083,7 @@ Make the requirement visible before it is built. Produces mockups and, where the
 - Show the unhappy path. A mockup that only shows success leaves the error states to be invented at implementation time.
 - Feed changes back through the requirement source. If the prototype review changes what the user needs, propose the change to the scenario on its page for its owner to approve, then change the prototype (T-12).
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-16, R-29 | Tenets: T-06, T-12 | Opinions: O-15 | Methodology: phase 1 step 1.3*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-16, R-29 | Tenets: T-06, T-12 | Opinions: O-15 | Methodology: phase 1 step 1.3*
 
 ### `/aa-ux-review-ux`
 
@@ -1107,7 +1108,7 @@ Use the built software the way a user would and record where the interaction fai
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1120,7 +1121,7 @@ Use the built software the way a user would and record where the interaction fai
 - Follow the scenario literally first, then wander. The literal pass finds what was missed; the wander finds what was never imagined.
 - Distinguish defect from design. "It does not do what the scenario says" goes to Development; "the scenario was wrong" goes to Business Analysis as a requirement change.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-16, R-29 | Tenets: T-07 | Opinions: O-15 | Methodology: phase 5*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-16, R-29 | Tenets: T-07 | Opinions: O-15 | Methodology: phase 5*
 
 ## 4. Technical Analysis
 
@@ -1187,7 +1188,7 @@ Decide the shape of the system for an epic or initiative: components, boundaries
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1212,7 +1213,7 @@ Decide the shape of the system for an epic or initiative: components, boundaries
 - Name the alternatives you rejected. An architecture without rejected options is a preference, not a decision (G-41).
 - Constrain, do not prescribe. Say what a component must guarantee, not how its code must look; the how belongs to Implementation Planning and the stack.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-06, R-32, R-34, R-42, R-48 | Tenets: T-01, T-04 | Opinions: O-04, O-18, O-20, O-28 | Methodology: phase 1 step 1.4*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-06, R-32, R-34, R-42, R-48 | Tenets: T-01, T-04 | Opinions: O-04, O-18, O-20, O-28 | Methodology: phase 1 step 1.4*
 
 ### `/aa-ta-decide`
 
@@ -1237,7 +1238,7 @@ Record one significant technical decision: the context, the options, the choice,
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1262,7 +1263,7 @@ Record one significant technical decision: the context, the options, the choice,
 - Record the losing options with the same care as the winner; the next person will ask about them first.
 - Write it when it happens. A decision reconstructed a month later is a story, not a record.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-06, R-32, R-34, R-42, R-48 | Tenets: T-04 | Opinions: O-04, O-18, O-20, O-28*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-06, R-32, R-34, R-42, R-48 | Tenets: T-04 | Opinions: O-04, O-18, O-20, O-28*
 
 ### `/aa-ta-spike`
 
@@ -1288,7 +1289,7 @@ Resolve a technical unknown with a time-boxed investigation that produces an ans
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1311,7 +1312,7 @@ Resolve a technical unknown with a time-boxed investigation that produces an ans
 - Stop at the time box. Report what you have; an unanswered question with evidence is more useful than a late answer.
 - Never let spike code become the implementation by accident. If it is good enough to keep, that is a decision to record and a ticket to implement properly.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-32, R-41, R-43 | Tenets: T-07 | Opinions: O-18*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-32, R-41, R-43, R-51 | Tenets: T-07 | Opinions: O-18*
 
 ## 5. Security
 
@@ -1375,7 +1376,7 @@ Work through what could go wrong with the architecture from an attacker's view, 
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1398,7 +1399,7 @@ Work through what could go wrong with the architecture from an attacker's view, 
 - Accept explicitly. An accepted risk with a named owner and a reason is a decision; an unmentioned risk is a surprise.
 - Make mitigations testable. "Validate input" is not a requirement; "Given a payload over the size limit, then the request is rejected with a logged event" is.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-16, R-32 | Tenets: T-07, T-11, T-12 | Opinions: O-18*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-16, R-32 | Tenets: T-07, T-11, T-12 | Opinions: O-18*
 
 ### `/aa-sec-security-test`
 
@@ -1426,7 +1427,7 @@ Test the built system for the weaknesses the threat model and common weakness cl
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1441,7 +1442,7 @@ Test the built system for the weaknesses the threat model and common weakness cl
 - Never test a production system without written permission on the ticket. Prefer a production-like environment.
 - Report findings without drama and without softening. Severity comes from impact and likelihood, not from how it will be received.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-11 | Tenets: T-06, T-07 | Methodology: phase 3 step 3.4*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-11 | Tenets: T-06, T-07 | Methodology: phase 3 step 3.4*
 
 ### `/aa-sec-maintain-security`
 
@@ -1468,7 +1469,7 @@ Keep the system safe after release: patch dependencies, rotate and remove secret
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1500,7 +1501,7 @@ Keep the system safe after release: patch dependencies, rotate and remove secret
 - Never commit, log, or paste a secret, including in the report of having found one. Reference where it was, not what it was.
 - Treat "no findings" as a finding to verify. Confirm the scanner ran against the current code before reporting clean.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11 | Tenets: T-07 | Opinions: O-16, O-22 | Methodology: phase 6 step 6.4*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11 | Tenets: T-07 | Opinions: O-16, O-22 | Methodology: phase 6 step 6.4*
 
 ## 6. Refinement
 
@@ -1563,7 +1564,7 @@ Turn an epic and the scenarios in its requirement sources into stories and tasks
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1580,7 +1581,7 @@ Turn an epic and the scenarios in its requirement sources into stories and tasks
 - Keep the epic's outcome on every story. A story that cannot say which outcome it serves is either mis-filed or unnecessary.
 - Do not invent requirements while splitting. A gap found here goes back to Business Analysis as a question, not forward as a guess.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-16, R-23, R-41, R-43 | Tenets: T-04, T-08, T-12*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-16, R-23, R-41, R-43, R-51 | Tenets: T-04, T-08, T-12*
 
 ### `/aa-rf-refine-ticket`
 
@@ -1608,7 +1609,7 @@ Bring one ticket to the definition of ready: scenarios linked and complete, acce
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1621,12 +1622,12 @@ Bring one ticket to the definition of ready: scenarios linked and complete, acce
 - **G-18** Change behavior in the configured source under its ticket. In LDL mode propose Draft scenarios in the requirements workspace, obtain review of the exact digest and regenerate. In pages mode propose the change on the feature page and pull it after approval. Never edit generated files.
 - **G-28** Before recording a size, write on the ticket how the work will be built (what changes, what is unknown, what could go wrong) at a depth that matches the stakes, and cite that reasoning from the size. If a number is needed before that thinking exists, give a range labelled as a guess, do not record it as the size, and never commit an iteration on it.
 - **G-31** When a ticket is refined or its plan is confirmed, record on the ticket the repository revision its scenarios and plan were checked against.
-- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names.
+- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names. Where several states share one workflow state (O-30), read the ticket's state from this evidence, move it only when the next state maps to a different workflow state, and record the evidence on the ticket either way.
 - Read the scenarios before the ticket description. The description is what someone thought; the scenarios are what was agreed.
 - Size from the thinking, not the title. Before putting a number on it, write on the ticket what changes, what is unknown, and what could go wrong, at a depth that matches the stakes; a sentence for a small change, a full plan-implementation for a large one (O-10).
 - A ticket with an unanswered question that changes the scope is not ready, however small it looks.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-16, R-23, R-27, R-41, R-43 | Tenets: T-04, T-07 | Opinions: O-10, O-13*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-16, R-23, R-27, R-41, R-43, R-51 | Tenets: T-04, T-07 | Opinions: O-10, O-13*
 
 ## 7. Project Management
 
@@ -1690,7 +1691,7 @@ Commit a set of ready tickets to an iteration against known capacity, in priorit
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1706,7 +1707,7 @@ Commit a set of ready tickets to an iteration against known capacity, in priorit
 - Capacity is computed, not felt. Use the team's actual completed size from recent iterations, calculated with a tool (G-02).
 - Commitment is a proposal until the people doing the work agree; present it and ask.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-23 | Tenets: T-06, T-07, T-13*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-23 | Tenets: T-06, T-07, T-13*
 
 ### `/aa-pm-status`
 
@@ -1734,7 +1735,7 @@ Produce a status report for an iteration, epic, or release from the ticket syste
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1749,7 +1750,7 @@ Produce a status report for an iteration, epic, or release from the ticket syste
 - Report the blocked item before the finished ones. The reader can act on a blocker; they cannot act on praise.
 - Say what you could not see. If a system was unreachable, the report says so rather than silently omitting it.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01 | Tenets: T-04, T-07*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01 | Tenets: T-04, T-07*
 
 ### `/aa-pm-retrospective`
 
@@ -1777,7 +1778,7 @@ Look at what actually happened in an iteration, release, or quarter, using the r
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1792,7 +1793,7 @@ Look at what actually happened in an iteration, release, or quarter, using the r
 - Three changes, not thirty. An improvement backlog nobody works is a complaint log.
 - Check the last retrospective's changes first. If they were not done, that is the first finding.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-32 | Tenets: T-07, T-13 | Opinions: O-18 | Methodology: phase 6 step meta*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-32 | Tenets: T-07, T-13 | Opinions: O-18 | Methodology: phase 6 step meta*
 
 ## 8. Implementation Planning
 
@@ -1856,7 +1857,7 @@ Before building a ticket, write down how: which files and components change, in 
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1872,7 +1873,7 @@ Before building a ticket, write down how: which files and components change, in 
 - **G-31** When a ticket is refined or its plan is confirmed, record on the ticket the repository revision its scenarios and plan were checked against.
 - **G-32** Before starting work on a ticket, compare the repository at the revision recorded on the ticket with the current head, list the changes to the linked feature files and to the files the plan names, and record on the ticket whether the scenarios and plan still hold. A conflict goes back to refinement as a question on the ticket; never absorb it silently or start anyway without saying so.
 - **G-43** Design for the scenarios that exist, not the ones you expect: choose the simplest structure that satisfies them, and add an abstraction, extension point, configuration option, or feature only when a scenario requires it or a decision record justifies it, naming which. In review, code or structure that serves no scenario is a finding, and so is a fourth copy of the same code where one named thing would do.
-- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names.
+- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names. Where several states share one workflow state (O-30), read the ticket's state from this evidence, move it only when the next state maps to a different workflow state, and record the evidence on the ticket either way.
 - Read the code you will change before planning the change. A plan written from the architecture diagram alone will meet the real code and lose.
 - Check the ticket against the repository and its sources first. If the requirement sources, the feature files, or the code moved since refinement, say what changed and whether the scenarios still hold before planning against them (O-13).
 - Plan the tests with the steps. A step with no test is a step you cannot know is done.
@@ -1881,7 +1882,7 @@ Before building a ticket, write down how: which files and components change, in 
 - Shorten an over-specified brief before splitting; split only when scope, risk or dependencies prevent coherent implementation and review.
 - Check the size against the plan. If the plan reveals more than the sizing reasoning saw, revise the size on the ticket and say why (O-10).
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-05, R-16, R-23, R-27, R-34, R-41, R-43 | Tenets: T-06, T-07 | Opinions: O-10, O-13, O-20*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-05, R-16, R-23, R-27, R-34, R-41, R-43, R-51 | Tenets: T-06, T-07 | Opinions: O-10, O-13, O-20*
 
 ### `/aa-ip-breakdown-tasks`
 
@@ -1906,7 +1907,7 @@ When a confirmed plan is too large to build as one change, split it into tasks o
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -1920,7 +1921,7 @@ When a confirmed plan is too large to build as one change, split it into tasks o
 - A task is done when its test passes and its change is committed, not when its code exists.
 - Keep tasks at a size where the first commit is an hour away, not a day.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-41, R-43 | Tenets: T-07*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-41, R-43, R-51 | Tenets: T-07*
 
 ## 9. Development
 
@@ -1995,7 +1996,7 @@ Make a fresh clone buildable and testable: fill in the root scripts, configure t
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2032,7 +2033,7 @@ Make a fresh clone buildable and testable: fill in the root scripts, configure t
 - Whatever the pipeline will run, make it a script here first. A step that only works on the pipeline runner is a defect (O-11).
 - The fresh clone is the test. If it needs a file from your machine, a page from the wiki, or a value from your head, commit the template and document the source (O-16).
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11, R-18, R-19, R-44, R-45, R-20, R-21, R-24, R-25, R-26, R-39, R-13 | Tenets: T-01, T-07 | Opinions: O-05, O-06, O-07, O-11, O-12, O-16, O-17, O-21, O-22, O-25 | Methodology: phase 2 step 2.1*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11, R-18, R-19, R-44, R-45, R-20, R-21, R-24, R-25, R-26, R-39, R-13 | Tenets: T-01, T-07 | Opinions: O-05, O-06, O-07, O-11, O-12, O-16, O-17, O-21, O-22, O-25 | Methodology: phase 2 step 2.1*
 
 ### `/aa-dev-implement`
 
@@ -2066,7 +2067,7 @@ Build what the anchor ticket asks for, with the tests that prove it, on a branch
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2102,7 +2103,7 @@ Build what the anchor ticket asks for, with the tests that prove it, on a branch
 - **G-43** Design for the scenarios that exist, not the ones you expect: choose the simplest structure that satisfies them, and add an abstraction, extension point, configuration option, or feature only when a scenario requires it or a decision record justifies it, naming which. In review, code or structure that serves no scenario is a finding, and so is a fourth copy of the same code where one named thing would do.
 - **G-48** Split configuration by what varies: settings that differ between environments (endpoints, connection strings, resource names, credentials) go in an environment file or the platform's equivalent, one per environment with a committed template, supplied at deploy time; settings that are the same everywhere (timeouts, limits, behaviour) go in the application configuration committed once with the code. Never put a key in both; when adding a setting, ask which kind it is and put it in that one place, and if a functional setting must differ for one environment, record why in a decision record rather than copying the configuration.
 - **G-49** Give every feature a stable ID (F-nnn) and each scenario a derived ID (F-nnn-nn). Check retired IDs before allocation. Never renumber or reuse IDs. Name each scenario in the test that proves it and record the result for the tested revision.
-- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names.
+- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names. Where several states share one workflow state (O-30), read the ticket's state from this evidence, move it only when the next state maps to a different workflow state, and record the evidence on the ticket either way.
 - Check the ticket against the repository and the sources before anything else. Compare the source revisions recorded on the ticket with the current source revisions, and diff from the recorded revision to the head, filtered to the feature files and the files the plan names; record the result on the ticket, and send a conflict back to refinement rather than building on it (O-13).
 - Establish meaningful failing behavior, then evolve tests and code together; exercise the named real collaborator after the first focused behavior before broad private test expansion (G-60).
 - Control what varies. Inject or freeze time, seed randomness, own the test data, and fake or containerise external dependencies; a test with a sleep or a live call in it is not finished (O-23).
@@ -2114,7 +2115,7 @@ Build what the anchor ticket asks for, with the tests that prove it, on a branch
 - Ship the change with what it needs to run: the migration, the new configuration key in every template, the updated runbook. A change that works on your machine because of a file only you have is not done (O-16).
 - Put each new setting in one place. If its value differs between environments it goes in every environment template; if it does not, it goes in the application configuration once (O-25).
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11, R-21, R-37, R-26, R-27, R-34, R-39, R-13, R-41, R-43 | Tenets: T-04, T-07 | Opinions: O-08, O-12, O-13, O-14, O-16, O-17, O-19, O-20, O-21, O-22, O-23, O-25 | Methodology: phase 2 step 2.2, 2.3, 2.4*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11, R-21, R-37, R-26, R-27, R-34, R-39, R-13, R-41, R-43, R-51 | Tenets: T-04, T-07 | Opinions: O-08, O-12, O-13, O-14, O-16, O-17, O-19, O-20, O-21, O-22, O-23, O-25 | Methodology: phase 2 step 2.2, 2.3, 2.4*
 
 ### `/aa-dev-fix-bug`
 
@@ -2142,7 +2143,7 @@ Reproduce a reported defect with a failing test, find the cause, fix the cause, 
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2178,7 +2179,7 @@ Reproduce a reported defect with a failing test, find the cause, fix the cause, 
 - Find the cause before touching code. Form a hypothesis, test it, and record the result on the ticket; three hypotheses without evidence means stop and reassess (G-17).
 - If the defect violates no scenario, one is missing. Propose it in its requirement source for its owner to approve, never in the feature file; the fix proceeds against it once it is Approved, or the ticket names it as pending approval (G-18).
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11, R-21, R-37, R-16, R-24, R-27 | Tenets: T-07, T-12 | Opinions: O-13, O-14, O-17, O-19, O-21, O-22, O-23*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11, R-21, R-37, R-16, R-24, R-27 | Tenets: T-07, T-12 | Opinions: O-13, O-14, O-17, O-19, O-21, O-22, O-23*
 
 ### `/aa-dev-review`
 
@@ -2211,7 +2212,7 @@ Review an identified candidate against its ticket, scenarios, brief and conventi
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2238,7 +2239,7 @@ Review an identified candidate against its ticket, scenarios, brief and conventi
 - Check the commit messages as well as the diff. A commit that does not follow the configured format is a non-blocking finding that names the pattern (O-14).
 - Report faithfully: "approved" means every scenario has a passing test that you saw run.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-09, R-10, R-11, R-12, R-28, R-31, R-33, R-34, R-35, R-36, R-37, R-39, R-48 | Tenets: T-07 | Opinions: O-14, O-17, O-19, O-20, O-21, O-22, O-23, O-25, O-28*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-09, R-10, R-11, R-12, R-28, R-31, R-33, R-34, R-35, R-36, R-37, R-39, R-48 | Tenets: T-07 | Opinions: O-14, O-17, O-19, O-20, O-21, O-22, O-23, O-25, O-28*
 
 ### `/aa-dev-finish-branch`
 
@@ -2269,7 +2270,7 @@ Take a branch from "the tests pass" to merged: format changed files, rebase or m
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2298,7 +2299,7 @@ Take a branch from "the tests pass" to merged: format changed files, rebase or m
 - **G-13** Stop and ask before any irreversible action (deploy, delete, external message, merge to a protected branch) unless the user granted it in advance.
 - **G-14** Never use a bypass flag on a hook, check, or protected branch. If a gate blocks, fix the cause or tell the user.
 - **G-29** Put every pipeline step's logic in a root script or a command committed to the repository and call it from the pipeline with the same arguments; when a pipeline step fails, reproduce it locally with that same script before changing anything. A step that can only run in the pipeline is a defect: ticket it and move the logic out.
-- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names.
+- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names. Where several states share one workflow state (O-30), read the ticket's state from this evidence, move it only when the next state maps to a different workflow state, and record the evidence on the ticket either way.
 - Format only what you changed. Reformatting untouched files hides the change and creates conflicts for everyone else.
 - Bring the branch up to date before the final gate. Default to the whole suite; checkpoint mode uses the mandatory scoped integration-branch merge gate and records the full run owed (O-29), never labelling partial evidence full (G-59).
 - Run the feature-file check before opening or merging the request. A feature file that fails it blocks the merge; change the page and pull it, never edit the file (G-56).
@@ -2306,7 +2307,7 @@ Take a branch from "the tests pass" to merged: format changed files, rebase or m
 - Merge only if the project's conventions let you; otherwise open the request and stop (G-13).
 - Honor explicit local task commit permission; otherwise present task-owned changes without committing (G-40). Remote writes, protected merges and release require separate authorization.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11, R-24, R-41, R-43 | Tenets: T-06, T-07 | Opinions: O-14, O-17, O-19, O-21, O-29*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11, R-24, R-41, R-43, R-51 | Tenets: T-06, T-07 | Opinions: O-14, O-17, O-19, O-21, O-29*
 
 ### `/aa-dev-optimize`
 
@@ -2331,7 +2332,7 @@ Improve the performance of existing code against a measured baseline: profile, c
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2362,7 +2363,7 @@ Improve the performance of existing code against a measured baseline: profile, c
 - Change one thing per measurement. Two changes measured together teach nothing.
 - A faster wrong answer is a defect. Every optimisation runs the full suite before it is kept.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11 | Tenets: T-07 | Opinions: O-19 | Methodology: phase 6 step 6.2*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11 | Tenets: T-07 | Opinions: O-19 | Methodology: phase 6 step 6.2*
 
 ## 10. Testing
 
@@ -2430,7 +2431,7 @@ For an epic or release, decide what will be tested at which tier, what will be a
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2444,7 +2445,7 @@ For an epic or release, decide what will be tested at which tier, what will be a
 - Push tests down. Prove it at the lowest tier that can observe it; end-to-end tests are for what only end-to-end can see.
 - Name the risks the requirement does not mention. Concurrency, data volume, partial failure, and permissions rarely appear in scenarios and usually appear in incidents.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-16 | Tenets: T-07 | Opinions: O-23*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-16 | Tenets: T-07 | Opinions: O-23*
 
 ### `/aa-qa-generate-tests`
 
@@ -2472,7 +2473,7 @@ Start from the scenarios and the tests Development wrote, then apply general tes
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2502,7 +2503,7 @@ Start from the scenarios and the tests Development wrote, then apply general tes
 - Every test you add runs alone and in any order with the same result. Control time, randomness, state, and dependencies; never lean on another test having run first (O-23).
 - A Draft scenario on the requirement source is a real scenario awaiting an answer; it reaches the repository only when its owner approves it. Do not leave gaps as comments in test code, and never add them to a feature file (G-18).
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-11, R-21, R-37, R-49, R-16, R-17, R-40 | Tenets: T-07, T-12 | Opinions: O-08, O-23 | Methodology: phase 3 step 3.1*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-11, R-21, R-37, R-49, R-16, R-17, R-40 | Tenets: T-07, T-12 | Opinions: O-08, O-23 | Methodology: phase 3 step 3.1*
 
 ### `/aa-qa-e2e-tests`
 
@@ -2530,7 +2531,7 @@ Automate the scenarios that can only be proven through the whole system as the u
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2558,7 +2559,7 @@ Automate the scenarios that can only be proven through the whole system as the u
 - Own the environment too. Start it from the repository's container definitions and tear it down after; a test that needs a shared environment is marked and the reason recorded (O-12).
 - Retain intermittent failures and affected claims with a distinguishing experiment; quarantine requires explicit authorization and a defect ticket and never makes affected acceptance green (G-06, G-46, O-23).
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-11, R-21, R-37, R-49, R-16, R-25, R-26, R-17 | Tenets: T-07 | Opinions: O-07, O-12, O-23 | Methodology: phase 3 step 3.2*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-11, R-21, R-37, R-49, R-16, R-25, R-26, R-17 | Tenets: T-07 | Opinions: O-07, O-12, O-23 | Methodology: phase 3 step 3.2*
 
 ### `/aa-qa-performance-test`
 
@@ -2585,7 +2586,7 @@ Establish how the system behaves under expected and peak load against stated tar
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2610,7 +2611,7 @@ Establish how the system behaves under expected and peak load against stated tar
 - Measure with a tool and report the distribution, not the average. The slowest 5 percent is what users complain about.
 - Record the environment with the result. A number without the machine, data volume, and load profile cannot be compared to anything later.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-11, R-21, R-37, R-49, R-25 | Tenets: T-07 | Opinions: O-23 | Methodology: phase 3 step 3.3*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-11, R-21, R-37, R-49, R-25 | Tenets: T-07 | Opinions: O-23 | Methodology: phase 3 step 3.3*
 
 ### `/aa-qa-explore`
 
@@ -2635,7 +2636,7 @@ A time-boxed session using the system with a charter and a testing lens (boundar
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2650,7 +2651,7 @@ A time-boxed session using the system with a charter and a testing lens (boundar
 - Follow the charter until the time box, then follow the most interesting surprise. Both halves matter.
 - Interrupt things. Cancel midway, lose the connection, double-submit, go back; the scenarios almost never say what should happen.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-16 | Tenets: T-07*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-16 | Tenets: T-07*
 
 ## 11. Documentation
 
@@ -2710,7 +2711,7 @@ Write or update the user-facing and developer-facing documentation for a ticket,
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2731,7 +2732,7 @@ Write or update the user-facing and developer-facing documentation for a ticket,
 - Document the unhappy path. Users read documentation when something went wrong.
 - Never duplicate a scenario in prose. The requirement source holds it; link to the review and write the explanation around it, since two copies drift.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-06, R-16, R-30, R-42 | Tenets: T-12, T-13 | Opinions: O-16*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-06, R-16, R-30, R-42 | Tenets: T-12, T-13 | Opinions: O-16*
 
 ### `/aa-doc-maintain-docs`
 
@@ -2759,7 +2760,7 @@ Audit the feature files, the documentation, and the knowledge base for drift fro
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2782,7 +2783,7 @@ Audit the feature files, the documentation, and the knowledge base for drift fro
 - A contradiction between a document and a scenario is a conflict to surface, not something to quietly fix; a scenario changes only in its source, with its owner's approval (T-12).
 - Audit only what is this project's, the pages under its knowledge root and the tickets its filter selects; a problem in a shared space or another project's page is named for its owner, not changed (T-14).
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-06, R-16, R-30, R-42 | Tenets: T-12 | Opinions: O-16 | Methodology: phase 6 step 6.5*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-28, R-31, R-33, R-06, R-16, R-30, R-42 | Tenets: T-12 | Opinions: O-16 | Methodology: phase 6 step 6.5*
 
 ## 12. Release Management
 
@@ -2849,7 +2850,7 @@ Assemble a release: decide the version, generate release notes from the tickets 
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2867,7 +2868,7 @@ Assemble a release: decide the version, generate release notes from the tickets 
 - Never mark a checklist item done on someone's word. Link the test run, the approval, the scan.
 - A release with an unexplained change in it is not ready. Every commit since the last tag traces to a ticket or gets one.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-11, R-20, R-28, R-33, R-38, R-49 | Tenets: T-06, T-07 | Opinions: O-14, O-19, O-24*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-11, R-20, R-28, R-33, R-38, R-49 | Tenets: T-06, T-07 | Opinions: O-14, O-19, O-24*
 
 ### `/aa-rel-release`
 
@@ -2894,7 +2895,7 @@ Deploy a prepared release to production using the pipeline Operations provides, 
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2907,14 +2908,14 @@ Deploy a prepared release to production using the pipeline Operations provides, 
 - **G-13** Stop and ask before any irreversible action (deploy, delete, external message, merge to a protected branch) unless the user granted it in advance.
 - **G-14** Never use a bypass flag on a hook, check, or protected branch. If a gate blocks, fix the cause or tell the user.
 - **G-47** Build the release artifact once, from one commit, give it an immutable identity, and promote that same identity through every environment; supply environment configuration at deploy time from the committed templates (O-16), never by rebuilding. Record the identity on the release, roll back to a previous identity rather than a rebuilt tag, and verify in each environment that the running identity is the one deployed.
-- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names.
+- **G-51** Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names. Where several states share one workflow state (O-30), read the ticket's state from this evidence, move it only when the next state maps to a different workflow state, and record the evidence on the ticket either way.
 - **G-53** Put each knowledge base page under the project's own root, in the section its content belongs to (Overview, Requirements, Architecture, Operations, Releases, Guides, or the names the project config maps them to), name a requirement page after its feature and its feature id, and when a page is superseded mark it and link to what replaced it rather than deleting it.
 - Ask before you deploy, every time, unless the user granted this deployment in advance. Production is the irreversible step (G-13).
 - Use the pipeline, not your hands. A deployment done outside the pipeline is unrecorded and unrepeatable.
 - Verify before you announce. The release is not done when the pipeline is green; it is done when the checks pass in production.
 - If verification fails, the default is rollback, not investigation in production.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-20, R-38, R-41, R-43, R-42 | Tenets: T-06, T-07 | Opinions: O-24 | Methodology: phase 4 step 4.3*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-20, R-38, R-41, R-43, R-51, R-42 | Tenets: T-06, T-07 | Opinions: O-24 | Methodology: phase 4 step 4.3*
 
 ### `/aa-rel-rollback`
 
@@ -2941,7 +2942,7 @@ Return production to the previous known-good release using the pipeline, verify 
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -2957,7 +2958,7 @@ Return production to the previous known-good release using the pipeline, verify 
 - Confirm the rollback target is actually known-good, not just previous. Check its verification record, and roll back to that artifact identity; never rebuild the previous tag (O-24).
 - Data changes may not roll back with code. Say so explicitly and involve Operations before proceeding.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-20, R-38 | Tenets: T-06, T-07 | Opinions: O-24*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-20, R-38 | Tenets: T-06, T-07 | Opinions: O-24*
 
 ## 13. Operations
 
@@ -3024,7 +3025,7 @@ Define the environments the system runs in as code, with runbooks for the operat
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -3058,7 +3059,7 @@ Define the environments the system runs in as code, with runbooks for the operat
 - Least privilege by default. Every credential, role, and network path is the narrowest that works, and widening one is a decision record.
 - Ask before creating anything that costs money or is hard to delete.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-06, R-32, R-39 | Tenets: T-01, T-06, T-07 | Opinions: O-16, O-17, O-18, O-25 | Methodology: phase 4 step 4.1*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-06, R-32, R-39 | Tenets: T-01, T-06, T-07 | Opinions: O-16, O-17, O-18, O-25 | Methodology: phase 4 step 4.1*
 
 ### `/aa-ops-setup-pipeline`
 
@@ -3089,7 +3090,7 @@ Build the pipeline that takes a merged change to production: build, every test t
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -3124,7 +3125,7 @@ Build the pipeline that takes a merged change to production: build, every test t
 - One artifact, promoted. Build once, give it an immutable identity, deploy that identity everywhere; never rebuild for a later environment (O-24).
 - A pipeline that can be bypassed is not a pipeline. Protect the branches it deploys from.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11, R-20, R-24, R-38, R-39 | Tenets: T-07, T-09 | Opinions: O-06, O-11, O-16, O-17, O-21, O-24, O-25 | Methodology: phase 4 step 4.2*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49, R-11, R-20, R-24, R-38, R-39 | Tenets: T-07, T-09 | Opinions: O-06, O-11, O-16, O-17, O-21, O-24, O-25 | Methodology: phase 4 step 4.2*
 
 ### `/aa-ops-observability`
 
@@ -3152,7 +3153,7 @@ Make the running system visible: the dashboards, alerts, logs, and traces that s
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -3182,7 +3183,7 @@ Make the running system visible: the dashboards, alerts, logs, and traces that s
 - Every alert has a runbook or it is noise. Write the runbook before enabling the alert.
 - Observability is a requirement on the code. If a scenario cannot be observed in production, raise a ticket for the signal.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49 | Tenets: T-07 | Opinions: O-16 | Methodology: phase 5 step 5.1*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-01, R-05, R-08, R-09, R-10, R-12, R-28, R-30, R-31, R-33, R-35, R-36, R-47, R-49 | Tenets: T-07 | Opinions: O-16 | Methodology: phase 5 step 5.1*
 
 ### `/aa-ops-validate-production`
 
@@ -3210,7 +3211,7 @@ After a release, confirm from production evidence that the system is doing what 
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -3224,7 +3225,7 @@ After a release, confirm from production evidence that the system is doing what 
 - Compare, do not glance. Compute before-and-after for each metric over a stated window; a dashboard that "looks fine" is not evidence.
 - Validation is read-only. Never change production to make a check pass; a failing check is an incident or a rollback.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-38 | Tenets: T-07, T-10 | Opinions: O-24 | Methodology: phase 5 step 5.3*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-38 | Tenets: T-07, T-10 | Opinions: O-24 | Methodology: phase 5 step 5.3*
 
 ## 14. Support
 
@@ -3289,7 +3290,7 @@ Take an incoming incident, defect report, or request and turn it into a ticket w
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -3304,7 +3305,7 @@ Take an incoming incident, defect report, or request and turn it into a ticket w
 - Ask for what is missing once, precisely. A ticket that cannot be reproduced from its content goes back with the exact questions.
 - Check for duplicates before creating. Search by symptom, not by the reporter's title.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-41, R-43 | Tenets: T-04, T-13 | Methodology: phase 6 step 6.1*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-41, R-43, R-51 | Tenets: T-04, T-13 | Methodology: phase 6 step 6.1*
 
 ### `/aa-sup-respond-incident`
 
@@ -3333,7 +3334,7 @@ Coordinate an active incident: keep a timeline, contain the impact, pull in Oper
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -3349,7 +3350,7 @@ Coordinate an active incident: keep a timeline, contain the impact, pull in Oper
 - Write the timeline as you go. A timeline reconstructed afterwards is fiction with timestamps.
 - Say what you know and what you do not, at a stated cadence. Silence during an incident is the worst status update.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-33 | Tenets: T-06, T-07 | Opinions: O-19*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-33 | Tenets: T-06, T-07 | Opinions: O-19*
 
 ### `/aa-sup-postmortem`
 
@@ -3376,7 +3377,7 @@ After an incident is closed, review what happened using the timeline and the evi
   - **G-06** Never suppress a failing test, warning, or error to make a step pass. Fix the cause, or record the unresolved problem on the anchor ticket.
   - **G-15** Report outcomes exactly: failures with their output, skipped steps as skipped, partial work as partial.
   - **G-24** Write every artifact for a reader with no context: someone who was not in this session and may never have seen the project. If it needs the conversation to make sense, it is not finished (T-13).
-  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
+  - **G-55** In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.
   - **G-63** Delegate only under explicit user or project authorization; installed agents are capabilities, not authority, and self-review is labeled and cannot replace required independent acceptance. When a delegated fix is already authorized, deliver actionable findings to its owner and activate an idle worker, verifying work starts rather than treating a queued notification as execution.
 - *From the `anchored-step` set:* What every step that anchors on a ticket does: anchor first and check requirement currency, update the ticket at meaningful checkpoints, put artifacts where the workflow says, link both ways, stay inside the one configured ticket project.
   - **G-12** Update the anchor ticket at work start, meaningful behavior or blocker checkpoints, and review/integration completion with what was done, produced and remains. Reference existing evidence rather than posting an unchanged update merely because another step ran.
@@ -3390,5 +3391,5 @@ After an incident is closed, review what happened using the timeline and the evi
 - Ask "what made this reasonable at the time" for every decision in the timeline. Blame finds a person; this finds a cause.
 - Prefer one action that removes the cause over five that add checks around it.
 
-*Requires: R-04, R-02, R-03, R-07, R-22, R-46, R-32 | Tenets: T-07 | Opinions: O-18*
+*Requires: R-04, R-50, R-02, R-03, R-07, R-22, R-46, R-32 | Tenets: T-07 | Opinions: O-18*
 

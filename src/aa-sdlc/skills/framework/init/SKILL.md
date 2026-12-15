@@ -6,7 +6,7 @@ aa:
   step: init
   guidance_sets: [every-step]
   guidance: [G-13, G-50, G-58]
-  requires: [R-07, R-14, R-15, R-41, R-42, R-43, R-44, R-45, R-48]
+  requires: [R-07, R-14, R-15, R-41, R-42, R-43, R-51, R-44, R-45, R-48]
 ---
 
 # /aa-fw-init
@@ -54,7 +54,12 @@ Page-specific instructions apply only to `pages` or an absent setting.
      repositories, or teams (T-14, G-55). Where the ticket project is shared, agree with the
      user a query in the ticket system's own language that selects this project's tickets,
      confirm through the connector what it selects, and record it as
-     `conventions.ticket.filter`.
+     `conventions.ticket.filter`. Then agree the mark: the fields and values every ticket a
+     step creates carries, such as a component or a label, so the filter selects it. Check
+     that every field the mark sets is a condition of the filter, list any ticket referenced
+     in the repository's branches and commits that the filter misses for the user to mark, and
+     record the mark as `conventions.ticket.mark` (R-50, O-30). A filter that cannot be
+     expressed as fields a new ticket carries is replaced with one that can, with the user.
    - Ask for the project's own root page in the knowledge base, or offer to create one with
      consent, and record it as `conventions.knowledge.root`. In a space shared with others the
      root is the project's page, never the space itself.
@@ -81,8 +86,17 @@ Page-specific instructions apply only to `pages` or an absent setting.
      Where they may not, or the workflow or board is shared with others, change nothing without
      its owner's consent (T-14, G-55): list the changes for the workflow's owner or the
      project's administrator in the ticket system's own words and record what could be mapped.
-   - Probe R-41 and R-43 again and say whether the project is ready. Recommend no discipline
-     step while either is unmet, unless the user accepts the gap.
+   - Where a shared workflow keeps fewer states than the life cycle (O-30), map the life-cycle
+     states onto the states it has, in order, and hold the mapping to the minimum (R-51): New,
+     In progress, and Done on three distinct workflow states, each workflow state holding only
+     life-cycle states that are next to each other, a move between consecutive mapped states,
+     and an epic able to parent a story. Say which life-cycle states share a workflow state
+     and that steps will read them from the evidence on the ticket. The shared board is not
+     this project's; where the project wants a board, offer to create one of its own on the
+     ticket filter, with a place for every mapped state.
+   - Probe R-41, R-43, and R-51 again and say whether the project is ready. Recommend no
+     discipline step while R-41 or R-51 is unmet, or R-43 in a workflow that is this project's
+     alone, unless the user accepts the gap.
 4. **Propose each fixable unmet requirement** as one line: what it creates or changes, and why
    (the requirement id and what depends on it). Batch trivial fixes such as folders and stubs
    into one proposal. Perform a fix only after the user agrees (G-13).
@@ -151,18 +165,19 @@ Read these guidance sets before starting; each is one file, installed beside thi
 - Never choose a tool for the project. When a language has no formatter or a technology has no skill, name the gap and list what is available in the project's scope or as plugins; the user chooses (T-01).
 - Map before you create. If the repository already has an equivalent of a conventional folder, propose the mapping in the project config rather than a second folder.
 - Leave stubs honest. A stub root script must say, in its first lines, exactly what it must do when filled in and must exit non-zero until it is.
-- The ticket project and knowledge base are a conversation, not a lookup. Ask the user; when they name a system and paste a URL, search the agent's own scope for a skill, MCP server, or CLI for that system (T-05), confirm the project through it, and record the mapping. If the connector is absent or unauthorised, say exactly that, record the mapping anyway, and let health report R-02 or R-03. Never name a system the user did not name (T-01). Record this project's ticket filter where the ticket project is shared and its own root page in the knowledge base (T-14); with no knowledge base in scope, offer the documents folder's knowledge folder in the same page format.
+- The ticket project and knowledge base are a conversation, not a lookup. Ask the user; when they name a system and paste a URL, search the agent's own scope for a skill, MCP server, or CLI for that system (T-05), confirm the project through it, and record the mapping. If the connector is absent or unauthorised, say exactly that, record the mapping anyway, and let health report R-02 or R-03. Never name a system the user did not name (T-01). Record this project's ticket filter and ticket mark where the ticket project is shared and its own root page in the knowledge base (T-14); with no knowledge base in scope, offer the documents folder's knowledge folder in the same page format.
 - Ask for the doctrines once the knowledge base is known (O-28). In a project that already has code, documents, decision records, or tickets, follow /aa-pd-discover-doctrines to propose a mission, who the product is for, candidate doctrines, and non-goals, each with the evidence it was drawn from; then follow /aa-pd-define-doctrines, which asks where there is nothing to read. Write only what the user confirms, numbered from D-01. A user who is not ready may skip it; R-48 is then listed as unmet, never guessed.
 - Survey only what the repository cannot answer. Infer the stack from what is there; when the repository is blank or leaves it open, ask what is being built, in which languages and frameworks at which versions, for which platforms, deployed where, and built by which pipeline, and record the answers so no one is asked twice.
 - Record every tool with the command that checks it and the command that installs it on each platform, and put the install in the root initialize script, so the next machine gets the same tools without this conversation.
-- Check the ticket project the moment it is confirmed, before anything else. Read its workflow, the moves between states, the parent links, and the board, and hold them to R-41 and R-43; propose each missing piece with the step that would stumble on it, make it with consent where the user may administer the project and the workflow is this project's alone, and otherwise list it for the administrator or the shared workflow's owner (T-14). A project that cannot carry the life cycle is found hours later, in the middle of other work, when it is not checked first.
+- Check the ticket project the moment it is confirmed, before anything else. Read its workflow, the moves between states, the parent links, and the board, and hold them to R-41 and R-43; propose each missing piece with the step that would stumble on it, make it with consent where the user may administer the project and the workflow is this project's alone, and otherwise list it for the administrator or the shared workflow's owner (T-14). A shared workflow the owner keeps is held to R-51 instead, its merged states recorded in the mapping, and steps read them from evidence (O-30). A project that cannot carry the life cycle is found hours later, in the middle of other work, when it is not checked first.
 
 ## Report
 
 The second health report, then: what was proposed and accepted, what was proposed and
 declined, what was recorded as not applicable and why, and what remains for the user. If a
 connector was looked for, say which system, whether one was found, and whether it was usable.
-Say whether the ticket project can carry the life cycle (R-41, R-43), and list any change still
-waiting on its administrator or a shared workflow's owner. Name the ticket filter and the
-knowledge root recorded, or say that the documents folder is the knowledge base, and say
+Say whether the ticket project can carry the life cycle (R-41, R-43) or, where its workflow is
+shared, its minimum (R-51) and which life-cycle states share a workflow state, and list any
+change still waiting on its administrator or a shared workflow's owner. Name the ticket filter,
+the ticket mark, and the knowledge root recorded, or say that the documents folder is the knowledge base, and say
 whether the feature files were seeded as pages and pulled back (R-46).

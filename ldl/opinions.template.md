@@ -107,7 +107,8 @@ source. Both workflows generate approved scenarios and check them against produc
 
 Every ticket is one of five kinds and moves through one life cycle, moved by the steps that
 produce the evidence. A ticket carries the thinking behind its size, and a ticket that has waited
-is checked against the repository as it is now before work starts on it.
+is checked against the repository as it is now before work starts on it. A ticket project shared
+with others is held to a minimum, and the states its workflow merges are read from evidence.
 
 **O-10 A size is grounded in implementation thinking.**
 {{O-10}}
@@ -120,6 +121,10 @@ is checked against the repository as it is now before work starts on it.
 **O-26 Tickets follow one hierarchy and one life cycle.**
 {{O-26}}
 *Requirements:* R-02, R-41, R-43. *Guidance:* G-51, G-52.
+
+**O-30 A shared ticket project is held to a minimum; above it, merged states are read from evidence.**
+{{O-30}}
+*Requirements:* R-22, R-41, R-43, R-50, R-51. *Guidance:* G-51, G-55.
 
 ---
 

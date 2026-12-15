@@ -70,11 +70,11 @@ an item is defined here and cited nowhere. An item that is folded into another i
 | G-48 | {{G-48}} | Development: setup-environment, implement, review; Operations: setup-infrastructure, setup-pipeline | R-05, R-30, R-39 |
 | G-49 | {{G-49}} | Business Analysis: discover, refine-requirements; Development: implement; Testing: generate-tests, e2e-tests | R-16, R-17 |
 | G-50 | {{G-50}} | Framework: init; Development: setup-environment | R-12 |
-| G-51 | {{G-51}} | Refinement: refine-ticket; Implementation Planning: plan-implementation; Development: implement, finish-branch; Business Analysis: uat; Release Management: release | R-02, R-41 |
+| G-51 | {{G-51}} | Refinement: refine-ticket; Implementation Planning: plan-implementation; Development: implement, finish-branch; Business Analysis: uat; Release Management: release | R-02, R-41, R-51 |
 | G-52 | {{G-52}} | Product Management: define-outcome; Refinement: plan-work; Implementation Planning: breakdown-tasks; Support: triage; Technical Analysis: spike | R-02, R-41 |
 | G-53 | {{G-53}} | Business Analysis: refine-requirements; Technical Analysis: architect, decide; Documentation: document-feature, maintain-docs; Release Management: release | R-03, R-42 |
 | G-54 | {{G-54}} | all anchored steps | R-03, R-46 |
-| G-55 | {{G-55}} | all steps | R-22, R-03 |
+| G-55 | {{G-55}} | all steps | R-22, R-03, R-50 |
 | G-56 | {{G-56}} | all steps that change code; Development: review, finish-branch | R-46, R-47 |
 | G-57 | {{G-57}} | Product Management: define-outcome, prioritise, amend-doctrines, check-doctrines; Business Analysis: discover, refine-requirements; Technical Analysis: architect, decide; Development: review | R-48 |
 | G-58 | {{G-58}} | Product Management: discover-doctrines, define-doctrines, amend-doctrines, iterate; Technical Analysis: decide; Framework: init | R-32, R-48 |

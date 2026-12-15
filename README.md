@@ -29,9 +29,10 @@ in [docs/opinions.md](docs/opinions.md).
 - **Requirements** (O-01, O-15, O-20, O-28) come from one project source. Choose editable pages
   or versioned LDL records. Review behavior against product doctrines and generate Gherkin
   from Approved scenarios.
-- **Tickets** (O-10, O-13, O-26): five kinds and one life cycle, moved by the steps that produce
+- **Tickets** (O-10, O-13, O-26, O-30): five kinds and one life cycle, moved by the steps that produce
   the evidence; a size is grounded in implementation thinking; a waiting ticket is checked
-  against the repository before work starts.
+  against the repository before work starts; a ticket project shared with others is held to a
+  minimum, and the states its workflow merges are read from evidence.
 - **Commits and history** (O-14, O-17, O-19, O-22): Conventional Commits, small and cohesive,
   made under explicit user authorization, traceable to their purpose; dependencies change through the package manager.
 - **The delivery path** (O-11, O-12, O-24, O-25, O-29): every pipeline step runs locally; end-to-end

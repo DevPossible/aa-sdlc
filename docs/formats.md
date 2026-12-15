@@ -168,13 +168,16 @@ conventions:
     tag: "@{id}"                    # how a scenario is tagged with its ticket
     filter: "component = Orders"    # where the ticket project is shared (T-14): selects this project's tickets,
                                     # in the ticket system's own query language
+    mark: "component: Orders"       # with a filter: what every ticket a step creates carries, so the filter
+                                    # selects it (O-30, R-50)
     kinds:                          # the framework's ticket kinds, as the ticket system names them (O-26)
       epic: Epic
       story: Story
       task: Task
       bug: Bug
       spike: Spike
-    states:                         # the framework's life cycle, as the ticket system names it (O-26)
+    states:                         # the framework's life cycle, as the ticket system names it (O-26); in a
+                                    # shared workflow, neighbouring states may share one name (O-30, R-51)
       new: To Do
       refined: Ready for dev
       planned: Planned

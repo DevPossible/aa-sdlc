@@ -157,6 +157,40 @@
   },
   doctrines = {},
   decisions = {
+    "ADR25" = {
+      title = "Hold a shared ticket project to a minimum and read merged states from evidence",
+      number = "0025",
+      status = "proposed",
+      date = "2026-12-14",
+      source = "docs/decisions/0025-shared-ticket-project-minimum.md",
+      context = """
+        T-14 and G-55 keep every step to this project's tickets and pages when the ticket system or
+        knowledge base is shared, but two gaps remained. The ticket filter was only read: nothing
+        told a step that creates a ticket to give it what the filter selects on, so new tickets could
+        drop out of the project's view. And R-43 required seven distinct workflow states and a board
+        place for each, which a team whose workflow and board belong to someone else cannot meet, with
+        no defined behaviour once the gap was accepted.
+        """,
+      alternatives = ["- **A. Require the seven-state workflow in every ticket project.** Simple, but excludes\n  the teams most likely to share a ticket project.","- **B. Support any workflow and let each step interpret merged states.** Invents per-team\n  meanings, which O-26 rejects.","- **C. A required minimum, with merged states read from the evidence O-26 already names.**\n  Chosen."],
+      decision = """
+        Option C, stated as O-30. The project config gains `conventions.ticket.mark`, the fields every
+        created ticket carries, and the filter must select a marked ticket (R-50). In every ticket
+        project New, In progress and Done map to distinct workflow states, merged states are
+        contiguous, consecutive mapped states have a move, and an epic can parent a story (R-51).
+        R-43 stays required for a workflow that is this project's alone and is recommended where the
+        workflow is shared. Its board clause applies to a board of the project's own, which init
+        offers to create on the filter.
+        """,
+      consequences = """
+        - G-55 tells every step to mark the tickets it creates; G-51 tells the steps that move
+          tickets how to read and move merged states.
+        - `/aa-fw-init` asks for the mark, checks it against the filter, and holds a shared workflow
+          to R-51 while listing the R-43 changes for its owner. `/aa-fw-health` probes R-50 and R-51
+          and reports R-43 as recommended in a shared workflow.
+        - A shared workflow or board is never changed by a step; this restates T-14 and changes it
+          in no way.
+        """
+    },
     "ADR7" = {
       title = "The website's methodology page and status block are generated from the workflow data and committed",
       number = "0007",
@@ -872,6 +906,8 @@
         an authorized local review record. Stakeholder confirmation makes it Accepted; release makes
         it Done. Record author verification, independent review, local integration and release
         separately. Ready-for-review coding is not left In progress merely while a reviewer waits.
+        Where a workflow shared with others gives several states one place, O-30 says how they are
+        read.
         """,
       appliesTo = ["O-26"],
       rationale = """
@@ -1116,6 +1152,38 @@
         """,
       decisions = ["ADR22"]
     },
+    "O-30" = {
+      requirement = """
+        where the ticket project, its workflow, or its board serve others (T-14), the
+        framework requires a minimum and reads the rest. The minimum: the project config names a
+        ticket filter that selects this project's tickets and a ticket mark that every ticket a step
+        creates carries, and the filter selects every ticket that carries the mark; New, In progress
+        and Done map to three distinct workflow states, each workflow state holds only life-cycle
+        states that are next to each other in order, the workflow can move a ticket between
+        consecutive mapped states, and an epic can parent a story. Above the minimum, life-cycle
+        states may share a workflow state. A step then reads which of them a ticket is in from the
+        evidence O-26 names, moves the ticket only when the next state maps to a different workflow
+        state, and records the evidence on the ticket either way. The project may keep a board of its
+        own on its filter; a shared workflow or board changes only when its owner changes it. A
+        workflow that is this project's alone still carries all seven states (R-43).
+        """,
+      appliesTo = ["O-30"],
+      rationale = """
+        teams that share a ticket project already have a process, and its owner decides its
+        workflow and board, not the framework. Refusing them would exclude the organisations most
+        likely to share one, and letting each step guess what a merged state means would invent
+        per-team meanings (O-26). The evidence for each state is already on the ticket, so a merged
+        state can be read rather than guessed. Below the minimum nothing can be read: a ticket
+        created without the mark drops out of the project's view, and without distinct New, In
+        progress and Done no step can tell whether work has started or finished.
+        """,
+      alternatives = ["requiring seven workflow states in a ticket project shared with others; changing\na shared workflow or board without its owner; each step deciding for itself what a merged state\nmeans; a filter with no mark, so tickets created by steps fall outside it; a mark the filter does\nnot select; counting or tidying tickets outside the filter."],
+      reviewQuestion = """
+        steps that read the same ticket's evidence and disagree about its state, or a
+        shared ticket system that cannot give New, In progress and Done distinct states.
+        """,
+      decisions = ["ADR25"]
+    },
     "O-08" = {
       requirement = """
         Development supplies the tests proving each delivered scenario: behavior and
@@ -1273,11 +1341,11 @@
     "G-48" = { recommendation = "Split configuration by what varies: settings that differ between environments (endpoints, connection strings, resource names, credentials) go in an environment file or the platform's equivalent, one per environment with a committed template, supplied at deploy time; settings that are the same everywhere (timeouts, limits, behaviour) go in the application configuration committed once with the code. Never put a key in both; when adding a setting, ask which kind it is and put it in that one place, and if a functional setting must differ for one environment, record why in a decision record rather than copying the configuration.", appliesTo = ["setup-infrastructure","setup-environment","review","implement","setup-pipeline"] },
     "G-49" = { recommendation = "Give every feature a stable ID (F-nnn) and each scenario a derived ID (F-nnn-nn). Check retired IDs before allocation. Never renumber or reuse IDs. Name each scenario in the test that proves it and record the result for the tested revision.", appliesTo = ["e2e-tests","refine-requirements","implement","discover","generate-tests"] },
     "G-50" = { recommendation = "Start each language's static analyser rule set from a published best-practice baseline for the language, framework version, and kind of application, or from a widely used alternative the user picks, or from the user's stated preferences; tailor it in the rule set file rather than with suppressions in code, and record the baseline, its version, and every departure with its reason in a decision record.", appliesTo = ["setup-environment","init"] },
-    "G-51" = { recommendation = "Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names.", appliesTo = ["uat","plan-implementation","release","refine-ticket","implement","finish-branch"] },
+    "G-51" = { recommendation = "Move tickets only with their producing evidence: Refined when scenarios/revision are recorded, Planned when the brief is confirmed and sized, In progress when implementation starts, In review when a verified candidate is ready with a linked merge request or authorized local review record, Accepted when the stakeholder confirms, Done when released. Distinguish author verification, independent review, local integration and release, using the configured state names. Where several states share one workflow state (O-30), read the ticket's state from this evidence, move it only when the next state maps to a different workflow state, and record the evidence on the ticket either way.", appliesTo = ["uat","plan-implementation","release","refine-ticket","implement","finish-branch"] },
     "G-52" = { recommendation = "Create every ticket as one of the five kinds, in the ticket system's name for it from the project config: an epic for an outcome, a story for one behaviour a user can observe with its scenarios, a task for a buildable piece of a story's plan, a bug for behaviour that contradicts a scenario, a spike for a time-boxed question; link each to its parent (task to story, story to epic).", appliesTo = ["plan-work","define-outcome","spike","triage","breakdown-tasks"] },
     "G-53" = { recommendation = "Put each knowledge base page under the project's own root, in the section its content belongs to (Overview, Requirements, Architecture, Operations, Releases, Guides, or the names the project config maps them to), name a requirement page after its feature and its feature id, and when a page is superseded mark it and link to what replaced it rather than deleting it.", appliesTo = ["decide","maintain-docs","define-doctrines","release","refine-requirements","document-feature","architect"] },
     "G-54" = { recommendation = "Resolve the project requirements mode before following any page instructions. In LDL mode read the review workspace, check the full export and compare source, policy and manifest digests to the ticket snapshot. In pages mode pull Approved scenarios and record page versions. Refresh stale or unknown inputs before relying on them.", appliesTo = ["anchored-step"] },
-    "G-55" = { recommendation = "In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.", appliesTo = ["every-step"] },
+    "G-55" = { recommendation = "In a ticket system or knowledge base shared with others (T-14), read, count, create, and change only what the project config selects as this project's: its tickets through the configured ticket filter, and its pages under the configured knowledge root. Give every ticket you create the configured ticket mark so the filter selects it (O-30). Never change a shared workflow, board, space structure, or another project's ticket or page without its owner's consent; name the change for the owner instead.", appliesTo = ["every-step"] },
     "G-56" = { recommendation = "Check staged output before commit and verify the candidate in CI. In LDL mode run Sync-Ldl.ps1 -Check with the trusted base and reviewed snapshot when available. In pages mode validate page headers and checksums. Repair drift by reviewing the source and regenerating.", appliesTo = ["code-change"] },
     "G-57" = { recommendation = "Before writing or approving an outcome, a scenario, an architecture, a decision record, an order of the backlog, or a merge request, read the product's doctrines and check the work against each doctrine and non-goal, and cite the doctrine it serves or is bounded by (`D-nn`). When the work conflicts with one, name the doctrine and the conflict and do not go on with that part until the user decides: change the work, or propose an amendment (G-58). Never absorb a conflict silently. Where there are no doctrines, say the check was made against nothing.", appliesTo = ["decide","check-doctrines","define-outcome","amend-doctrines","refine-requirements","review","prioritise","discover","architect"] },
     "G-58" = { recommendation = "Change the doctrines only deliberately and from evidence: a conflict G-57 raised, or what users, support, or production showed. Propose each doctrine with the evidence beside it, drawn from the project's code, documents, decision records, and tickets wherever there is anything to read, and write only what the user confirms. Record every amendment after the first set as a decision record that says what changed and why. Give a new doctrine the next `D-nn` id; never reuse or renumber one, and mark a retired doctrine retired rather than deleting it. Never edit a doctrine to fit the requirement in hand.", appliesTo = ["decide","init","amend-doctrines","define-doctrines","iterate","discover-doctrines"] },
@@ -1294,6 +1362,6 @@
     "anchored-step" = ["G-12","G-22","G-25","G-26","G-27","G-54"],
     "repository-write" = ["G-11","G-33","G-39","G-40","G-42"],
     "code-change" = ["G-01","G-04","G-08","G-09","G-11","G-33","G-37","G-39","G-40","G-42","G-44","G-45","G-56","G-59","G-60","G-61"],
-    opinions = ["O-01", "O-02", "O-03", "O-04", "O-05", "O-06", "O-07", "O-08", "O-09", "O-10", "O-11", "O-12", "O-13", "O-14", "O-15", "O-16", "O-17", "O-18", "O-19", "O-20", "O-21", "O-22", "O-23", "O-24", "O-25", "O-26", "O-27", "O-28", "O-29"]
+    opinions = ["O-01", "O-02", "O-03", "O-04", "O-05", "O-06", "O-07", "O-08", "O-09", "O-10", "O-11", "O-12", "O-13", "O-14", "O-15", "O-16", "O-17", "O-18", "O-19", "O-20", "O-21", "O-22", "O-23", "O-24", "O-25", "O-26", "O-27", "O-28", "O-29", "O-30"]
   }
 }

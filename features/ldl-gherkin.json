@@ -1388,6 +1388,42 @@
       "outputSha256": "7ffbdfa6c36dca4d4c193390ddb27f9bc92e51ec2a00290fffd37c7959aec7ee"
     },
     {
+      "feature": "F-096",
+      "path": "framework/shared-ticket-project.feature",
+      "input": "requirements/framework/shared-ticket-project.requirements.ldl",
+      "sha256": "d957289b5fa8fe6166ec70fd145eafbb3af9b7b05caffa27b82fcfa34c0f7e64",
+      "source": [
+        "F-096-01",
+        "F-096-02",
+        "F-096-03",
+        "F-096-04",
+        "F-096-05"
+      ],
+      "generated": [],
+      "omitted": [
+        {
+          "id": "F-096-01",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-096-02",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-096-03",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-096-04",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-096-05",
+          "reason": "Draft"
+        }
+      ]
+    },
+    {
       "feature": "F-039",
       "path": "framework/simplest-design.feature",
       "input": "requirements/framework/simplest-design.requirements.ldl",
@@ -2221,7 +2257,7 @@
       "feature": "F-065",
       "path": "requirements/project.feature",
       "input": "requirements/requirements/project.requirements.ldl",
-      "sha256": "798c66ee801f32b250b59973b7dcfd9d9e0939699c0d8471ae36552142fa12e4",
+      "sha256": "65577b20f1b5c3dad83c33919d4bb17d49d37817167bb19aa3d19fb3d0a78513",
       "source": [
         "F-065-01",
         "F-065-02",
@@ -2304,7 +2340,13 @@
         "F-065-79",
         "F-065-80",
         "F-065-81",
-        "F-065-82"
+        "F-065-82",
+        "F-065-83",
+        "F-065-84",
+        "F-065-85",
+        "F-065-86",
+        "F-065-87",
+        "F-065-88"
       ],
       "generated": [
         "F-065-01",
@@ -2368,8 +2410,6 @@
         "F-065-59",
         "F-065-60",
         "F-065-61",
-        "F-065-64",
-        "F-065-65",
         "F-065-66",
         "F-065-67",
         "F-065-68",
@@ -2396,9 +2436,41 @@
         {
           "id": "F-065-63",
           "reason": "Retired"
+        },
+        {
+          "id": "F-065-64",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-065-65",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-065-83",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-065-84",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-065-85",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-065-86",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-065-87",
+          "reason": "Draft"
+        },
+        {
+          "id": "F-065-88",
+          "reason": "Draft"
         }
       ],
-      "outputSha256": "29ab3e4cdd6507f6c2598059d3550f0ed5b69c9f197381faf1a2c91e467f79ce"
+      "outputSha256": "7b6cdb2138086abed8a2df83e32438f7bd118168248c7897f1073b5f2369b97f"
     },
     {
       "feature": "F-066",

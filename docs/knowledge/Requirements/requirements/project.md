@@ -2,7 +2,7 @@
 
 # Project requirements · F-065
 
-**Source**  `ldl-requirements-draft/1` · LDL 1.0 · SHA-256 `798c66ee801f32b250b59973b7dcfd9d9e0939699c0d8471ae36552142fa12e4`
+**Source**  `ldl-requirements-draft/1` · LDL 1.0 · SHA-256 `65577b20f1b5c3dad83c33919d4bb17d49d37817167bb19aa3d19fb3d0a78513`
 
 ## Feature
 
@@ -1141,19 +1141,16 @@
 
 ### F-065-64 · The ticket project can carry the life cycle
 
-**Status**  Approved
-
-**Ticket**  Not recorded
-
-**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-64
+**Status**  Draft
 
 **Tags**  @R-43 · @required · @O-26
 
 - Given the project config maps every ticket kind and life-cycle state (R-41)
+- And the ticket project's workflow and board are this project's alone
 - And reading the ticket project's workflow finds seven distinct states for the seven life-cycle states
 - And the workflow lets a ticket move from each state to the next, and back from In review to In progress
 - And an epic can be the parent of a story and a story the parent of a task
-- And where the ticket system shows the project on a board, every mapped state has a place on it
+- And where the project has a board of its own, every mapped state has a place on it
 - When "/aa-fw-health" probes R-43
 - Then R-43 is reported as met
 
@@ -1161,15 +1158,12 @@
 
 ### F-065-65 · Two life-cycle states share one workflow state
 
-**Status**  Approved
-
-**Ticket**  Not recorded
-
-**Approval**  git:2c4c073c9b85fb16dc5b00fd46d61acbb6c3499f:docs/knowledge/Requirements/requirements/project.md#F-065-65
+**Status**  Draft
 
 **Tags**  @R-43 · @required · @O-26
 
 - Given the ticket project's workflow has only three states, such as a new board's default
+- And the workflow is this project's alone
 - And the project config maps Refined and Planned to the same state
 - When "/aa-fw-health" probes R-43
 - Then R-43 is reported as unmet
@@ -1471,6 +1465,92 @@
 - When "/aa-fw-health" probes R-49
 - Then R-49 is reported as unmet with the invalid keys named
 - And the remedy is "/aa-fw-init", which offers to correct the policy with the user
+
+<a id="ldl:F-065:scenario:F-065-83"></a>
+
+### F-065-83 · The shared ticket project's mark is selected by its filter
+
+**Status**  Draft
+
+**Tags**  @R-50 · @required · @O-30
+
+- Given the merged config sets conventions.ticket.filter to select this project's tickets
+- And conventions.ticket.mark names fields that every one of the filter's conditions covers
+- And every ticket referenced in recent branches and commits is among those the filter selects
+- When "/aa-fw-health" probes R-50
+- Then R-50 is reported as met
+
+<a id="ldl:F-065:scenario:F-065-84"></a>
+
+### F-065-84 · A shared ticket project has a filter but no mark
+
+**Status**  Draft
+
+**Tags**  @R-50 · @required · @O-30
+
+- Given the merged config sets conventions.ticket.filter
+- And it has no conventions.ticket.mark
+- When "/aa-fw-health" probes R-50
+- Then R-50 is reported as unmet
+- And the remedy is "/aa-fw-init", which agrees the mark with the user and checks it against the filter
+
+<a id="ldl:F-065:scenario:F-065-85"></a>
+
+### F-065-85 · The filter does not select what the mark sets
+
+**Status**  Draft
+
+**Tags**  @R-50 · @required · @O-30
+
+- Given the filter selects tickets by one component
+- And the mark sets only a label
+- When "/aa-fw-health" probes R-50
+- Then R-50 is reported as unmet
+- And the report names the field the filter does not select on
+- And health creates no ticket to test the mark
+
+<a id="ldl:F-065:scenario:F-065-86"></a>
+
+### F-065-86 · A shared workflow that merges states meets the minimum
+
+**Status**  Draft
+
+**Tags**  @R-51 · @R-43 · @required · @O-30
+
+- Given the ticket project is shared with others and its owner keeps a workflow with To Do, In Progress and Done
+- And the project config maps New, Refined and Planned to To Do, In progress, In review and Accepted to In Progress, and Done to Done
+- And the workflow can move a ticket from To Do to In Progress and from In Progress to Done
+- And an epic can be the parent of a story
+- When "/aa-fw-health" probes R-43 and R-51
+- Then R-51 is reported as met
+- And R-43 is reported as unmet at the recommended level, naming the states that share a workflow state
+- And the shared board is not checked
+
+<a id="ldl:F-065:scenario:F-065-87"></a>
+
+### F-065-87 · New and In progress share one workflow state
+
+**Status**  Draft
+
+**Tags**  @R-51 · @required · @O-30
+
+- Given the project config maps New and In progress to the same workflow state
+- When "/aa-fw-health" probes R-51
+- Then R-51 is reported as unmet
+- And the report says no step can tell whether work on a ticket has started
+
+<a id="ldl:F-065:scenario:F-065-88"></a>
+
+### F-065-88 · Merged life-cycle states are not next to each other
+
+**Status**  Draft
+
+**Tags**  @R-51 · @required · @O-30
+
+- Given the project config maps Refined and In review to one workflow state and Planned to another
+- When "/aa-fw-health" probes R-51
+- Then R-51 is reported as unmet
+- And the report names the life-cycle states that break the order
 
 ## Relationships
 

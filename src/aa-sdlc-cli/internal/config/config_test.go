@@ -204,6 +204,18 @@ func TestMerge_TicketStatesMergePerKey(t *testing.T) {
 	}
 }
 
+func TestMerge_SharedTicketProjectFilterAndMark(t *testing.T) {
+	team := &Config{Version: 1, Conventions: Conventions{Ticket: Ticket{Filter: "component = Orders", Mark: "component: Orders"}}}
+	project := &Config{Version: 1, Conventions: Conventions{Ticket: Ticket{Mark: "component: Orders, label: aa"}}}
+	got, err := Merge(team, project)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Conventions.Ticket.Filter != "component = Orders" || got.Conventions.Ticket.Mark != "component: Orders, label: aa" {
+		t.Errorf("want the filter kept and the later mark winning, got %q and %q", got.Conventions.Ticket.Filter, got.Conventions.Ticket.Mark)
+	}
+}
+
 func TestDefaults_MapTheLifeCycleAndSections(t *testing.T) {
 	d := Defaults()
 	if len(d.Conventions.Ticket.Kinds) != 5 || len(d.Conventions.Ticket.States) != 7 || len(d.Conventions.Knowledge.Sections) != 6 {

@@ -477,25 +477,6 @@ Feature: Project requirements
     And the report names the state and the missing name
     And the remedy is "/aa-fw-init", which matches the mapping to the ticket system with the user
 
-  @R-43 @required @O-26 @F-065-64
-  Scenario: The ticket project can carry the life cycle
-    Given the project config maps every ticket kind and life-cycle state (R-41)
-    And reading the ticket project's workflow finds seven distinct states for the seven life-cycle states
-    And the workflow lets a ticket move from each state to the next, and back from In review to In progress
-    And an epic can be the parent of a story and a story the parent of a task
-    And where the ticket system shows the project on a board, every mapped state has a place on it
-    When "/aa-fw-health" probes R-43
-    Then R-43 is reported as met
-
-  @R-43 @required @O-26 @F-065-65
-  Scenario: Two life-cycle states share one workflow state
-    Given the ticket project's workflow has only three states, such as a new board's default
-    And the project config maps Refined and Planned to the same state
-    When "/aa-fw-health" probes R-43
-    Then R-43 is reported as unmet
-    And the report names the life-cycle states that share a workflow state
-    And the remedy is "/aa-fw-init", which proposes the missing states for the ticket project
-
   @R-43 @required @O-26 @F-065-66
   Scenario: The workflow cannot make a move a step makes
     Given the ticket project's workflow has no way to move a ticket from Planned to In progress
