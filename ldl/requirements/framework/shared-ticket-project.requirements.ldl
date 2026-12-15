@@ -16,8 +16,10 @@
     {
       id = "F-096-01",
       title = "A created ticket carries the mark",
-      status = "Draft",
-      tags = ["@G-55","@R-50"],
+      status = "Approved",
+      tags = ["@G-55","@R-50","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "When \"/aa-rf-plan-work\" creates a story for the epic",
         "Then the story carries every field and value the mark sets",
@@ -27,8 +29,10 @@
     {
       id = "F-096-02",
       title = "A move within one workflow state records evidence and leaves the state",
-      status = "Draft",
-      tags = ["@G-51","@R-51"],
+      status = "Approved",
+      tags = ["@G-51","@R-51","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the project config maps Refined and Planned to the same workflow state",
         "And a refined story has a plan the user has just confirmed",
@@ -40,8 +44,10 @@
     {
       id = "F-096-03",
       title = "A move to a different workflow state is made",
-      status = "Draft",
-      tags = ["@G-51","@R-51"],
+      status = "Approved",
+      tags = ["@G-51","@R-51","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the project config maps Planned to To Do and In progress to In Progress",
         "When \"/aa-dev-implement\" starts work on a planned story",
@@ -51,8 +57,10 @@
     {
       id = "F-096-04",
       title = "The next step is chosen from the evidence on a merged state",
-      status = "Draft",
-      tags = ["@R-51"],
+      status = "Approved",
+      tags = ["@R-51","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the project config maps New, Refined and Planned to To Do",
         "And the highest-priority story in To Do links its scenarios and has no confirmed plan",
@@ -64,8 +72,10 @@
     {
       id = "F-096-05",
       title = "Init lists workflow changes for the owner and offers a board of the project's own",
-      status = "Draft",
-      tags = ["@R-43","@R-51","@T-14"],
+      status = "Approved",
+      tags = ["@R-43","@R-51","@T-14","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the shared workflow has fewer states than the life cycle and meets the minimum",
         "When \"/aa-fw-init\" checks the ticket project",
@@ -74,5 +84,12 @@
         "And it offers to create a board of the project's own on the ticket filter"
       ]
     }
+  ],
+  relationships = [
+    { id = "O-30-F-096-01", from = "aa-sdlc/framework@1.0.0#policy/O-30", relation = "governs", to = "F-096#scenario/F-096-01" },
+    { id = "O-30-F-096-02", from = "aa-sdlc/framework@1.0.0#policy/O-30", relation = "governs", to = "F-096#scenario/F-096-02" },
+    { id = "O-30-F-096-03", from = "aa-sdlc/framework@1.0.0#policy/O-30", relation = "governs", to = "F-096#scenario/F-096-03" },
+    { id = "O-30-F-096-04", from = "aa-sdlc/framework@1.0.0#policy/O-30", relation = "governs", to = "F-096#scenario/F-096-04" },
+    { id = "O-30-F-096-05", from = "aa-sdlc/framework@1.0.0#policy/O-30", relation = "governs", to = "F-096#scenario/F-096-05" }
   ]
 }

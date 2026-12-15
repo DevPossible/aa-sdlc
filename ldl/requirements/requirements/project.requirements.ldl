@@ -941,8 +941,10 @@
     {
       id = "F-065-64",
       title = "The ticket project can carry the life cycle",
-      status = "Draft",
-      tags = ["@R-43","@required","@O-26"],
+      status = "Approved",
+      tags = ["@R-43","@required","@O-26","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the project config maps every ticket kind and life-cycle state (R-41)",
         "And the ticket project's workflow and board are this project's alone",
@@ -957,8 +959,10 @@
     {
       id = "F-065-65",
       title = "Two life-cycle states share one workflow state",
-      status = "Draft",
-      tags = ["@R-43","@required","@O-26"],
+      status = "Approved",
+      tags = ["@R-43","@required","@O-26","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the ticket project's workflow has only three states, such as a new board's default",
         "And the workflow is this project's alone",
@@ -1217,8 +1221,10 @@
     {
       id = "F-065-83",
       title = "The shared ticket project's mark is selected by its filter",
-      status = "Draft",
-      tags = ["@R-50","@required","@O-30"],
+      status = "Approved",
+      tags = ["@R-50","@required","@O-30","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the merged config sets conventions.ticket.filter to select this project's tickets",
         "And conventions.ticket.mark names fields that every one of the filter's conditions covers",
@@ -1230,8 +1236,10 @@
     {
       id = "F-065-84",
       title = "A shared ticket project has a filter but no mark",
-      status = "Draft",
-      tags = ["@R-50","@required","@O-30"],
+      status = "Approved",
+      tags = ["@R-50","@required","@O-30","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the merged config sets conventions.ticket.filter",
         "And it has no conventions.ticket.mark",
@@ -1243,8 +1251,10 @@
     {
       id = "F-065-85",
       title = "The filter does not select what the mark sets",
-      status = "Draft",
-      tags = ["@R-50","@required","@O-30"],
+      status = "Approved",
+      tags = ["@R-50","@required","@O-30","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the filter selects tickets by one component",
         "And the mark sets only a label",
@@ -1257,8 +1267,10 @@
     {
       id = "F-065-86",
       title = "A shared workflow that merges states meets the minimum",
-      status = "Draft",
-      tags = ["@R-51","@R-43","@required","@O-30"],
+      status = "Approved",
+      tags = ["@R-51","@R-43","@required","@O-30","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the ticket project is shared with others and its owner keeps a workflow with To Do, In Progress and Done",
         "And the project config maps New, Refined and Planned to To Do, In progress, In review and Accepted to In Progress, and Done to Done",
@@ -1273,8 +1285,10 @@
     {
       id = "F-065-87",
       title = "New and In progress share one workflow state",
-      status = "Draft",
-      tags = ["@R-51","@required","@O-30"],
+      status = "Approved",
+      tags = ["@R-51","@required","@O-30","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the project config maps New and In progress to the same workflow state",
         "When \"/aa-fw-health\" probes R-51",
@@ -1285,8 +1299,10 @@
     {
       id = "F-065-88",
       title = "Merged life-cycle states are not next to each other",
-      status = "Draft",
-      tags = ["@R-51","@required","@O-30"],
+      status = "Approved",
+      tags = ["@R-51","@required","@O-30","@AA-1"],
+      ticket = "AA-1",
+      approval = "AA-1#comment-15018",
       steps = [
         "Given the project config maps Refined and In review to one workflow state and Planned to another",
         "When \"/aa-fw-health\" probes R-51",
@@ -1363,6 +1379,12 @@
     { id = "O-29-F-065-79", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-065#scenario/F-065-79" },
     { id = "O-29-F-065-80", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-065#scenario/F-065-80" },
     { id = "O-29-F-065-81", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-065#scenario/F-065-81" },
-    { id = "O-29-F-065-82", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-065#scenario/F-065-82" }
+    { id = "O-29-F-065-82", from = "aa-sdlc/framework@1.0.0#policy/O-29", relation = "governs", to = "F-065#scenario/F-065-82" },
+    { id = "O-30-F-065-83", from = "aa-sdlc/framework@1.0.0#policy/O-30", relation = "governs", to = "F-065#scenario/F-065-83" },
+    { id = "O-30-F-065-84", from = "aa-sdlc/framework@1.0.0#policy/O-30", relation = "governs", to = "F-065#scenario/F-065-84" },
+    { id = "O-30-F-065-85", from = "aa-sdlc/framework@1.0.0#policy/O-30", relation = "governs", to = "F-065#scenario/F-065-85" },
+    { id = "O-30-F-065-86", from = "aa-sdlc/framework@1.0.0#policy/O-30", relation = "governs", to = "F-065#scenario/F-065-86" },
+    { id = "O-30-F-065-87", from = "aa-sdlc/framework@1.0.0#policy/O-30", relation = "governs", to = "F-065#scenario/F-065-87" },
+    { id = "O-30-F-065-88", from = "aa-sdlc/framework@1.0.0#policy/O-30", relation = "governs", to = "F-065#scenario/F-065-88" }
   ]
 }

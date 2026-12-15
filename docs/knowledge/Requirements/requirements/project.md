@@ -2,7 +2,7 @@
 
 # Project requirements · F-065
 
-**Source**  `ldl-requirements-draft/1` · LDL 1.0 · SHA-256 `65577b20f1b5c3dad83c33919d4bb17d49d37817167bb19aa3d19fb3d0a78513`
+**Source**  `ldl-requirements-draft/1` · LDL 1.0 · SHA-256 `2a5a6eb2de264030a5978ef2788efd735d92430502cbc95986b427435da6f25f`
 
 ## Feature
 
@@ -1141,9 +1141,13 @@
 
 ### F-065-64 · The ticket project can carry the life cycle
 
-**Status**  Draft
+**Status**  Approved
 
-**Tags**  @R-43 · @required · @O-26
+**Ticket**  AA-1
+
+**Approval**  AA-1#comment-15018
+
+**Tags**  @R-43 · @required · @O-26 · @AA-1
 
 - Given the project config maps every ticket kind and life-cycle state (R-41)
 - And the ticket project's workflow and board are this project's alone
@@ -1158,9 +1162,13 @@
 
 ### F-065-65 · Two life-cycle states share one workflow state
 
-**Status**  Draft
+**Status**  Approved
 
-**Tags**  @R-43 · @required · @O-26
+**Ticket**  AA-1
+
+**Approval**  AA-1#comment-15018
+
+**Tags**  @R-43 · @required · @O-26 · @AA-1
 
 - Given the ticket project's workflow has only three states, such as a new board's default
 - And the workflow is this project's alone
@@ -1470,9 +1478,13 @@
 
 ### F-065-83 · The shared ticket project's mark is selected by its filter
 
-**Status**  Draft
+**Status**  Approved
 
-**Tags**  @R-50 · @required · @O-30
+**Ticket**  AA-1
+
+**Approval**  AA-1#comment-15018
+
+**Tags**  @R-50 · @required · @O-30 · @AA-1
 
 - Given the merged config sets conventions.ticket.filter to select this project's tickets
 - And conventions.ticket.mark names fields that every one of the filter's conditions covers
@@ -1484,9 +1496,13 @@
 
 ### F-065-84 · A shared ticket project has a filter but no mark
 
-**Status**  Draft
+**Status**  Approved
 
-**Tags**  @R-50 · @required · @O-30
+**Ticket**  AA-1
+
+**Approval**  AA-1#comment-15018
+
+**Tags**  @R-50 · @required · @O-30 · @AA-1
 
 - Given the merged config sets conventions.ticket.filter
 - And it has no conventions.ticket.mark
@@ -1498,9 +1514,13 @@
 
 ### F-065-85 · The filter does not select what the mark sets
 
-**Status**  Draft
+**Status**  Approved
 
-**Tags**  @R-50 · @required · @O-30
+**Ticket**  AA-1
+
+**Approval**  AA-1#comment-15018
+
+**Tags**  @R-50 · @required · @O-30 · @AA-1
 
 - Given the filter selects tickets by one component
 - And the mark sets only a label
@@ -1513,9 +1533,13 @@
 
 ### F-065-86 · A shared workflow that merges states meets the minimum
 
-**Status**  Draft
+**Status**  Approved
 
-**Tags**  @R-51 · @R-43 · @required · @O-30
+**Ticket**  AA-1
+
+**Approval**  AA-1#comment-15018
+
+**Tags**  @R-51 · @R-43 · @required · @O-30 · @AA-1
 
 - Given the ticket project is shared with others and its owner keeps a workflow with To Do, In Progress and Done
 - And the project config maps New, Refined and Planned to To Do, In progress, In review and Accepted to In Progress, and Done to Done
@@ -1530,9 +1554,13 @@
 
 ### F-065-87 · New and In progress share one workflow state
 
-**Status**  Draft
+**Status**  Approved
 
-**Tags**  @R-51 · @required · @O-30
+**Ticket**  AA-1
+
+**Approval**  AA-1#comment-15018
+
+**Tags**  @R-51 · @required · @O-30 · @AA-1
 
 - Given the project config maps New and In progress to the same workflow state
 - When "/aa-fw-health" probes R-51
@@ -1543,9 +1571,13 @@
 
 ### F-065-88 · Merged life-cycle states are not next to each other
 
-**Status**  Draft
+**Status**  Approved
 
-**Tags**  @R-51 · @required · @O-30
+**Ticket**  AA-1
+
+**Approval**  AA-1#comment-15018
+
+**Tags**  @R-51 · @required · @O-30 · @AA-1
 
 - Given the project config maps Refined and In review to one workflow state and Planned to another
 - When "/aa-fw-health" probes R-51
@@ -1961,3 +1993,39 @@ aa-sdlc/framework@1.0.0#policy/O-29 → governs → [F-065#scenario/F-065-81](#l
 ### O-29-F-065-82
 
 aa-sdlc/framework@1.0.0#policy/O-29 → governs → [F-065#scenario/F-065-82](#ldl:F-065:scenario:F-065-82)
+
+<a id="ldl:F-065:relationship:O-30-F-065-83"></a>
+
+### O-30-F-065-83
+
+aa-sdlc/framework@1.0.0#policy/O-30 → governs → [F-065#scenario/F-065-83](#ldl:F-065:scenario:F-065-83)
+
+<a id="ldl:F-065:relationship:O-30-F-065-84"></a>
+
+### O-30-F-065-84
+
+aa-sdlc/framework@1.0.0#policy/O-30 → governs → [F-065#scenario/F-065-84](#ldl:F-065:scenario:F-065-84)
+
+<a id="ldl:F-065:relationship:O-30-F-065-85"></a>
+
+### O-30-F-065-85
+
+aa-sdlc/framework@1.0.0#policy/O-30 → governs → [F-065#scenario/F-065-85](#ldl:F-065:scenario:F-065-85)
+
+<a id="ldl:F-065:relationship:O-30-F-065-86"></a>
+
+### O-30-F-065-86
+
+aa-sdlc/framework@1.0.0#policy/O-30 → governs → [F-065#scenario/F-065-86](#ldl:F-065:scenario:F-065-86)
+
+<a id="ldl:F-065:relationship:O-30-F-065-87"></a>
+
+### O-30-F-065-87
+
+aa-sdlc/framework@1.0.0#policy/O-30 → governs → [F-065#scenario/F-065-87](#ldl:F-065:scenario:F-065-87)
+
+<a id="ldl:F-065:relationship:O-30-F-065-88"></a>
+
+### O-30-F-065-88
+
+aa-sdlc/framework@1.0.0#policy/O-30 → governs → [F-065#scenario/F-065-88](#ldl:F-065:scenario:F-065-88)

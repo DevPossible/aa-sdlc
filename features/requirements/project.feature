@@ -477,6 +477,27 @@ Feature: Project requirements
     And the report names the state and the missing name
     And the remedy is "/aa-fw-init", which matches the mapping to the ticket system with the user
 
+  @R-43 @required @O-26 @AA-1 @F-065-64
+  Scenario: The ticket project can carry the life cycle
+    Given the project config maps every ticket kind and life-cycle state (R-41)
+    And the ticket project's workflow and board are this project's alone
+    And reading the ticket project's workflow finds seven distinct states for the seven life-cycle states
+    And the workflow lets a ticket move from each state to the next, and back from In review to In progress
+    And an epic can be the parent of a story and a story the parent of a task
+    And where the project has a board of its own, every mapped state has a place on it
+    When "/aa-fw-health" probes R-43
+    Then R-43 is reported as met
+
+  @R-43 @required @O-26 @AA-1 @F-065-65
+  Scenario: Two life-cycle states share one workflow state
+    Given the ticket project's workflow has only three states, such as a new board's default
+    And the workflow is this project's alone
+    And the project config maps Refined and Planned to the same state
+    When "/aa-fw-health" probes R-43
+    Then R-43 is reported as unmet
+    And the report names the life-cycle states that share a workflow state
+    And the remedy is "/aa-fw-init", which proposes the missing states for the ticket project
+
   @R-43 @required @O-26 @F-065-66
   Scenario: The workflow cannot make a move a step makes
     Given the ticket project's workflow has no way to move a ticket from Planned to In progress
@@ -602,3 +623,53 @@ Feature: Project requirements
     When "/aa-fw-health" probes R-49
     Then R-49 is reported as unmet with the invalid keys named
     And the remedy is "/aa-fw-init", which offers to correct the policy with the user
+
+  @R-50 @required @O-30 @AA-1 @F-065-83
+  Scenario: The shared ticket project's mark is selected by its filter
+    Given the merged config sets conventions.ticket.filter to select this project's tickets
+    And conventions.ticket.mark names fields that every one of the filter's conditions covers
+    And every ticket referenced in recent branches and commits is among those the filter selects
+    When "/aa-fw-health" probes R-50
+    Then R-50 is reported as met
+
+  @R-50 @required @O-30 @AA-1 @F-065-84
+  Scenario: A shared ticket project has a filter but no mark
+    Given the merged config sets conventions.ticket.filter
+    And it has no conventions.ticket.mark
+    When "/aa-fw-health" probes R-50
+    Then R-50 is reported as unmet
+    And the remedy is "/aa-fw-init", which agrees the mark with the user and checks it against the filter
+
+  @R-50 @required @O-30 @AA-1 @F-065-85
+  Scenario: The filter does not select what the mark sets
+    Given the filter selects tickets by one component
+    And the mark sets only a label
+    When "/aa-fw-health" probes R-50
+    Then R-50 is reported as unmet
+    And the report names the field the filter does not select on
+    And health creates no ticket to test the mark
+
+  @R-51 @R-43 @required @O-30 @AA-1 @F-065-86
+  Scenario: A shared workflow that merges states meets the minimum
+    Given the ticket project is shared with others and its owner keeps a workflow with To Do, In Progress and Done
+    And the project config maps New, Refined and Planned to To Do, In progress, In review and Accepted to In Progress, and Done to Done
+    And the workflow can move a ticket from To Do to In Progress and from In Progress to Done
+    And an epic can be the parent of a story
+    When "/aa-fw-health" probes R-43 and R-51
+    Then R-51 is reported as met
+    And R-43 is reported as unmet at the recommended level, naming the states that share a workflow state
+    And the shared board is not checked
+
+  @R-51 @required @O-30 @AA-1 @F-065-87
+  Scenario: New and In progress share one workflow state
+    Given the project config maps New and In progress to the same workflow state
+    When "/aa-fw-health" probes R-51
+    Then R-51 is reported as unmet
+    And the report says no step can tell whether work on a ticket has started
+
+  @R-51 @required @O-30 @AA-1 @F-065-88
+  Scenario: Merged life-cycle states are not next to each other
+    Given the project config maps Refined and In review to one workflow state and Planned to another
+    When "/aa-fw-health" probes R-51
+    Then R-51 is reported as unmet
+    And the report names the life-cycle states that break the order
