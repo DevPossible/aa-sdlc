@@ -11,8 +11,8 @@ delivery improvements still need measurement. See [docs/design.md](docs/design.m
 [decision 0021](docs/decisions/0021-proportionate-delivery-and-early-integration.md) and
 [0.6.0 migration notes](docs/releases/0.6.0.md).
 
-See the [0.8.0 release notes](docs/releases/0.8.0.md) for LDL 0.10.0, the new
-`.ldl` filenames and how to upgrade existing LDL projects.
+See the [0.9.0 release notes](docs/releases/0.9.0.md) for shared ticket projects:
+the ticket mark, the minimum life cycle and how merged workflow states are read.
 
 ## We are opinionated, and here are the opinions
 
