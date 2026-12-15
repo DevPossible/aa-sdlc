@@ -118,11 +118,13 @@ Every unmet item below is addressed by a plan task or accepted here with a reaso
 | R-46 | SDK variant | The LDL manifest binds source and output checksums. Build and unit tests run `Sync-Ldl.ps1 -Check`. | See [decision 0023](decisions/0023-ldl-requirements.md) |
 | R-47 | unmet (recommended) | added 2026-09-28: the unit tier and the release workflow run the check, but no local pre-commit hook does | `aa init` in a clone writes the hook |
 | R-48 | unmet | added 2026-10-23, after this baseline: the framework's own doctrines are its tenets in `docs/tenets.md`; no doctrines page exists in the Overview section, and the knowledge base cannot be read until the connector is authorised (R-03) | `/aa-fw-init` drafts the doctrines page from `docs/tenets.md` once the knowledge base is reachable |
+| R-51 | unmet | added 2026-12-14, after this baseline: the minimum life cycle cannot be judged without the state mapping (R-41); the connector now reaches project AA (AA-1 was created through it on 2026-12-14), so the workflow can be read | `/aa-fw-init` records the mapping and probes R-41, R-43 and R-51 |
 
 ### Everything else
 
 | Id | Status | How probed |
 |----|--------|------------|
+| R-50 | not applicable | added 2026-12-14: `aa.config.yaml` sets no ticket filter; project AA serves only aa-sdlc work, this repository and the website (decision 0007) |
 | R-49 | met | added 2026-11-10: this repository has no testing.fullSuite policy, so per-branch remains the default; config schema and CLI round-trip/merge tests cover the opt-in checkpoint policy |
 | R-09 | met | PowerShell and Go by their formatters; YAML, Gherkin, Markdown, and JSON by the text-convention check in `build.ps1 -Lint` (decision record 0006) |
 | R-01 | met | `git ls-remote` read main on the GitLab remote |
